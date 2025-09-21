@@ -10,10 +10,11 @@ export const unstable_settings = {
 export default function RootLayout() {
   const colorScheme = useColorScheme();
 
+
   return (
     <NativeTabs>
-      <NativeTabs.Trigger name='explore'>
-        <label>explore</label>
+      <NativeTabs.Trigger name='Mapa'>
+        <label>Inicio</label>
       </NativeTabs.Trigger>
     </NativeTabs>
   );
