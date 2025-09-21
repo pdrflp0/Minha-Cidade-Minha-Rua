@@ -23,7 +23,7 @@ export default function Telacadastro() {
           style={styles.caixaTextoEsenha}
           placeholder="Nome completo..."
           placeholderTextColor="#626262" // Cor do placeholder
-          keyboardType="default" // Mostra o teclado de e-mail
+          keyboardType="default"
           autoCapitalize="none"
         />
         <TextInput
