@@ -4,3 +4,16 @@
 
 expo-env.d.ts
 # @end expo-cli
+
+# Dependências - Gigantesca e gerada no PC de cada dev
+node_modules/
+
+# Cache do Expo - Lixo de compilação
+.expo/
+
+# Pastas nativas - Geradas no PC de cada dev com 'prebuild'
+/ios
+/android
+
+# Arquivos de sistema do macOS
+.DS_Store

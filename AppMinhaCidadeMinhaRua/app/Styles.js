@@ -5,9 +5,15 @@ const VerdeBaseApp ='#48B67F';
 const fontePrincipal = 'arial';
 const Branco = '#FFFFFF';
 const cinzaTextoEBoradas = 'rgba(255, 255, 255, 0.3)';
+const cinzapadrao = '#F2F2F2';
 
 const styles = StyleSheet.create({
- ConteinerPrincipal:{//view pricipal
+  ViewPrincipalOcorrenciaStatusAjustes:{
+    flex:1,
+    backgroundColor: cinzapadrao,
+    justifyContent: 'center', // Alinha o conteúdo no centro vertical
+    alignItems: 'center', // Alinha o conteúdo no centro horizontal
+  },ConteinerPrincipal: {//view pricipal
     flex:1,
     backgroundColor: VerdeBaseApp,
     justifyContent: 'center', // Alinha o conteúdo no centro vertical

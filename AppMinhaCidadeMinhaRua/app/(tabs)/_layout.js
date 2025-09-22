@@ -14,7 +14,7 @@ export default function RootLayout() {
   return (
     <NativeTabs>
       <NativeTabs.Trigger name='Mapa'>
-        <label>Inicio</label>
+        <label>Mapa</label>
       </NativeTabs.Trigger>
     </NativeTabs>
   );
