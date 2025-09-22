@@ -1,49 +1,32 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, SafeAreaView, StatusBar } from 'react-native'; 
-import { Feather } from '@expo/vector-icons';
-import { Stack, useRouter } from 'expo-router';
-import { BlurView } from 'expo-blur'; // 1. Importe o BlurView
+import { View, TouchableOpacity, Text, StatusBar } from 'react-native'; 
+import { SafeAreaView } from 'react-native-safe-area-context'; 
+import { Ionicons } from '@expo/vector-icons';
+import { BlurView } from 'expo-blur';
 import styles from '../Styles';
 
-const TelaMapa = () => {
-  const router = useRouter(); 
-
+// 
+const MapaScreen = () => {
   return (
     <SafeAreaView style={styles.mapContainer}>
-      <Stack.Screen
-        options={{
-          headerShown: true,
-          headerTransparent: true,
-          headerTitle: '',
-          headerRight: () => (
-            <View style={styles.headerContainer}>
-              {/* 2. Envolva o botão no BlurView */}
-              <BlurView style={styles.blurContainer} intensity={95} tint="light">
-                <TouchableOpacity 
-                  style={styles.headerButton}
-                  onPress={() => router.push('/(auth)/Cadastro')} 
-                >
-                  <Feather name="plus" size={28} color="#000" />
-                </TouchableOpacity>
-              </BlurView>
-              
-              {/* 2. Envolva o segundo botão também */}
-              <BlurView style={styles.blurContainer} intensity={95} tint="light">
-                <TouchableOpacity style={styles.headerButton}>
-                  <Feather name="sliders" size={24} color="#000" />
-                </TouchableOpacity>
-              </BlurView>
-            </View>
-          ),
-        }}
-      />
       <StatusBar barStyle="dark-content" />
-      
       <View style={styles.mapPlaceholder}>
         <Text style={styles.mapText}>O mapa será exibido aqui</Text>
       </View>
+      
+      <BlurView style={[styles.floatingButton, styles.filterButton]} intensity={90} tint="light">
+        <TouchableOpacity>
+          <Ionicons name="options-outline" size={28} color="#333" />
+        </TouchableOpacity>
+      </BlurView>
+      
+      <BlurView style={[styles.floatingButton, styles.addButton]} intensity={100} tint="light">
+        <TouchableOpacity>
+          <Ionicons name="add" size={40} color="#333" />
+        </TouchableOpacity>
+      </BlurView>
     </SafeAreaView>
   );
 };
 
-export default TelaMapa;
+export default MapaScreen;

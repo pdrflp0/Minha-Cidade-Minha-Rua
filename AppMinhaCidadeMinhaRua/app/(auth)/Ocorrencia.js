@@ -33,7 +33,7 @@ export default function telaOcorrencia(){
             }),
             glassEffect({
               glass: {
-                variant: 'clear',
+                variant: 'clear', interactive: true, 
               },
             }),
           ]}>

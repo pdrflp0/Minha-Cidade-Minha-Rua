@@ -113,7 +113,42 @@ const styles = StyleSheet.create({
       fontFamily: fontePrincipal,
       color: PretoPrincipal,
       fontWeight: 'bold',
-    }
+    },// MAPA
+  mapContainer: {
+    flex: 1,
+    backgroundColor: Branco,
+  }, mapPlaceholder: {
+    flex: 1,
+    backgroundColor: 'blue',//adicionar azulMapa
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  mapText: {
+    fontWeight: 'bold',
+    color: Branco,
+  },
+  floatingButton: {
+    position: 'absolute',
+    justifyContent: 'center',
+    alignItems: 'center',
+    overflow: 'hidden', 
+  },
+  // botão de FILTRO
+  filterButton: {
+    width: 50,
+    height: 50,
+    borderRadius: 15,
+    top: 20,//(StatusBar.currentHeight || 44) + 10, 
+    right: 20,
+  },
+  // botão de ADICIONAR
+  addButton: {
+    width: 70,
+    height: 70,
+    borderRadius: 35, 
+    bottom: 110, 
+    right: 20,
+  },
 
 });
 export default styles;
