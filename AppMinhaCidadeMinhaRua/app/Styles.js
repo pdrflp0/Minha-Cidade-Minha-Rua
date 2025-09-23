@@ -148,7 +148,13 @@ const styles = StyleSheet.create({
     borderRadius: 35, 
     bottom: 110, 
     right: 20,
-  },
-
+  }, botaoVoltar:{
+    position: 'absolute',
+    alignItems: "center",
+    justifyContent: "center",
+    top: 40,
+    marginRight: 5,
+    left: 35, 
+  }
 });
 export default styles;
