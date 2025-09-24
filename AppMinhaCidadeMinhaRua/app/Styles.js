@@ -149,12 +149,55 @@ const styles = StyleSheet.create({
     bottom: 110, 
     right: 20,
   }, botaoVoltar:{
-    position: 'absolute',
-    alignItems: "center",
-    justifyContent: "center",
-    top: 40,
-    marginRight: 5,
-    left: 35, 
+    paddingTop:'15%',
+    paddingHorizontal: 15,
+  },conteinerPrincipalOcorrencia: {
+    flex: 1,
+    backgroundColor: '#F2F2F2', // Fundo cinza claro
+  }, coaixaDeTextoOcorrencia:{
+    width: 300, // Ocupa toda a largura do contentWrapper
+    height: 30,
+    backgroundColor: Branco,
+    borderRadius: 20,
+    paddingHorizontal: 15,
+    fontSize: 15,
+    color: PretoPrincipal, 
+    borderWidth: 1,
+    borderColor: cinzaTextoEBoradas,
+    fontFamily: fontePrincipal, 
+
+    fontWeight: '100',
+  }, viewOcorrenciaCima:{
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+      // top: '10%',          // Começa a partir da metade da altura da tela.
+      // bottom: 0,           // Estica até a borda de baixo.
+      // left: 0,             // Estica até a borda da esquerda.
+      // right: 0, 
+      // alignItems: 'center', // Centraliza o 'contentWrapper' na horizontal
+      // justifyContent: 'center',
+      // gap: 20, // Espaçamento entre os itens
+      // zIndex: 1,
+  },menusOcorrencia:{
+    width: '80%', // Ocupa toda a largura do contentWrapper
+    height: 35,
+    backgroundColor: Branco,
+    borderRadius: 20,
+    paddingHorizontal: 15,
+    fontSize: 15,
+    gap: 20, // Espaçamento entre os itens
+  },textoOcorrenciaDescricao:{
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: PretoPrincipal,
+     width: 100, // Ocupa toda a largura do contentWrapper
+    height: 100,
+    borderWidth: 1,
+  },tituloTelaOcorrencia:{
+
+    top: 120, // Posição abaixo do botão de voltar
+    left: 25,
   }
 });
 export default styles;
