@@ -198,6 +198,9 @@ const styles = StyleSheet.create({
 
     top: 120, // Posição abaixo do botão de voltar
     left: 25,
-  }
+  }, link_esqueceusenha: {
+    zIndex: 2,
+},
+
 });
 export default styles;

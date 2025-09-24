@@ -1,37 +1,68 @@
-import React from 'react';
-import { View, Text, Image, TextInput, TouchableOpacity } from 'react-native';
-import styles from './Styles';
-import { StyleSheet } from 'react-native';
+
+import { Image, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import styles from '../Styles';
+import { Host } from '@expo/ui/swift-ui';
+import { glassEffect, padding } from '@expo/ui/swift-ui/modifiers';
 import { GlassView } from 'expo-glass-effect';
+import { zIndex } from '@expo/ui/jetpack-compose';
+
 
 export default function TelaLogin() {
   return (
-    <View style={styles.principal}>
-      <View>
-        <GlassView style={styles.glassView} />
-        <GlassView style={styles.tintedGlassView} glassEffectStyle="clear" />
+    <View style={styles.ConteinerPrincipal}>
+      <View style={styles.viewLogo}>
+      <Image style={styles.imagemLogo} source = {require('../../assets/images/Logo.png')}/>
       </View>
-      <View>
-        <TextInput style={styles.caixaTextoEsenha} placeholder="Email..." />
-        <TextInput style={styles.caixaTextoEsenha} placeholder="Senha..." />
+      <View style={styles.glassView}>
 
-        <TouchableOpacity
-          onPress={() => alert('Redirecionar para recuperação de senha')}>
-          <Text style={styles.link_esqueceusenha}>Esqueceu a senha?</Text>
+        <Image style={styles.predios} source = {require('../../assets/images/Predios.png')}/>
+        <GlassView style={styles.glassBackground} glassEffectStyle="clear" isInteractive  />
+        <GlassView style={styles.glassBackground} glassEffectStyle="clear" isInteractive  />
+        
+
+        
+        <Text style={styles.title}>Entra na sua conta</Text>
+        <TextInput
+          style={styles.caixaTextoEsenha}
+          placeholder="E-mail..."
+          placeholderTextColor="#626262" // Cor do placeholder
+          keyboardType="email-address" // Mostra o teclado de e-mail
+          autoCapitalize="none"
+        />
+        <TextInput
+          style={styles.caixaTextoEsenha}
+          placeholder="Senha..."
+          placeholderTextColor="#626262" // Cor do placeholder
+          keyboardType="default" // Mostra o teclado de e-mail
+          autoCapitalize="none"
+          secureTextEntry
+        />
+
+
+      <TouchableOpacity >
+          <Text>Esqueceu a senha?</Text>
         </TouchableOpacity>
 
+        <TouchableOpacity style={styles.botaoCadastroLogin}>
+          <Text style={styles.textoCadastroLogin}>Entrar</Text>
+        </TouchableOpacity>
         <View style={styles.viewImagemCeara}>
-          <Image
-            source={require('./assets/LogoCeara.png')} // logo do governo do CE
-            style={styles.imagemCeara}
-            resizeMode="contain"
-          />
-          <Text style={styles.textoImagemCeara}>Apoio, governo do Ceará</Text>
+          <Image style={styles.imagemCeara} source = {require('../../assets/images/LogoCeara.png')}/>
+          <Text style={styles.textoImagemCeara}>Apoio, governo do ceará  </Text>
         </View>
 
-        <GlassView style={styles.glassView} />
-        <GlassView style={styles.tintedGlassView} glassEffectStyle="clear" />
       </View>
     </View>
   );
 }
+
+
+
+
+
+
+
+
+
+
+
