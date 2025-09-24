@@ -4,7 +4,6 @@ import styles from '../Styles';
 import { Host } from '@expo/ui/swift-ui';
 import { glassEffect, padding } from '@expo/ui/swift-ui/modifiers';
 import { GlassView } from 'expo-glass-effect';
-import { zIndex } from '@expo/ui/jetpack-compose';
 
 
 export default function TelaLogin() {
