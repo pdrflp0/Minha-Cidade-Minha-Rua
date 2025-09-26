@@ -3,14 +3,30 @@ import { StyleSheet } from 'react-native';
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#fff",
+    backgroundColor: "#f4f4f4",
     padding: 16,
   },
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: "bold",
-    marginTop: 20,
+  card: {
+    backgroundColor: "#fff",
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 16,
+    shadowColor: "#000",
+    shadowOpacity: 0.05,
+    shadowRadius: 5,
+    elevation: 2,
+  },
+  avatar: {
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    alignSelf: "center",
     marginBottom: 8,
+  },
+  name: {
+    fontSize: 16,
+    fontWeight: "bold",
+    textAlign: "center",
   },
   item: {
     flexDirection: "row",
@@ -18,13 +34,13 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: "#ddd",
+    borderBottomColor: "#eee",
   },
   text: {
     fontSize: 16,
   },
-  option: {
-    fontSize: 16,
-    color: "#555",
+  subtext: {
+    fontSize: 14,
+    color: "#666",
   },
 });
