@@ -1,9 +1,10 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet, StatusBar } from 'react-native';
 
 const styles = StyleSheet.create({
+  // Manter os estilos do placeholder, já que não estamos usando o mapa real
   mapPlaceholder: {
     flex: 1,
-    backgroundColor: '#BDE0FE',
+    backgroundColor: '#BDE0FE', // Cor de fundo do placeholder
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -16,11 +17,13 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: 'rgba(0,0,0,0.4)',
   },
+  
+  // Botão Adicionar (Direita) - Agora com o mesmo tamanho do botão de filtro
   addButtonContainer: {
     position: 'absolute',
-    width: 70,
-    height: 70,
-    borderRadius: 35,
+    width: 55,  // MUDANÇA: Mesmo tamanho do filtro
+    height: 55, // MUDANÇA: Mesmo tamanho do filtro
+    borderRadius: 27.5, // MUDANÇA: Ajuste do raio para circular
     bottom: 110,
     right: 20,
     overflow: 'hidden',
@@ -30,6 +33,8 @@ const styles = StyleSheet.create({
     shadowRadius: 5,
     elevation: 8,
   },
+  
+  // Botão Filtro (Esquerda) - Mantido como está
   filterButtonContainer: {
     position: 'absolute',
     width: 55,
@@ -44,6 +49,8 @@ const styles = StyleSheet.create({
     shadowRadius: 5,
     elevation: 8,
   },
+  
+  // Estilo genérico para o conteúdo clicável dos botões
   touchableButton: {
     flex: 1,
     width: '100%',
