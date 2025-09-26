@@ -1,43 +1,49 @@
+import { View, Text, StyleSheet, Image, TouchableOpacity, Switch } from "react-native";
 import { useState } from "react";
-import { View, Text, Switch, TouchableOpacity, StyleSheet, ScrollView } from "react-native";
 
 export default function Ajustes() {
-  const [darkMode, setDarkMode] = useState(false);
   const [notificacoes, setNotificacoes] = useState(true);
+  const [darkMode, setDarkMode] = useState(false);
 
   return (
-    <ScrollView style={styles.container}>
-      <Text style={styles.sectionTitle}>Conta</Text>
-      <TouchableOpacity style={styles.item}>
-        <Text style={styles.text}>Editar Perfil</Text>
-      </TouchableOpacity>
-      <TouchableOpacity style={styles.item}>
-        <Text style={styles.text}>Trocar Senha</Text>
-      </TouchableOpacity>
-
-      <Text style={styles.sectionTitle}>Preferências</Text>
-      <View style={styles.item}>
-        <Text style={styles.text}>Tema Escuro</Text>
-        <Switch value={darkMode} onValueChange={setDarkMode} />
-      </View>
-      <View style={styles.item}>
-        <Text style={styles.text}>Idioma</Text>
-        <Text style={styles.option}>Português</Text>
+    <View style={styles.container}>
+      {/* Card Perfil */}
+      <View style={styles.card}>
+        <Image
+          source={{ uri: "https://i.pravatar.cc/100" }}
+          style={styles.avatar}
+        />
+        <Text style={styles.name}>Nick Nelson</Text>
       </View>
 
-      <Text style={styles.sectionTitle}>Notificações</Text>
-      <View style={styles.item}>
-        <Text style={styles.text}>Ativar Notificações</Text>
-        <Switch value={notificacoes} onValueChange={setNotificacoes} />
+      {/* Card Preferências */}
+      <View style={styles.card}>
+        <View style={styles.item}>
+          <Text style={styles.text}>Tema do sistema</Text>
+          <Switch value={darkMode} onValueChange={setDarkMode} />
+        </View>
+        <TouchableOpacity style={styles.item}>
+          <Text style={styles.text}>Acessibilidade</Text>
+        </TouchableOpacity>
+        <View style={styles.item}>
+          <Text style={styles.text}>Notificações</Text>
+          <Switch value={notificacoes} onValueChange={setNotificacoes} />
+        </View>
       </View>
 
-      <Text style={styles.sectionTitle}>Sobre</Text>
-      <TouchableOpacity style={styles.item}>
-        <Text style={styles.text}>Política de Privacidade</Text>
-      </TouchableOpacity>
-      <TouchableOpacity style={styles.item}>
-        <Text style={styles.text}>Versão 1.0.0</Text>
-      </TouchableOpacity>
-    </ScrollView>
+      {/* Card Sobre */}
+      <View style={styles.card}>
+        <TouchableOpacity style={styles.item}>
+          <Text style={styles.text}>Termos de uso</Text>
+        </TouchableOpacity>
+        <View style={styles.item}>
+          <Text style={styles.text}>Versão</Text>
+          <Text style={styles.subtext}>1.0.0</Text>
+        </View>
+        <TouchableOpacity style={styles.item}>
+          <Text style={styles.text}>Ajuda</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
   );
 }
