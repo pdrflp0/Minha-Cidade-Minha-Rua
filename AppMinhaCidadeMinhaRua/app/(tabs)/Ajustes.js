@@ -1,5 +1,6 @@
 import { View, Text, StyleSheet, Image, TouchableOpacity, Switch } from "react-native";
 import { useState } from "react";
+import styles from '../StylesAjustes';
 
 export default function Ajustes() {
   const [notificacoes, setNotificacoes] = useState(true);

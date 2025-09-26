@@ -14,7 +14,11 @@ export default function TabLayout() {
     >
       <NativeTabs.Trigger name='Mapa'  >
         <Label>Inicio</Label>
-        <Icon sf = "house.fill" drawable='house' /> //colocar icone do andoid
+        <Icon sf = "house.fill" drawable='home' /> 
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name='Ajustes'  >
+        <Label>Ajustes</Label>
+        <Icon sf = "gear" drawable='settings' /> 
       </NativeTabs.Trigger>
       
     </NativeTabs>
