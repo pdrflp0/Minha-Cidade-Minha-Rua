@@ -1,7 +1,6 @@
 import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
-  // O estilo 'container' foi removido
   mapPlaceholder: {
     flex: 1,
     backgroundColor: '#BDE0FE',
@@ -24,6 +23,20 @@ const styles = StyleSheet.create({
     borderRadius: 35,
     bottom: 110,
     right: 20,
+    overflow: 'hidden',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 5,
+    elevation: 8,
+  },
+  filterButtonContainer: {
+    position: 'absolute',
+    width: 55,
+    height: 55,
+    borderRadius: 27.5,
+    bottom: 110,
+    left: 20,
     overflow: 'hidden',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
