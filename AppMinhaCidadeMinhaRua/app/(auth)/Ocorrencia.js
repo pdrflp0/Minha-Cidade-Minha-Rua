@@ -1,9 +1,9 @@
 import styles from '../Styles';
+import { StyleSheet } from 'react-native';
 import React, { useState } from 'react';
 import { View ,Alert} from 'react-native';
 import {
   Button,
-  ContextMenu,
   Host,
   Text,
   Submenu,
@@ -11,12 +11,18 @@ import {
   TextField,
   VStack,
   HStack,
+  Picker,
 } from '@expo/ui/swift-ui';
 import { glassEffect, padding, foregroundStyle, background, cornerRadius, shadow, frame, fixedSize } from '@expo/ui/swift-ui/modifiers';
 
+
 export default function TelaOcorrencia() {
-   const [endereco, setEndereco] = useState('');
+  const [endereco, setEndereco] = useState('');
   const [descricao, setDescricao] = useState('');
+  const [selectedIndex, setSelectedIndex] = useState(0); // Inicia com o primeiro item selecionado
+
+  const ocorrenciaOptions = ['Tipo de ocorrência...','Buraco na rua', 'Poste queimado', 'Árvore caída', 'Lixo acumulado'];
+  const ocorrenciaTempo = ['Tempo da ocorrência...','Menos de 30 dia', 'Entre 30 e 90 dias', 'Mais de 90 dias'];
 
   return (
     <View style={styles.conteinerPrincipalOcorrencia}>
@@ -42,9 +48,11 @@ export default function TelaOcorrencia() {
       {/* --- CONTEÚDO CENTRAL --- */}
           <View style={styles.viewOcorrenciaCima}>
             <Host >
-              <VStack spacing={25} alignment="center">
+              <VStack spacing={20} alignment="center">
                 <TextField
                 placeholder="Endereço da ocorrência..."
+                value={endereco}
+                onValueChange={setEndereco}
                 keyboardType="default"
                 modifiers={[
                   frame({ width: 300}), // Define a largura
@@ -54,19 +62,40 @@ export default function TelaOcorrencia() {
                 ]}
               />
 
-              <Button 
-                systemImage='plus'
+                <Picker style ={stylesOcorrencia.pickerConteiner}
+              options={ocorrenciaOptions}
+              selectedIndex={selectedIndex ?? 0}
+              label='Tipo de Ocorrência'
+              onOptionSelected={({ nativeEvent: { index } }) => {
+                if (index > 0){
+                  setSelectedIndex(index);
+                } else{
+                  setSelectedIndex(index);
+                }
+                }}
                 modifiers={[
-                padding({ horizontal: 100, vertical: 7}),
-                glassEffect({ glass: { variant: 'clear', interactive: true, shape: 'circle' } }),
-                ]}/>
+                glassEffect({ glass: { variant: 'clear', interactive: true, shape: 'roundedRectangle' } }),]}
+                variant="menu"/>
+                
 
-                <Button 
-                systemImage='plus'
+                <Picker style ={stylesOcorrencia.pickerConteiner}
+              options={ocorrenciaTempo}
+              selectedIndex={selectedIndex ?? 0}
+              label='tempo da Ocorrência'
+              onOptionSelected={({ nativeEvent: { index } }) => {
+                if (index > 0){
+                  setSelectedIndex(index);
+                } else{
+                  setSelectedIndex(index);
+                }
+                }}
                 modifiers={[
-                padding({ horizontal: 100, vertical: 7}),
-                glassEffect({ glass: { variant: 'clear', interactive: true, shape: 'circle' } }),
-                ]}/>
+                glassEffect({ glass: { variant: 'clear', interactive: true, shape: 'roundedRectangle' } }),]}
+                variant="menu"/>
+                
+
+              
+              
 
                 <Button 
                 systemImage='camera'
@@ -83,6 +112,8 @@ export default function TelaOcorrencia() {
                 <TextField
                 placeholder="Descricao da Ocorrência..."
                 keyboardType="default"
+                value={descricao}
+              onValueChange={setDescricao}
                 placeholderTextColor="#626262" // Cor do placeholder
                 autoCapitalize="none"
                 axis="vertical"
@@ -114,3 +145,15 @@ export default function TelaOcorrencia() {
     </View>
   );
 }
+
+const stylesOcorrencia = StyleSheet.create({
+  pickerConteiner:{
+    width: 500,
+    height: 500,
+    flex:0.43,
+
+
+
+
+  },
+})

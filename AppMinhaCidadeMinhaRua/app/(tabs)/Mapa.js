@@ -10,6 +10,7 @@ export default function MapaScreen() {
   const router = useRouter();
 
   return (
+    
     // O estilo do placeholder foi movido para o SafeAreaView
     <SafeAreaView style={styles.mapPlaceholder}>
       <StatusBar barStyle="dark-content" />
