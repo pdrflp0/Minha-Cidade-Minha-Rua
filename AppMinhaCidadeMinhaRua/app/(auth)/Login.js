@@ -38,8 +38,8 @@ export default function TelaLogin() {
         />
 
 
-      <TouchableOpacity >
-          <Text>Esqueceu a senha?</Text>
+        <TouchableOpacity style={styles.botaoEsqueceuSenha}>
+          <Text style={styles.textEsqueceuSenha}>Esqueceu a senha?</Text>
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.botaoCadastroLogin}>

@@ -11,7 +11,7 @@ export default function Ajustes() {
       {/* Card Perfil */}
       <View style={styles.card}>
         <Image
-          source={{ uri: "https://i.pravatar.cc/100" }}
+          source = {require('../../assets/images/Nick_Nelson.png')}
           style={styles.avatar}
         />
         <Text style={styles.name}>Nick Nelson</Text>

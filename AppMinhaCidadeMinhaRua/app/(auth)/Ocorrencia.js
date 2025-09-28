@@ -33,10 +33,7 @@ if (Platform.OS === 'ios') {
 
       {/* --- BOTÃO DE VOLTAR --- */}
       <Host style={styles.botaoVoltar}>
-        <HStack spacing={15} alignment="center"
-        modifiers={[
-      glassEffect({ glass: { variant: 'clear', interactive: true, shape: 'circle' } }),
-    ]}>
+        <HStack spacing={15} alignment="center">
           <Button 
           systemImage='xmark'
           modifiers={[

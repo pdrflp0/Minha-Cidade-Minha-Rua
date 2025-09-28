@@ -11,6 +11,7 @@ export default function AuthLayout() {
       {/* <Stack.Screen name="login" options={{ headerShown: false }} /> */}
       <Stack.Screen name="Cadastro" options ={ {headerShown: false }} />
       <Stack.Screen name="Ocorrencia" options ={ {headerShown: false }} />
+      <Stack.Screen name="Login" options ={ {headerShown: false }} />
     </Stack>
   );
 }

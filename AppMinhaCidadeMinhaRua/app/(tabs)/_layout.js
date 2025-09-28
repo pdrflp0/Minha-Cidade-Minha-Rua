@@ -16,10 +16,15 @@ export default function TabLayout() {
         <Label>Inicio</Label>
         <Icon sf = "house.fill" drawable='home' /> 
       </NativeTabs.Trigger>
+      <NativeTabs.Trigger name='StatusScreen'  >
+        <Label>Status</Label>
+        <Icon sf = "list.bullet.clipboard.fill" drawable='fact_check' /> 
+      </NativeTabs.Trigger>
       <NativeTabs.Trigger name='Ajustes'  >
         <Label>Ajustes</Label>
         <Icon sf = "gear" drawable='settings' /> 
       </NativeTabs.Trigger>
+      
       
     </NativeTabs>
   );
