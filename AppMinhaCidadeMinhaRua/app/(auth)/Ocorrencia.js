@@ -1,18 +1,22 @@
 import styles from '../Styles';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, Platform } from 'react-native';
 import React, { useState } from 'react';
 import { View ,Alert} from 'react-native';
 import {
   Button,
   Host,
   Text,
-  Submenu,
-  Switch,
   TextField,
   VStack,
   HStack,
   Picker,
 } from '@expo/ui/swift-ui';
+import {
+  Button as ComposeButton,
+  Text as ComposeText,
+  TextField as ComposeTextField,
+  Picker as ComposePicker,
+} from '@expo/ui/jetpack-compose';
 import { glassEffect, padding, foregroundStyle, background, cornerRadius, shadow, frame, fixedSize } from '@expo/ui/swift-ui/modifiers';
 
 
@@ -23,13 +27,16 @@ export default function TelaOcorrencia() {
 
   const ocorrenciaOptions = ['Tipo de ocorrência...','Buraco na rua', 'Poste queimado', 'Árvore caída', 'Lixo acumulado'];
   const ocorrenciaTempo = ['Tempo da ocorrência...','Menos de 30 dia', 'Entre 30 e 90 dias', 'Mais de 90 dias'];
-
+if (Platform.OS === 'ios') {
   return (
     <View style={styles.conteinerPrincipalOcorrencia}>
 
       {/* --- BOTÃO DE VOLTAR --- */}
       <Host style={styles.botaoVoltar}>
-        <HStack spacing={15} alignment="center">
+        <HStack spacing={15} alignment="center"
+        modifiers={[
+      glassEffect({ glass: { variant: 'clear', interactive: true, shape: 'circle' } }),
+    ]}>
           <Button 
           systemImage='xmark'
           modifiers={[
@@ -101,6 +108,7 @@ export default function TelaOcorrencia() {
                 systemImage='camera'
                 color = "#48B67F"
                 role = "default"
+                onPress={() => Alert.alert("Câmera", "Você clicou para adicionar uma foto!")}
                 modifiers={[
                   frame({ width: 320, height: 240 }), // Define largura e altura
                 background('white'),
@@ -127,6 +135,7 @@ export default function TelaOcorrencia() {
 
               <Button
               role = "default"
+              onPress={() => Alert.alert("Salvar", "Ocorrência salva com sucesso!")}
               modifiers={[
                 frame({ width: 260 }),
                 padding({ all: 12 }),
@@ -144,6 +153,55 @@ export default function TelaOcorrencia() {
           </View>
     </View>
   );
+}
+else if (Platform.OS === 'android') {
+    return (
+      <View style={styles.conteinerPrincipalOcorrencia}>
+        {/* Campo de Endereço */}
+        <ComposeTextInput
+          placeholder="Endereço da ocorrência..."
+          value={endereco}
+          onChangeText={setEndereco}
+        />
+
+        {/* Picker Tipo */}
+        <ComposePicker
+          selectedIndex={tipoIndex}
+          options={ocorrenciaOptions}
+          onOptionSelected={({ nativeEvent: { index } }) => setTipoIndex(index)}
+        />
+
+        {/* Picker Tempo */}
+        <ComposePicker
+          selectedIndex={tempoIndex}
+          options={ocorrenciaTempo}
+          onOptionSelected={({ nativeEvent: { index } }) => setTempoIndex(index)}
+        />
+
+        {/* Botão da câmera */}
+        <ComposeButton
+          onPress={() => Alert.alert("Câmera", "Você clicou para adicionar uma foto!")}
+        >
+          Adicionar foto
+        </ComposeButton>
+
+        {/* Campo de Descrição */}
+        <ComposeTextInput
+          placeholder="Descrição da Ocorrência..."
+          value={descricao}
+          onChangeText={setDescricao}
+          multiline
+        />
+
+        {/* Botão Salvar */}
+        <ComposeButton
+          onPress={() => Alert.alert("Salvar", "Ocorrência salva com sucesso!")}
+        >
+          Salvar
+        </ComposeButton>
+      </View>
+    );
+  }
 }
 
 const stylesOcorrencia = StyleSheet.create({
