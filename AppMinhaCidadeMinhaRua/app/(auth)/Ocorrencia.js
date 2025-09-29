@@ -11,12 +11,6 @@ import {
   HStack,
   Picker,
 } from '@expo/ui/swift-ui';
-import {
-  Button as ComposeButton,
-  Text as ComposeText,
-  TextField as ComposeTextField,
-  Picker as ComposePicker,
-} from '@expo/ui/jetpack-compose';
 import { glassEffect, padding, foregroundStyle, background, cornerRadius, shadow, frame, fixedSize } from '@expo/ui/swift-ui/modifiers';
 
 

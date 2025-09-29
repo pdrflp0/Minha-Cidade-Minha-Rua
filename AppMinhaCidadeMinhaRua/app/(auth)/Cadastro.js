@@ -20,8 +20,8 @@ export default function Telacadastro() {
       <View style={styles.glassView}>
 
         <Image style={styles.predios} source = {require('../../assets/images/Predios.png')}/>
-        <GlassView style={styles.glassBackground} glassEffectStyle="clear" isInteractive  />
-        <GlassView style={styles.glassBackground} glassEffectStyle="clear" isInteractive  />
+        <GlassView style={styles.glassBackground} glassEffectStyle="regular" isInteractive  />
+        
         
         <Text style={styles.title}>Crie sua conta</Text>
         <TextInput

@@ -15,8 +15,8 @@ export default function TelaLogin() {
       <View style={styles.glassView}>
 
         <Image style={styles.predios} source = {require('../../assets/images/Predios.png')}/>
-        <GlassView style={styles.glassBackground} glassEffectStyle="clear" isInteractive  />
-        <GlassView style={styles.glassBackground} glassEffectStyle="clear" isInteractive  />
+        <GlassView style={styles.glassBackground} glassEffectStyle="regular" isInteractive  />
+
         
 
         

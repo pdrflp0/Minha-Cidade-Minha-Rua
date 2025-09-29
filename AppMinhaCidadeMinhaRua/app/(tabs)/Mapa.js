@@ -13,6 +13,7 @@ import { useRouter } from 'expo-router';
 import { BlurView } from 'expo-blur';
 import styles from '../StylesMapa'; // Usaremos a versão corrigida abaixo
 
+
 export default function MapaScreen() {
   const router = useRouter();
   const [isFilterModalVisible, setFilterModalVisible] = useState(false); // Estado para controlar o modal de filtro
