@@ -42,7 +42,7 @@ export default function TelaLogin() {
           <Text style={styles.textEsqueceuSenha}>Esqueceu a senha?</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.botaoCadastroLogin}>
+        <TouchableOpacity style={styles.botaoCadastroLogin} onPress={() => navigation.navigate('Mapa')}>
           <Text style={styles.textoCadastroLogin}>Entrar</Text>
         </TouchableOpacity>
         <View style={styles.viewImagemCeara}>

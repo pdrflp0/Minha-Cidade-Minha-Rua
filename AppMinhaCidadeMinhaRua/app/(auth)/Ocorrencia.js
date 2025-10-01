@@ -126,7 +126,7 @@ if (Platform.OS === 'ios') {
 
               <Button
               role = "default"
-              onPress={() => Alert.alert("Salvar", "Ocorrência salva com sucesso!")}
+              onPress={() => navigation.navigate('StatusScreen')}
               modifiers={[
                 frame({ width: 260 }),
                 padding({ all: 12 }),
