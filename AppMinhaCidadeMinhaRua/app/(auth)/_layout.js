@@ -1,5 +1,4 @@
-
-import { createNativeStackNavigator } from '@react-navigation/native-stack'; // o import do layout
+import { NavigationContainer } from '@react-navigation/native';
 import Login from '../(auth)/Login';
 import Cadastro from '../(auth)/Cadastro';
 import Mapa from '../(tabs)/Mapa';
@@ -12,6 +11,7 @@ const Stack = createStackNavigator();
 // Este layout gerencia a navegação DENTRO do fluxo de autenticação.
 export default function AuthLayout() {
   return (
+    <NavigationContainer>
     <Stack.Navigator initialRouteName="Cadastro" screenOptions={{ headerShown: false }}>
       {/* A tela de login não precisa de um título de cabeçalho visível */}
       {/* <Stack.Screen name="login" options={{ headerShown: false }} /> */}
@@ -21,5 +21,6 @@ export default function AuthLayout() {
       <Stack.Screen name="Ocorrencia" component={Ocorrencia}/>
       <Stack.Screen name="StatusScreen" component={StatusScreen} />
     </Stack.Navigator>
+    </NavigationContainer>
   );
 }
