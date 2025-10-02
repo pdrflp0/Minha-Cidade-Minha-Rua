@@ -4,7 +4,6 @@ import styles from '../Styles';
 import { Host } from '@expo/ui/swift-ui';
 import { glassEffect, padding } from '@expo/ui/swift-ui/modifiers';
 import { GlassView } from 'expo-glass-effect';
-import { zIndex } from '@expo/ui/jetpack-compose';
 
 
 export default function TelaLogin() {
@@ -16,8 +15,8 @@ export default function TelaLogin() {
       <View style={styles.glassView}>
 
         <Image style={styles.predios} source = {require('../../assets/images/Predios.png')}/>
-        <GlassView style={styles.glassBackground} glassEffectStyle="clear" isInteractive  />
-        <GlassView style={styles.glassBackground} glassEffectStyle="clear" isInteractive  />
+        <GlassView style={styles.glassBackground} glassEffectStyle="regular" isInteractive  />
+
         
 
         
@@ -39,11 +38,11 @@ export default function TelaLogin() {
         />
 
 
-      <TouchableOpacity >
-          <Text>Esqueceu a senha?</Text>
+        <TouchableOpacity style={styles.botaoEsqueceuSenha}>
+          <Text style={styles.textEsqueceuSenha}>Esqueceu a senha?</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.botaoCadastroLogin}>
+        <TouchableOpacity style={styles.botaoCadastroLogin} onPress={() => navigation.navigate('Mapa')}>
           <Text style={styles.textoCadastroLogin}>Entrar</Text>
         </TouchableOpacity>
         <View style={styles.viewImagemCeara}>

@@ -200,7 +200,17 @@ const styles = StyleSheet.create({
     left: 25,
   }, link_esqueceusenha: {
     zIndex: 2,
-},
+}, botaoEsqueceuSenha:{ 
+
+      marginVertical: 10, 
+      zIndex: 1, 
+}, textEsqueceuSenha:{
+      color: PretoPrincipal, 
+      fontSize: 15,
+      fontFamily: fontePrincipal,
+      textDecorationLine: 'underline',
+      fontWeight: '100',
+}
 
 });
 export default styles;
