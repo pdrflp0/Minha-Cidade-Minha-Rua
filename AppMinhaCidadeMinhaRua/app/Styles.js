@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
       backgroundColor: Branco,
       borderRadius: 10,
       paddingHorizontal: 15,
-      fontSize: 15,
+      fontSize: 15,//test
       color: PretoPrincipal, 
       borderWidth: 1,
       borderColor: cinzaTextoEBoradas,
