@@ -11,10 +11,12 @@ import {
   HStack,
   Picker,
 } from '@expo/ui/swift-ui';
+import { useRouter } from 'expo-router'; // em todas as telas
 import { glassEffect, padding, foregroundStyle, background, cornerRadius, shadow, frame, fixedSize } from '@expo/ui/swift-ui/modifiers';
 
 
 export default function TelaOcorrencia() {
+    const router = useRouter();
   const [endereco, setEndereco] = useState('');
   const [descricao, setDescricao] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0); // Inicia com o primeiro item selecionado
@@ -34,6 +36,7 @@ if (Platform.OS === 'ios') {
             padding({ all: 10 }),
             glassEffect({ glass: { variant: 'clear', interactive: true, shape: 'circle' } }),
           ]}
+          onPress={() => router.push('/(tabs)/Mapa')} tela ocorrencia botao voltar
         />
 
         <Text size={17} weight="semibold">

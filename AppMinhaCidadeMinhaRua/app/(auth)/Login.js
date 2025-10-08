@@ -4,9 +4,11 @@ import styles from '../Styles';
 import { Host } from '@expo/ui/swift-ui';
 import { glassEffect, padding } from '@expo/ui/swift-ui/modifiers';
 import { GlassView } from 'expo-glass-effect';
+import { useRouter } from 'expo-router'; // em todas as telas
 
 
 export default function TelaLogin() {
+    const router = useRouter();
   return (
     <View style={styles.ConteinerPrincipal}>
       <View style={styles.viewLogo}>
@@ -42,12 +44,13 @@ export default function TelaLogin() {
           <Text style={styles.textEsqueceuSenha}>Esqueceu a senha?</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.botaoCadastroLogin} onPress={() => navigation.navigate('Mapa')}>
+        <TouchableOpacity style={styles.botaoCadastroLogin} onPress={() => router.push('/(tabs)/Mapa')}>
           <Text style={styles.textoCadastroLogin}>Entrar</Text>
         </TouchableOpacity>
         <View style={styles.viewImagemCeara}>
-          <Image style={styles.imagemCeara} source = {require('../../assets/images/LogoCeara.png')}/>
-          <Text style={styles.textoImagemCeara}>Apoio, governo do ceará  </Text>
+          <Text style={styles.textoImagemCeara}>APOIO: </Text>
+          <Image style={styles.imagemCeara} source = {require('../../assets/images/logoCeara.png')}/>
+          
         </View>
 
       </View>

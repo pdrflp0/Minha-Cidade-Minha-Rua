@@ -3,15 +3,18 @@ import { Image, Text, TextInput, TouchableOpacity, View, Platform } from 'react-
 import styles from '../Styles';
 import React, { useState } from 'react';
 import { GlassView } from 'expo-glass-effect';
+import { useRouter, Redirect } from 'expo-router'; // em todas as telas
 //teste
 
 export default function Telacadastro() {
+    const router = useRouter();
   const [senha, setSenha] = useState('');
   const [email, setEmail] = useState('');
   const [ripitaSenha, setRepitaSenha] = useState('');
   const [nome, setNome] = useState('');
 
-  return (
+  return  (
+    
     
     <View style={styles.ConteinerPrincipal}>
       <View style={styles.viewLogo}>
@@ -62,14 +65,13 @@ export default function Telacadastro() {
           value={ripitaSenha}
           onValueChange={setRepitaSenha}
         />
-        <TouchableOpacity style={styles.botaoCadastroLogin}>
+        <TouchableOpacity style={styles.botaoCadastroLogin} onPress={() => router.push('/(tabs)/Mapa')}>
           <Text style={styles.textoCadastroLogin}>Criar Conta</Text>
         </TouchableOpacity>
         <View style={styles.viewImagemCeara}>
-          <Image style={styles.imagemCeara} source = {require('../../assets/images/LogoCeara.png')}/>
-          <Text style={styles.textoImagemCeara}>Apoio, governo do ceará  </Text>
+          <Text style={styles.textoImagemCeara}>APOIO: </Text>
+          <Image style={styles.imagemCeara} source = {require('../../assets/images/logoCeara.png')}/>
         </View>
-
       </View>
     </View>
   );

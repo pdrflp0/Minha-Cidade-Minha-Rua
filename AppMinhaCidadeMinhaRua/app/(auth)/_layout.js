@@ -6,6 +6,7 @@ import Mapa from '../(tabs)/Mapa';
 import Ocorrencia from '../(auth)/Ocorrencia'
 import StatusScreen from '../(tabs)/StatusScreen'
 import { createStackNavigator } from '@react-navigation/stack';
+import { useRouter } from 'expo-router'; // em todas as telas
 
 const Stack = createStackNavigator();
 
