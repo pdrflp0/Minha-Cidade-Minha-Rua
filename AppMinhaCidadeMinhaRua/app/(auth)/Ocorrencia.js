@@ -1,11 +1,10 @@
-import styles from '../Styles';
-import { StyleSheet, Platform } from 'react-native';
-import React, { useState } from 'react';
-import { View ,Alert} from 'react-native';
+// 1. IMPORTAÇÕES - Adicionamos Modal e FlatList
 import {
-  Button,
-  Host,
+  StyleSheet,
+  View,
+  Alert,
   Text,
+<<<<<<< Updated upstream
   TextField,
   VStack,
   HStack,
@@ -15,16 +14,95 @@ import { glassEffect, padding, foregroundStyle, background, cornerRadius, shadow
 
 
 export default function TelaOcorrencia() {
+=======
+  TextInput,
+  TouchableOpacity,
+  ScrollView,
+  Modal,      // <-- Para a janela de seleção
+  FlatList,   // <-- Para renderizar a lista de opções
+} from 'react-native';
+import React, { useState } from 'react';
+import { useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+// NOVO: Componente para o nosso Picker customizado
+const CustomPicker = ({ label, options, selectedValue, onValueChange }) => {
+  const [modalVisible, setModalVisible] = useState(false);
+
+  const renderOption = ({ item }) => (
+    <TouchableOpacity
+      style={styles.optionButton}
+      onPress={() => {
+        onValueChange(item);
+        setModalVisible(false);
+      }}
+    >
+      <Text style={[styles.optionText, selectedValue === item && styles.selectedOptionText]}>
+        {item}
+      </Text>
+      {selectedValue === item && <Ionicons name="checkmark-circle" size={24} color="#48B67F" />}
+    </TouchableOpacity>
+  );
+
+  return (
+    <>
+      <TouchableOpacity style={styles.pickerButton} onPress={() => setModalVisible(true)}>
+        <Text style={[styles.pickerText, !selectedValue && styles.placeholderText]}>
+          {selectedValue || label}
+        </Text>
+        <Ionicons name="chevron-down" size={20} color="#888" />
+      </TouchableOpacity>
+
+      <Modal
+        animationType="fade"
+        transparent={true}
+        visible={modalVisible}
+        onRequestClose={() => setModalVisible(false)}
+      >
+        <TouchableOpacity style={styles.modalOverlay} activeOpacity={1} onPressOut={() => setModalVisible(false)}>
+          <View style={styles.modalContent}>
+            <FlatList
+              data={options}
+              renderItem={renderOption}
+              keyExtractor={(item) => item}
+            />
+          </View>
+        </TouchableOpacity>
+      </Modal>
+    </>
+  );
+};
+
+
+export default function TelaOcorrencia() {
+  const router = useRouter();
+
+>>>>>>> Stashed changes
   const [endereco, setEndereco] = useState('');
   const [descricao, setDescricao] = useState('');
-  const [selectedIndex, setSelectedIndex] = useState(0); // Inicia com o primeiro item selecionado
+  
+  const [tipoOcorrencia, setTipoOcorrencia] = useState(null); // Inicia como null
+  const [tempoOcorrencia, setTempoOcorrencia] = useState(null); // Inicia como null
 
-  const ocorrenciaOptions = ['Tipo de ocorrência...','Buraco na rua', 'Poste queimado', 'Árvore caída', 'Lixo acumulado'];
-  const ocorrenciaTempo = ['Tempo da ocorrência...','Menos de 30 dia', 'Entre 30 e 90 dias', 'Mais de 90 dias'];
-if (Platform.OS === 'ios') {
+  const ocorrenciaOptions = ['Buraco na rua', 'Poste queimado', 'Árvore caída', 'Lixo acumulado'];
+  const ocorrenciaTempo = ['Menos de 30 dias', 'Entre 30 e 90 dias', 'Mais de 90 dias'];
+
+  const handleSalvar = () => {
+    Alert.alert("Ocorrência Salva!", "A sua ocorrência foi registada com sucesso.");
+    router.push('/(tabs)/StatusScreen');
+  };
+
   return (
-    <View style={styles.conteinerPrincipalOcorrencia}>
+    <SafeAreaView style={styles.container}>
+      <View style={styles.header}>
+        <TouchableOpacity onPress={() => router.push('/(tabs)/Mapa')} style={styles.backButton}>
+          <Ionicons name="close" size={28} color="#555" />
+        </TouchableOpacity>
+        <Text style={styles.headerTitle}>Nova Ocorrência</Text>
+      </View>
 
+<<<<<<< Updated upstream
       {/* --- BOTÃO DE VOLTAR --- */}
       <Host style={styles.botaoVoltar}>
         <HStack spacing={15} alignment="center">
@@ -40,169 +118,175 @@ if (Platform.OS === 'ios') {
           Nova Ocorrência
         </Text>
         </HStack>
+=======
+      <ScrollView contentContainerStyle={styles.content}>
+>>>>>>> Stashed changes
         
-      </Host>
-
-      {/* --- CONTEÚDO CENTRAL --- */}
-          <View style={styles.viewOcorrenciaCima}>
-            <Host >
-              <VStack spacing={20} alignment="center">
-                <TextField
-                placeholder="Endereço da ocorrência..."
-                value={endereco}
-                onValueChange={setEndereco}
-                keyboardType="default"
-                modifiers={[
-                  frame({ width: 300}), // Define a largura
-                  padding({ all: 10 }),
-                  background('#ffffffff'),
-                  cornerRadius(20),
-                ]}
-              />
-
-                <Picker style ={stylesOcorrencia.pickerConteiner}
-              options={ocorrenciaOptions}
-              selectedIndex={selectedIndex ?? 0}
-              label='Tipo de Ocorrência'
-              onOptionSelected={({ nativeEvent: { index } }) => {
-                if (index > 0){
-                  setSelectedIndex(index);
-                } else{
-                  setSelectedIndex(index);
-                }
-                }}
-                modifiers={[
-                glassEffect({ glass: { variant: 'clear', interactive: true, shape: 'roundedRectangle' } }),]}
-                variant="menu"/>
-                
-
-                <Picker style ={stylesOcorrencia.pickerConteiner}
-              options={ocorrenciaTempo}
-              selectedIndex={selectedIndex ?? 0}
-              label='tempo da Ocorrência'
-              onOptionSelected={({ nativeEvent: { index } }) => {
-                if (index > 0){
-                  setSelectedIndex(index);
-                } else{
-                  setSelectedIndex(index);
-                }
-                }}
-                modifiers={[
-                glassEffect({ glass: { variant: 'clear', interactive: true, shape: 'roundedRectangle' } }),]}
-                variant="menu"/>
-                
-
-              
-              
-
-                <Button 
-                systemImage='camera'
-                color = "#48B67F"
-                role = "default"
-                onPress={() => Alert.alert("Câmera", "Você clicou para adicionar uma foto!")}
-                modifiers={[
-                  frame({ width: 320, height: 240 }), // Define largura e altura
-                background('white'),
-                cornerRadius(20),
-
-                ]}
-                >Adicionar foto</Button>
-
-                <TextField
-                placeholder="Descricao da Ocorrência..."
-                keyboardType="default"
-                value={descricao}
-              onValueChange={setDescricao}
-                placeholderTextColor="#626262" // Cor do placeholder
-                autoCapitalize="none"
-                axis="vertical"
-                modifiers={[
-                  frame({ width: 300, height: 140 }), // Define largura e altura
-                padding({ all: 12 }),
-                background('white'),
-                cornerRadius(20),
-                ]}
-              />
-
-              <Button
-              role = "default"
-              onPress={() => navigation.navigate('StatusScreen')}
-              modifiers={[
-                frame({ width: 260 }),
-                padding({ all: 12 }),
-                background('#48B67F'), // Cor verde do seu design
-                cornerRadius(20),
-              ]}
-            >
-              <Text weight="semibold" style={{ color: 'white' }}>
-                Salvar
-              </Text>
-            </Button>
-
-              </VStack>
-            </Host>
-          </View>
-    </View>
-  );
-}
-else if (Platform.OS === 'android') {
-    return (
-      <View style={styles.conteinerPrincipalOcorrencia}>
-        {/* Campo de Endereço */}
-        <ComposeTextInput
+        <TextInput
+          style={styles.input}
           placeholder="Endereço da ocorrência..."
           value={endereco}
           onChangeText={setEndereco}
         />
 
-        {/* Picker Tipo */}
-        <ComposePicker
-          selectedIndex={tipoIndex}
+        {/* MUDANÇA: Usando o nosso novo CustomPicker */}
+        <CustomPicker
+          label="Tipo de ocorrência..."
           options={ocorrenciaOptions}
-          onOptionSelected={({ nativeEvent: { index } }) => setTipoIndex(index)}
+          selectedValue={tipoOcorrencia}
+          onValueChange={setTipoOcorrencia}
         />
 
-        {/* Picker Tempo */}
-        <ComposePicker
-          selectedIndex={tempoIndex}
+        {/* MUDANÇA: Usando o nosso novo CustomPicker */}
+        <CustomPicker
+          label="Tempo da ocorrência..."
           options={ocorrenciaTempo}
-          onOptionSelected={({ nativeEvent: { index } }) => setTempoIndex(index)}
+          selectedValue={tempoOcorrencia}
+          onValueChange={setTempoOcorrencia}
         />
 
-        {/* Botão da câmera */}
-        <ComposeButton
-          onPress={() => Alert.alert("Câmera", "Você clicou para adicionar uma foto!")}
-        >
-          Adicionar foto
-        </ComposeButton>
+        <TouchableOpacity style={styles.photoButton} onPress={() => Alert.alert("Câmera", "Você clicou para adicionar uma foto!")}>
+          <Ionicons name="camera" size={32} color="#48B67F" />
+          <Text style={styles.photoButtonText}>Adicionar foto</Text>
+        </TouchableOpacity>
 
-        {/* Campo de Descrição */}
-        <ComposeTextInput
+        <TextInput
+          style={[styles.input, styles.textArea]}
           placeholder="Descrição da Ocorrência..."
           value={descricao}
           onChangeText={setDescricao}
-          multiline
+          multiline={true}
+          textAlignVertical="top"
         />
 
-        {/* Botão Salvar */}
-        <ComposeButton
-          onPress={() => Alert.alert("Salvar", "Ocorrência salva com sucesso!")}
-        >
-          Salvar
-        </ComposeButton>
-      </View>
-    );
-  }
+        <TouchableOpacity style={styles.saveButton} onPress={handleSalvar}>
+          <Text style={styles.saveButtonText}>Salvar</Text>
+        </TouchableOpacity>
+
+      </ScrollView>
+    </SafeAreaView>
+  );
 }
-
-const stylesOcorrencia = StyleSheet.create({
-  pickerConteiner:{
-    width: 500,
-    height: 500,
-    flex:0.43,
-
-
-
-
+  
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F2F2F2',
   },
-})
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 10,
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#EAEAEA',
+  },
+  backButton: {
+    padding: 5,
+  },
+  headerTitle: {
+    fontSize: 17,
+    fontWeight: '600',
+    marginLeft: 15,
+    color: '#333',
+  },
+  content: {
+    padding: 20,
+    alignItems: 'center',
+    gap: 20,
+  },
+  input: {
+    width: '100%',
+    backgroundColor: 'white',
+    borderRadius: 10,
+    paddingHorizontal: 15,
+    paddingVertical: 12,
+    fontSize: 16,
+    borderWidth: 1,
+    borderColor: '#EFEFEF',
+  },
+  pickerButton: {
+    width: '100%',
+    backgroundColor: 'white',
+    borderRadius: 10,
+    paddingHorizontal: 15,
+    paddingVertical: 14,
+    borderWidth: 1,
+    borderColor: '#EFEFEF',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  pickerText: {
+    fontSize: 16,
+    color: '#333',
+  },
+  placeholderText: {
+    color: '#888',
+  },
+  photoButton: {
+    width: '100%',
+    height: 200,
+    backgroundColor: 'white',
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#EFEFEF',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 10,
+  },
+  photoButtonText: {
+    fontSize: 16,
+    color: '#48B67F',
+  },
+  textArea: {
+    height: 140,
+  },
+  saveButton: {
+    width: '100%',
+    backgroundColor: '#48B67F',
+    borderRadius: 10,
+    padding: 14,
+    alignItems: 'center',
+  },
+  saveButtonText: {
+    color: 'white',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  // --- Estilos para o Modal do Picker ---
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.4)', // Fundo escurecido
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  modalContent: {
+    backgroundColor: 'white',
+    borderRadius: 14,
+    padding: 10,
+    width: '80%',
+    maxHeight: '50%',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 5,
+  },
+  optionButton: {
+    paddingVertical: 15,
+    paddingHorizontal: 10,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  optionText: {
+    fontSize: 16,
+    color: '#333',
+  },
+  selectedOptionText: {
+    fontWeight: 'bold',
+    color: '#48B67F',
+  },
+});
+
