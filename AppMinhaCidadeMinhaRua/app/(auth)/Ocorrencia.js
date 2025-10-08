@@ -10,10 +10,12 @@ import {
   HStack,
   Picker,
 } from '@expo/ui/swift-ui';
+import { useRouter } from 'expo-router'; // em todas as telas
 import { glassEffect, padding, foregroundStyle, background, cornerRadius, shadow, frame, fixedSize } from '@expo/ui/swift-ui/modifiers';
 
 
 export default function TelaOcorrencia() {
+<<<<<<< HEAD
 =======
   TextInput,
   TouchableOpacity,
@@ -79,6 +81,9 @@ export default function TelaOcorrencia() {
   const router = useRouter();
 
 >>>>>>> Stashed changes
+=======
+    const router = useRouter();
+>>>>>>> main
   const [endereco, setEndereco] = useState('');
   const [descricao, setDescricao] = useState('');
   
@@ -112,6 +117,7 @@ export default function TelaOcorrencia() {
             padding({ all: 10 }),
             glassEffect({ glass: { variant: 'clear', interactive: true, shape: 'circle' } }),
           ]}
+          onPress={() => router.push('/(tabs)/Mapa')} tela ocorrencia botao voltar
         />
 
         <Text size={17} weight="semibold">

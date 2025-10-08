@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
       backgroundColor: Branco,
       borderRadius: 10,
       paddingHorizontal: 15,
-      fontSize: 15,
+      fontSize: 15,//test
       color: PretoPrincipal, 
       borderWidth: 1,
       borderColor: cinzaTextoEBoradas,
@@ -97,22 +97,22 @@ const styles = StyleSheet.create({
       justifyContent: "center", // centraliza verticalmente
       alignItems: "center",     // centraliza horizontalmente
     }, imagemCeara:{
-      width: 40,
-      height: 55,
+      width: 150,
+      height: 49,
       zIndex: 1,
       marginRight: 5,
     }, viewImagemCeara:{
        position: "absolute", // fixa no fundo
-      bottom: 15,           // distância da borda inferior
-      left: 20,             // distância da borda esquerda
-      flexDirection: "row", // deixa imagem e texto lado a lado
-      alignItems: "center"
+      bottom: 20,           // distância da borda inferior
+      left: 20,             
+      alignItems: "flex-start",
     }, textoImagemCeara:{
-      fontSize: 15,
+      fontSize: 13,
       zIndex: 1,
-      fontFamily: fontePrincipal,
-      color: PretoPrincipal,
+      fontFamily: 'Kanit',
       fontWeight: 'bold',
+      color: '#333',
+      marginBottom:8,
     },// MAPA
   mapContainer: {
     flex: 1,
