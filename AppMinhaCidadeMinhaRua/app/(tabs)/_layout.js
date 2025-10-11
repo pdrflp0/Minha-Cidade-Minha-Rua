@@ -12,7 +12,7 @@ export default function TabLayout() {
         headerShown: false, 
       }}
     >
-      <NativeTabs.Trigger name='Mapa'  >
+      <NativeTabs.Trigger name='index'  >
         <Label>Inicio</Label>
         <Icon sf = "house.fill" drawable='home' /> 
       </NativeTabs.Trigger>

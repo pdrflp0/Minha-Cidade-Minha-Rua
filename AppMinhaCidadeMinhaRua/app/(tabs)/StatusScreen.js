@@ -1,7 +1,8 @@
 import React from 'react';
-import { View, Text, StyleSheet, FlatList, SafeAreaView } from 'react-native';
+import { View, Text, StyleSheet, FlatList } from 'react-native';
 import OcorrenciaCard from '../OcorrenciaCard'; // Importa o nosso cartão
 import { ocorrencias } from '../DadosOcorrencias'; // Importa os nossos dados
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function StatusScreen() {
   return (

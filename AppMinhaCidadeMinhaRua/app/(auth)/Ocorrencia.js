@@ -36,7 +36,7 @@ if (Platform.OS === 'ios') {
             padding({ all: 10 }),
             glassEffect({ glass: { variant: 'clear', interactive: true, shape: 'circle' } }),
           ]}
-          onPress={() => router.push('/(tabs)/Mapa')} tela ocorrencia botao voltar
+          onPress={() => router.replace('/(tabs)')} tela ocorrencia botao voltar
         />
 
         <Text size={17} weight="semibold">

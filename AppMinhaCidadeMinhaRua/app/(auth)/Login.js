@@ -44,12 +44,12 @@ export default function TelaLogin() {
           <Text style={styles.textEsqueceuSenha}>Esqueceu a senha?</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.botaoCadastroLogin} onPress={() => router.push('/(tabs)/Mapa')}>
+        <TouchableOpacity style={styles.botaoCadastroLogin} onPress={() => router.replace('/(tabs)')}>
           <Text style={styles.textoCadastroLogin}>Entrar</Text>
         </TouchableOpacity>
         <View style={styles.viewImagemCeara}>
           <Text style={styles.textoImagemCeara}>APOIO: </Text>
-          <Image style={styles.imagemCeara} source = {require('../../assets/images/logoCeara.png')}/>
+          <Image style={styles.imagemCeara} source = {require('../../assets/images/LogoCeara.png')}/>
           
         </View>
 
