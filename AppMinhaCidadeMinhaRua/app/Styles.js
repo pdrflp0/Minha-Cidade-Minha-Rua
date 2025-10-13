@@ -209,10 +209,6 @@ const styles = StyleSheet.create({
       fontSize: 15,
       fontFamily: fontePrincipal,
       textDecorationLine: 'underline',
-<<<<<<< Updated upstream
-      fontWeight: '100',
-}
-=======
       fontWeight: '100',//teste
 }, textnaopossuiconta:{
       color: PretoPrincipal, 
@@ -225,7 +221,6 @@ const styles = StyleSheet.create({
       marginVertical: 10, 
       zIndex: 1, 
 },
->>>>>>> Stashed changes
 
 });
 export default styles;
