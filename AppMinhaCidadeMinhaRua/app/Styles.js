@@ -209,7 +209,7 @@ const styles = StyleSheet.create({
       fontSize: 15,
       fontFamily: fontePrincipal,
       textDecorationLine: 'underline',
-      fontWeight: '100',
+      fontWeight: '100',//teste
 }
 
 });
