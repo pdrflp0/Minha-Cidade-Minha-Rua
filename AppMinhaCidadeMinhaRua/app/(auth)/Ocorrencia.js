@@ -129,7 +129,7 @@ if (Platform.OS === 'ios') {
 
               <Button
               role = "default"
-              onPress={() => navigation.navigate('StatusScreen')}
+              onPress={() => router.replace('/(tabs)')}
               modifiers={[
                 frame({ width: 260 }),
                 padding({ all: 12 }),
