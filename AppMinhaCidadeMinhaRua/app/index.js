@@ -9,5 +9,5 @@ import { Redirect } from 'expo-router';
 export default function StartPage() {
   // A propriedade 'href' deve corresponder ao nome do teu ficheiro de login.
   // Se o teu ficheiro for 'Login.js', a rota é '/Login'.
-  return <Redirect href="/esqueceuSenha" />;
+  return <Redirect href="/Login" />;
 }
