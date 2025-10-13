@@ -209,8 +209,23 @@ const styles = StyleSheet.create({
       fontSize: 15,
       fontFamily: fontePrincipal,
       textDecorationLine: 'underline',
+<<<<<<< Updated upstream
       fontWeight: '100',
 }
+=======
+      fontWeight: '100',//teste
+}, textnaopossuiconta:{
+      color: PretoPrincipal, 
+      fontSize: 15,
+      fontFamily: fontePrincipal,
+      textDecorationLine: 'underline',
+      fontWeight: '100',//teste
+}, botaonaopossuiconta:{ 
+
+      marginVertical: 10, 
+      zIndex: 1, 
+},
+>>>>>>> Stashed changes
 
 });
 export default styles;
