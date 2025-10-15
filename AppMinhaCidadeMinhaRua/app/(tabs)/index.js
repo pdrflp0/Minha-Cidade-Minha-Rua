@@ -11,8 +11,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { BlurView } from 'expo-blur';
+import { WebView } from 'react-native-webview';
 import styles from '../StylesMapa'; // Usaremos a versão corrigida abaixo
 
+const mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=-38.6436%2C-3.8055%2C-38.4095%2C-3.6574&layer=mapnik`;
 
 export default function MapaScreen() {
   const router = useRouter();
@@ -30,13 +32,15 @@ export default function MapaScreen() {
 
   return (
     // Mantemos o estilo do placeholder para o fundo
-    <SafeAreaView style={styles.mapPlaceholder}>
+    <SafeAreaView style={styles.container}>
       <StatusBar barStyle="dark-content" />
 
-      {/* Placeholder do Mapa */}
-      <Ionicons name="map-outline" size={80} color="rgba(0,0,0,0.2)" />
-      <Text style={styles.placeholderText}>Mapa será carregado aqui</Text>
-      <Text style={styles.placeholderSubtext}>Fortaleza, CE</Text>
+      {/* MUDANÇA 3: O placeholder foi substituído pelo WebView */}
+      <WebView
+        originWhitelist={['*']}
+        source={{ uri: mapUrl }}
+        style={styles.webview}
+      />
 
       {/* Botão de Adicionar Ocorrência (Direita, agora do mesmo tamanho do filtro) */}
       <BlurView style={styles.addButtonContainer} intensity={100} tint="light">

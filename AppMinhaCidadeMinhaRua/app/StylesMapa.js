@@ -1,10 +1,21 @@
 import { StyleSheet, StatusBar } from 'react-native';
 
 const styles = StyleSheet.create({
-  // Manter os estilos do placeholder, já que não estamos usando o mapa real
+  // MUDANÇA 1: Adicionado um container principal para a tela.
+  container: {
+    flex: 1,
+  },
+  // MUDANÇA 2: Adicionado um estilo para o WebView preencher a tela.
+  webview: {
+    flex: 1,
+  },
+
+  // --- SEUS ESTILOS EXISTENTES (Mantidos) ---
+  // Obs: Os estilos abaixo não são mais usados pela tela do mapa, 
+  // mas foram mantidos conforme solicitado.
   mapPlaceholder: {
     flex: 1,
-    backgroundColor: '#BDE0FE', // Cor de fundo do placeholder
+    backgroundColor: '#BDE0FE',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -18,12 +29,12 @@ const styles = StyleSheet.create({
     color: 'rgba(0,0,0,0.4)',
   },
   
-  // Botão Adicionar (Direita) - Agora com o mesmo tamanho do botão de filtro
+  // Estilos dos botões (mantidos como estão)
   addButtonContainer: {
     position: 'absolute',
-    width: 55,  // MUDANÇA: Mesmo tamanho do filtro
-    height: 55, // MUDANÇA: Mesmo tamanho do filtro
-    borderRadius: 27.5, // MUDANÇA: Ajuste do raio para circular
+    width: 55,
+    height: 55,
+    borderRadius: 27.5,
     bottom: 110,
     right: 20,
     overflow: 'hidden',
@@ -33,8 +44,6 @@ const styles = StyleSheet.create({
     shadowRadius: 5,
     elevation: 8,
   },
-  
-  // Botão Filtro (Esquerda) - Mantido como está
   filterButtonContainer: {
     position: 'absolute',
     width: 55,
@@ -49,8 +58,6 @@ const styles = StyleSheet.create({
     shadowRadius: 5,
     elevation: 8,
   },
-  
-  // Estilo genérico para o conteúdo clicável dos botões
   touchableButton: {
     flex: 1,
     width: '100%',
