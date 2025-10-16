@@ -1,23 +1,11 @@
 import styles from '../Styles';
-import { StyleSheet, Platform, Alert, View } from 'react-native';
+import { StyleSheet, Platform, Alert, View, TextInput, TouchableOpacity, Button, Text } from 'react-native';
+import { FontAwesome6 } from '@expo/vector-icons';
 import React, { useState } from 'react';
-import {
-  Button,
-  Host,
-  Text,
-  TextField,
-  VStack,
-  HStack,
-  Picker,
-} from '@expo/ui/swift-ui';
+import { GlassView, GlassContainer } from 'expo-glass-effect';
+
 import { useRouter } from 'expo-router';
-import {
-  glassEffect,
-  padding,
-  background,
-  cornerRadius,
-  frame,
-} from '@expo/ui/swift-ui/modifiers';
+
 import { db } from '../firebaseConfig'; //  Importa o Firestore
 
 export default function TelaOcorrencia() {
@@ -77,191 +65,56 @@ export default function TelaOcorrencia() {
   };
 
   // ====== Interface iOS ======
-  if (Platform.OS === 'ios') {
+  
     return (
       <View style={styles.conteinerPrincipalOcorrencia}>
-        <Host style={styles.botaoVoltar}>
-          <HStack spacing={15} alignment="center">
-            <Button
-              systemImage="xmark"
-              modifiers={[
-                padding({ all: 10 }),
-                glassEffect({
-                  glass: {
-                    variant: 'clear',
-                    interactive: true,
-                    shape: 'circle',
-                  },
-                }),
-              ]}
-              onPress={() => router.replace('/(tabs)')}
-            />
-            <Text size={17} weight="semibold">
-              Nova Ocorrência
-            </Text>
-          </HStack>
-        </Host>
+        <GlassContainer style={stylesOcorrencia.ButaoVoltarGlassConteiner} intensity={100} tint="light">
+          <GlassView style={stylesOcorrencia.botaoVoltarGlass} glassEffectStyle="regular" isInteractive>
+            <TouchableOpacity onPress={() => router.replace('/(tabs)')}>
+              <FontAwesome6 name="xmark" size={20} color="#48B67F" />
+            </TouchableOpacity>
+          </GlassView>
+        </GlassContainer>
 
-        <View style={styles.viewOcorrenciaCima}>
-          <Host>
-            <VStack spacing={20} alignment="center">
-              {/* Campo Endereço */}
-              <TextField
-                placeholder="Endereço da ocorrência..."
-                value={endereco}
-                onValueChange={setEndereco}
-                keyboardType="default"
-                modifiers={[
-                  frame({ width: 300 }),
-                  padding({ all: 10 }),
-                  background('#fff'),
-                  cornerRadius(20),
-                ]}
-              />
-
-              {/* Picker Tipo */}
-              <Picker
-                style={stylesOcorrencia.pickerConteiner}
-                options={ocorrenciaOptions}
-                selectedIndex={tipoIndex ?? 0}
-                label="Tipo de Ocorrência"
-                onOptionSelected={({ nativeEvent: { index } }) =>
-                  setTipoIndex(index)
-                }
-                modifiers={[
-                  glassEffect({
-                    glass: {
-                      variant: 'clear',
-                      interactive: true,
-                      shape: 'roundedRectangle',
-                    },
-                  }),
-                ]}
-                variant="menu"
-              />
-
-              {/* Picker Tempo */}
-              <Picker
-                style={stylesOcorrencia.pickerConteiner}
-                options={ocorrenciaTempo}
-                selectedIndex={tempoIndex ?? 0}
-                label="Tempo da Ocorrência"
-                onOptionSelected={({ nativeEvent: { index } }) =>
-                  setTempoIndex(index)
-                }
-                modifiers={[
-                  glassEffect({
-                    glass: {
-                      variant: 'clear',
-                      interactive: true,
-                      shape: 'roundedRectangle',
-                    },
-                  }),
-                ]}
-                variant="menu"
-              />
-
-              {/* Botão de Câmera */}
-              <Button
-                systemImage="camera"
-                color="#48B67F"
-                onPress={() =>
-                  Alert.alert('Câmera', 'Você clicou para adicionar uma foto!')
-                }
-                modifiers={[
-                  frame({ width: 320, height: 240 }),
-                  background('white'),
-                  cornerRadius(20),
-                ]}
-              >
-                Adicionar foto
-              </Button>
-
-              {/* Campo Descrição */}
-              <TextField
-                placeholder="Descrição da Ocorrência..."
-                keyboardType="default"
-                value={descricao}
-                onValueChange={setDescricao}
-                axis="vertical"
-                modifiers={[
-                  frame({ width: 300, height: 140 }),
-                  padding({ all: 12 }),
-                  background('white'),
-                  cornerRadius(20),
-                ]}
-              />
-
-              {/* Botão Salvar */}
-              <Button
-                role="default"
-                onPress={salvarOcorrencia}
-                modifiers={[
-                  frame({ width: 260 }),
-                  padding({ all: 12 }),
-                  background('#48B67F'),
-                  cornerRadius(20),
-                ]}
-              >
-                <Text weight="semibold" style={{ color: 'white' }}>
-                  Salvar
-                </Text>
-              </Button>
-            </VStack>
-          </Host>
+        <View style={stylesOcorrencia.tituloContainer}>
+          <Text style={stylesOcorrencia.textoTitulo}>Nova Ocorrência</Text>
         </View>
+        
       </View>
     );
   }
 
-  // ====== Interface Android ======
-  else if (Platform.OS === 'android') {
-    return (
-      <View style={styles.conteinerPrincipalOcorrencia}>
-        {/* Campos adaptados Android */}
-        <TextField
-          placeholder="Endereço da ocorrência..."
-          value={endereco}
-          onValueChange={setEndereco}
-        />
-
-        <Picker
-          options={ocorrenciaOptions}
-          selectedIndex={tipoIndex}
-          onOptionSelected={({ nativeEvent: { index } }) => setTipoIndex(index)}
-        />
-
-        <Picker
-          options={ocorrenciaTempo}
-          selectedIndex={tempoIndex}
-          onOptionSelected={({ nativeEvent: { index } }) => setTempoIndex(index)}
-        />
-
-        <Button
-          systemImage="camera"
-          onPress={() =>
-            Alert.alert('Câmera', 'Você clicou para adicionar uma foto!')
-          }
-        >
-          Adicionar foto
-        </Button>
-
-        <TextField
-          placeholder="Descrição da Ocorrência..."
-          value={descricao}
-          onValueChange={setDescricao}
-          multiline
-        />
-
-        <Button onPress={salvarOcorrencia}>Salvar</Button>
-      </View>
-    );
-  }
-}
 
 const stylesOcorrencia = StyleSheet.create({
   pickerConteiner: {
     width: 300,
     flex: 0.43,
+  },
+  ButaoVoltarGlassConteiner:  {
+    position: 'absolute',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    top: 50,
+    left: 20,
+  },
+  botaoVoltarGlass: {
+    width: 35,
+    height: 35,
+    borderRadius: 30,
+  },
+  tituloContainer: {
+    position: 'absolute',
+    top: 50,
+    left: 0,
+    right: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  textoTitulo: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#000000ff',
+    textAlign: 'center',
   },
 });
