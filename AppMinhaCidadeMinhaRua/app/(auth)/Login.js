@@ -1,8 +1,7 @@
 
 import { Image, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import styles from '../Styles';
-import { Host } from '@expo/ui/swift-ui';
-import { glassEffect, padding } from '@expo/ui/swift-ui/modifiers';
+
 import { GlassView } from 'expo-glass-effect';
 import { useRouter } from 'expo-router'; // em todas as telas
 

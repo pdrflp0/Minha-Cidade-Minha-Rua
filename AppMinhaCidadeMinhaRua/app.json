@@ -28,6 +28,12 @@
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "O app precisa de acesso à sua câmera para que você possa anexar fotos às ocorrências."
+        }
+      ],
       "expo-router",
       [
         "expo-splash-screen",
