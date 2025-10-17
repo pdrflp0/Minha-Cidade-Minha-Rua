@@ -49,7 +49,7 @@ const styles = StyleSheet.create({
       justifyContent: 'center',
   },glassBackground: {//vidro ne tela login e cadastro
       ...StyleSheet.absoluteFillObject, 
-      zIndex: 1, 
+      zIndex: 0, 
   },title: {// tela de login e cadastro
       fontSize: 28,
       fontWeight: 'bold',
@@ -58,21 +58,28 @@ const styles = StyleSheet.create({
       marginBottom: 30, 
       zIndex: 1, 
       fontFamily: fontePrincipal, 
-    },botaoCadastroLogin:{//botaoCadastroLogin
-      width: '70%', 
+    },EntrarVidro: {
+    width: '70%',
+    height: 50,
+    backgroundColor: PretoPrincipal,
+    borderRadius: 30,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 10,
+    zIndex: 2,
+    marginVertical: 40, 
+  },
+    botaoCadastroLogin:{//botaoCadastroLogin
+      width: '100%', 
       height: 45,
-      backgroundColor: PretoPrincipal,
+
       borderRadius: 10,
       paddingHorizontal: 15,
       fontSize: 15,
-      color: PretoPrincipal, 
-      borderWidth: 1,
       borderColor: cinzaTextoEBoradas,
       fontFamily: fontePrincipal, 
-      // A MÁGICA DO ESPAÇAMENTO ACONTECE AQUI 👇
-      marginVertical: 30, 
       zIndex: 1, 
-      justifyContent: "center", // centraliza conteúdo no eixo vertical
+      justifyContent: "center", 
       alignItems: "center",
     }, textoCadastroLogin:{// texto do boato cadastr e login
       fontFamily: fontePrincipal,

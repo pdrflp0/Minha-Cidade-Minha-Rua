@@ -1,5 +1,5 @@
 
-import { StyleSheet, Platform, Alert, View, TextInput, TouchableOpacity, Text, ScrollView } from 'react-native';
+import { StyleSheet, Platform, Alert, View, TextInput, TouchableOpacity, Text, ScrollView, Image } from 'react-native';
 import { FontAwesome6 } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import { GlassContainer, GlassView } from 'expo-glass-effect';

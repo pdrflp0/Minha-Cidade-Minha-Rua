@@ -1,5 +1,5 @@
 
-import { Image, Text, TextInput, TouchableOpacity, View, Platform } from 'react-native';
+import { Image, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import styles from '../Styles';
 import React, { useState } from 'react';
 import { GlassView } from 'expo-glass-effect';
@@ -35,8 +35,8 @@ export default function Telacadastro() {
           placeholderTextColor="#626262" // Cor do placeholder
           keyboardType="default"
           autoCapitalize="none"
-          value={nome}
-          onValueChange={setNome}
+          // value={nome}
+          // onValueChange={setNome}
         />
         <TextInput
           style={styles.caixaTextoEsenha}
@@ -44,8 +44,8 @@ export default function Telacadastro() {
           placeholderTextColor="#626262" // Cor do placeholder
           keyboardType="email-address" // Mostra o teclado de e-mail
           autoCapitalize="none"
-          value={email}
-          onValueChange={setEmail}
+          // value={email}
+          // onValueChange={setEmail}
         />
         <TextInput
           style={styles.caixaTextoEsenha}
@@ -54,8 +54,8 @@ export default function Telacadastro() {
           keyboardType="default" // Mostra o teclado de e-mail
           autoCapitalize="none"
           secureTextEntry
-          value={senha}
-          onValueChange={setSenha}
+          // value={senha}
+          // onValueChange={setSenha}
         />
         <TextInput
           style={styles.caixaTextoEsenha}
@@ -64,12 +64,17 @@ export default function Telacadastro() {
           autoCapitalize="none"
           keyboardType="default"
           secureTextEntry
-          value={ripitaSenha}
-          onValueChange={setRepitaSenha}
+          // value={ripitaSenha}
+          // onValueChange={setRepitaSenha}
         />
-        <TouchableOpacity style={styles.botaoCadastroLogin} onPress={() => router.replace('/(tabs)')}>
+
+        <GlassView style={styles.EntrarVidro} glassEffectStyle="clear" isInteractive>
+          <TouchableOpacity style={styles.botaoCadastroLogin} onPress={() => router.replace('/(tabs)')}>
           <Text style={styles.textoCadastroLogin}>Criar Conta</Text>
         </TouchableOpacity>
+        </GlassView>
+        
+
         <View style={styles.viewImagemCeara}>
           <Text style={styles.textoImagemCeara}>APOIO: </Text>
           <Image style={styles.imagemCeara} source = {require('../../assets/images/LogoCeara.png')}/>
