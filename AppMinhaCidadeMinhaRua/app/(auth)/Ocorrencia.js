@@ -1,5 +1,5 @@
 
-import { StyleSheet, Platform, Alert, View, TextInput, TouchableOpacity, Text, ScrollView, Image } from 'react-native';
+import { StyleSheet, Platform, Alert, View, TextInput, TouchableOpacity,KeyboardAvoidingView,ScrollView, Text,Keyboard,TouchableWithoutFeedback, Image } from 'react-native';
 import { FontAwesome6 } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import { GlassContainer, GlassView } from 'expo-glass-effect';
@@ -116,110 +116,120 @@ export default function TelaOcorrencia() {
   };
 
   return (
-    // 1. A View principal agora tem flex: 1 para ocupar toda a tela
-    <View style={styles.container}>
-      <GradientStatusBar />
-      {/* --- CABEÇALHO (continua posicionado de forma absoluta) --- */}
-      <GlassContainer style={styles.headerButtonContainer} tint="light">
-        <GlassView style={styles.headerButtonGlass} glassEffectStyle="clear" isInteractive>
-          <TouchableOpacity onPress={() => router.replace('/(tabs)')}>
-            <FontAwesome6 name="xmark" size={20} color="#48B67F" />
-          </TouchableOpacity>
-        </GlassView>
-        {/* Parte 2: Título (Centro) */}
-        <GlassView style={styles.headerTitleGlass} glassEffectStyle="clear">
-          <Text style={styles.headerTitle}>Nova Ocorrência</Text>
-        </GlassView>
+    // 1. KeyboardAvoidingView para evitar que o teclado cubra os inputs
+    
 
-          {/* Parte 3: Espaçador Invisível (Direita) */}
-          {/* Este View garante que o título fique perfeitamente centralizado */}
-        <View style={styles.headerPlaceholder} />
-      </GlassContainer>
+    <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}>
+      
+    <KeyboardAvoidingView
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      style={styles.container}
+    >
+      
+      
+      
+      
+      {/* 2. O conteúdo principal agora é uma View com flex: 1 */}
+      {/* justifyContent: 'space-between' empurra o conteúdo para o topo e o botão para o fundo */}
+      <View style={styles.innerContainer}>
+        <ScrollView keyboardShouldPersistTaps="handled">
 
+        {/* --- CONTEÚDO DO TOPO (CAMPOS DO FORMULÁRIO) --- */}
+        <View style={styles.content}>
+          <TextInput
+            style={styles.input}
+            placeholder="Endereço da ocorrência..."
+            value={endereco}
+            onChangeText={setEndereco}
+          />
 
-      {/* 2. Usamos ScrollView para garantir a responsividade e rolagem */}
-      <ScrollView
-        style={styles.scrollView}
-        contentContainerStyle={styles.scrollViewContent}
-        keyboardShouldPersistTaps="handled"
-      >
-        <TextInput
-          style={styles.input}
-          placeholder="Endereço da ocorrência..."
-          value={endereco}
-          onChangeText={setEndereco}
-        />
+          <GlassView style={styles.glassMenuContainer} glassEffectStyle="regular" isInteractive>
+            {/* ... Seus Menus aqui ... */}
+            <Menu>
+              <MenuTrigger style={styles.menuTrigger}>
+                <Text style={selectedTipo === ocorrenciaOptions[0] ? styles.placeholderText : styles.menuText}>
+                  {selectedTipo}
+                </Text>
+                <FontAwesome6 name="chevron-down" size={16} color="#666" />
+              </MenuTrigger>
+              <MenuOptions customStyles={{ optionsContainer: styles.menuOptionsContainer }}>
+                {ocorrenciaOptions.slice(1).map((option, index) => (
+                  <MenuOption key={index} onSelect={() => setSelectedTipo(option)} style={styles.menuOption}>
+                    <Text style={styles.menuText}>{option}</Text>
+                  </MenuOption>
+                ))}
+              </MenuOptions>
+            </Menu>
+            <View style={styles.divider} />
+            <Menu>
+              <MenuTrigger style={styles.menuTrigger}>
+                <Text style={selectedTempo === ocorrenciaTempo[0] ? styles.placeholderText : styles.menuText}>
+                  {selectedTempo}
+                </Text>
+                <FontAwesome6 name="chevron-down" size={16} color="#666" />
+              </MenuTrigger>
+              <MenuOptions customStyles={{ optionsContainer: styles.menuOptionsContainer }}>
+                {ocorrenciaTempo.slice(1).map((option, index) => (
+                  <MenuOption key={index} onSelect={() => setSelectedTempo(option)} style={styles.menuOption}>
+                    <Text style={styles.menuText}>{option}</Text>
+                  </MenuOption>
+                ))}
+              </MenuOptions>
+            </Menu>
+          </GlassView>
+          
+          {imageUri ? (
+            <TouchableOpacity onPress={handleChoosePhoto}>
+              <Image source={{ uri: imageUri }} style={styles.imagePreview} />
+            </TouchableOpacity>
+          ) : (
+            <GlassView style={styles.cameraButton} glassEffectStyle="regular" isInteractive>
+              <TouchableOpacity style={styles.touchableArea} onPress={handleChoosePhoto}>
+                <FontAwesome6 name="camera" size={20} color="#48B67F" />
+                <Text style={styles.cameraButtonText}> Adicionar foto</Text>
+              </TouchableOpacity>
+            </GlassView>
+          )}
 
-        {/* 3. MENUS DENTRO DE UMA GLASSVIEW */}
-        <GlassView style={styles.glassMenuContainer} glassEffectStyle="clear" isInteractive>
-          {/* Menu "Tipo de Ocorrência" */}
-          <Menu>
-            <MenuTrigger style={styles.menuTrigger}>
-              <Text style={selectedTipo === ocorrenciaOptions[0] ? styles.placeholderText : styles.menuText}>
-                {selectedTipo}
+          <TextInput
+            style={styles.descricaoInput}
+            placeholder="Descrição da ocorrência..."
+            value={descricao}
+            onChangeText={setDescricao}
+            multiline
+          />
+        </View>
+
+        {/* --- CONTEÚDO DO FUNDO (BOTÃO DE SALVAR) --- */}
+        <View style={styles.footer}>
+          <GlassView style={styles.saveButton} glassEffectStyle="clear" isInteractive>
+            <TouchableOpacity style={styles.touchableArea} onPress={salvarOcorrencia}>
+              <Text style={styles.saveButtonText}>
+                {isUploading ? 'Salvando...' : 'Salvar Ocorrência'}
               </Text>
-              <FontAwesome6 name="chevron-down" size={16} color="#666" />
-            </MenuTrigger>
-            <MenuOptions customStyles={{ optionsContainer: styles.menuOptionsContainer }}>
-              {ocorrenciaOptions.slice(1).map((option, index) => (
-                <MenuOption key={index} onSelect={() => setSelectedTipo(option)} style={styles.menuOption}>
-                  <Text style={styles.menuText}>{option}</Text>
-                </MenuOption>
-              ))}
-            </MenuOptions>
-          </Menu>
-
-          {/* Divisor */}
-          <View style={styles.divider} />
-
-          {/* Menu "Tempo da Ocorrência" */}
-          <Menu>
-            <MenuTrigger style={styles.menuTrigger}>
-              <Text style={selectedTempo === ocorrenciaTempo[0] ? styles.placeholderText : styles.menuText}>
-                {selectedTempo}
-              </Text>
-              <FontAwesome6 name="chevron-down" size={16} color="#666" />
-            </MenuTrigger>
-            <MenuOptions customStyles={{ optionsContainer: styles.menuOptionsContainer }}>
-              {ocorrenciaTempo.slice(1).map((option, index) => (
-                <MenuOption key={index} onSelect={() => setSelectedTempo(option)} style={styles.menuOption}>
-                  <Text style={styles.menuText}>{option}</Text>
-                </MenuOption>
-              ))}
-            </MenuOptions>
-          </Menu>
-        </GlassView>
-        
-        {/* 4. BOTÃO "ADICIONAR FOTO" ESTILIZADO */}
-        {imageUri ? (
-          <TouchableOpacity onPress={handleChoosePhoto}>
-            <Image source={{ uri: imageUri }} style={styles.imagePreview} />
-          </TouchableOpacity>
-        ) : (
-          <GlassView style={styles.cameraButton} glassEffectStyle="clear" isInteractive>
-            <TouchableOpacity style={styles.touchableArea} onPress={handleChoosePhoto}>
-              <FontAwesome6 name="camera" size={20} color="#48B67F" />
-              <Text style={styles.cameraButtonText}> Adicionar foto</Text>
             </TouchableOpacity>
           </GlassView>
-        )}
+        </View>
+          </ScrollView>
+      </View>
+      
+      
 
-        <TextInput
-          style={styles.descricaoInput}
-          placeholder="Descrição da ocorrência..."
-          value={descricao}
-          onChangeText={setDescricao}
-          multiline
-        />
-        <GlassView style={styles.saveButton} glassEffectStyle="clear" isInteractive>
-          <TouchableOpacity style={styles.touchableButton} onPress={salvarOcorrencia}>
-            <Text style={styles.saveButtonText}>
-              {isUploading ? 'Salvando...' : 'Salvar Ocorrência'}
-            </Text>
-          </TouchableOpacity>
-        </GlassView>
-      </ScrollView>
-    </View>
+      {/* 3. O cabeçalho continua flutuando por cima de tudo */}
+      <GlassContainer style={styles.headerContainer} intensity={100} tint="light">
+          <GlassView style={styles.headerButtonGlass} glassEffectStyle="regular" isInteractive>
+              <TouchableOpacity onPress={() => router.replace('/(tabs)')}>
+                  <FontAwesome6 name="xmark" size={20} color="#48B67F" />
+              </TouchableOpacity>
+          </GlassView>
+          <GlassView style={styles.headerTitleGlass} glassEffectStyle="regular">
+              <Text style={styles.headerTitle}>Nova Ocorrência</Text>
+          </GlassView>
+          <View style={styles.headerPlaceholder} />
+      </GlassContainer>
+          </KeyboardAvoidingView>
+    </TouchableWithoutFeedback>
+  
   );
 }
 
@@ -274,6 +284,8 @@ const styles = StyleSheet.create({
     borderRadius: 15,
   },
   headerTitle: {
+    justifyContent: 'center',
+    alignItems: 'center',
     fontSize: 17,
     fontWeight: '600',
     color: '#333',
@@ -286,16 +298,16 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#F2F2F7', // Cor de fundo padrão do iOS
-  },
-  scrollView: {
+  },innerContainer: {
     flex: 1,
-  },
-  scrollViewContent: {
-    paddingTop: 110, // Espaço para o cabeçalho absoluto
+    justifyContent: 'space-between', // Mágica para empurrar o footer para baixo
+    paddingTop: 110, // Espaço para o header
     paddingHorizontal: 20,
-    paddingBottom: 40,
-    alignItems: 'center',
-    gap: 15,
+  },content: {
+    gap: 15, // Espaçamento entre os itens do formulário
+  },
+  footer: {
+    paddingBottom: 40, // Margem de segurança na parte inferior
   },
   // Cabeçalho
   headerButtonContainer: {
@@ -337,7 +349,7 @@ const styles = StyleSheet.create({
   },
   descricaoInput: {
     width: '100%',
-    height: 120,
+    height: 160,
     backgroundColor: '#FFFFFF',
     borderRadius: 15,
     paddingHorizontal: 15,
@@ -390,7 +402,7 @@ const styles = StyleSheet.create({
   // Botão de Câmera
   cameraButton: {
     width: '100%',
-    height: 50,
+    height: 300,
     backgroundColor: '#ffffffff', // COR PADRÃO DO APP
     borderRadius: 30,
     flexDirection: 'row',

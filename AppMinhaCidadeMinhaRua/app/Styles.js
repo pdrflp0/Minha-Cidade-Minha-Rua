@@ -65,14 +65,14 @@ const styles = StyleSheet.create({
     borderRadius: 30,
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 10,
+    marginTop: 20,
     zIndex: 2,
     marginVertical: 40, 
+
   },
     botaoCadastroLogin:{//botaoCadastroLogin
       width: '100%', 
       height: 45,
-
       borderRadius: 10,
       paddingHorizontal: 15,
       fontSize: 15,
@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
       left: 20,             
       alignItems: "flex-start",
     }, textoImagemCeara:{
-      fontSize: 13,
+      fontSize: 8,
       zIndex: 1,
       fontFamily: 'Kanit',
       fontWeight: 'bold',
@@ -208,8 +208,8 @@ const styles = StyleSheet.create({
   }, link_esqueceusenha: {
     zIndex: 2,
 }, botaoEsqueceuSenha:{ 
-
-      marginVertical: 10, 
+      marginVertical: 10,
+      padding: 10, 
       zIndex: 1, 
 }, textEsqueceuSenha:{
       color: PretoPrincipal, 
@@ -224,9 +224,9 @@ const styles = StyleSheet.create({
       textDecorationLine: 'underline',
       fontWeight: '100',//teste
 }, botaonaopossuiconta:{ 
-
-      marginVertical: 10, 
+      marginVertical: 30,
       zIndex: 1, 
+      padding: 10, 
 },
 
 });

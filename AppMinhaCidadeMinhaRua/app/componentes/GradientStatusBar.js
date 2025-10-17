@@ -13,15 +13,15 @@ export default function GradientStatusBar() {
     <View style={[styles.container, { height: insets.top }]}>
       {/* O BlurView fica no fundo, desfocando o mapa que está atrás */}
       <BlurView
-        intensity={50}
-        tint="light"
+        intensity={5}
+        tint="extraLight"
         style={StyleSheet.absoluteFill}
       />
       {/* O LinearGradient fica por cima do blur, criando o efeito de fade para transparente */}
-      <LinearGradient
-        colors={['rgba(242, 242, 247, 0.8)', 'rgba(242, 242, 247, 0)']} // Do cinza claro do iOS para transparente
+      {/* <LinearGradient
+        colors={['rgba(242, 242, 247, 1)', 'rgba(242, 242, 247, 0)']} // Do cinza claro do iOS para transparente
         style={StyleSheet.absoluteFill}
-      />
+      /> */}
     </View>
   );
 }

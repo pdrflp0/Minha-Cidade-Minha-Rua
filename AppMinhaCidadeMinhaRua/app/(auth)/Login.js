@@ -45,6 +45,10 @@ export default function TelaLogin() {
           <Text style={styles.textEsqueceuSenha}>Esqueceu a senha?</Text>
         </TouchableOpacity>
 
+        <TouchableOpacity tyle={styles.botaonaopossuiconta} onPress={() => router.replace('/(auth)/Cadastro')}>
+          <Text style={styles.textnaopossuiconta}>Não possui conta?</Text>
+        </TouchableOpacity>
+
         <GlassView style={styles.EntrarVidro} glassEffectStyle="clear" isInteractive>
           <TouchableOpacity style={styles.botaoCadastroLogin} onPress={() => router.replace('/(tabs)')}>
           <Text style={styles.textoCadastroLogin}>Entrar</Text>
@@ -52,11 +56,9 @@ export default function TelaLogin() {
         </GlassView>
         
 
-        <GlassView style={styles.EntrarVidro} glassEffectStyle="clear" isInteractive>
-          <TouchableOpacity style={styles.botaoCadastroLogin} onPress={() => router.replace('/(auth)/Cadastro')}>
-          <Text style={styles.textnaopossuiconta}>Não possui conta?</Text>
-        </TouchableOpacity>
-        </GlassView>
+        
+          
+        
         
 
         <View style={styles.viewImagemCeara}>

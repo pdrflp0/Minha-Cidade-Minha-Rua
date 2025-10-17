@@ -67,10 +67,13 @@ export default function Telacadastro() {
           // value={ripitaSenha}
           // onValueChange={setRepitaSenha}
         />
+        <TouchableOpacity tyle={styles.botaonaopossuiconta} onPress={() => router.replace('/(auth)/Login')}>
+          <Text style={styles.textnaopossuiconta}>Já possui conta?</Text>
+        </TouchableOpacity>
 
         <GlassView style={styles.EntrarVidro} glassEffectStyle="clear" isInteractive>
           <TouchableOpacity style={styles.botaoCadastroLogin} onPress={() => router.replace('/(tabs)')}>
-          <Text style={styles.textoCadastroLogin}>Criar Conta</Text>
+          <Text style={styles.textoCadastroLogin}>Criar conta</Text>
         </TouchableOpacity>
         </GlassView>
         
@@ -88,7 +91,6 @@ export default function Telacadastro() {
 
 
 
-//teste
 
 
 
