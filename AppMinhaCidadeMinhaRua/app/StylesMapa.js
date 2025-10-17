@@ -4,10 +4,13 @@ const styles = StyleSheet.create({
   // MUDANÇA 1: Adicionado um container principal para a tela.
   container: {
     flex: 1,
+    backgroundColor: '#fff', // Cor de fundo de fallback
   },
   // MUDANÇA 2: Adicionado um estilo para o WebView preencher a tela.
-  webview: {
-    flex: 1,
+overlayContainer: {
+    ...StyleSheet.absoluteFillObject, // Ocupa a tela inteira
+    // justifyContent e alignItems não são necessários aqui
+    // pois os botões são posicionados absolutamente.
   },
 
   // --- SEUS ESTILOS EXISTENTES (Mantidos) ---

@@ -8,6 +8,7 @@ import { db ,storage} from '../firebaseConfig'; // Atualize o caminho se moveu o
 
 import * as ImagePicker from 'expo-image-picker';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
+import GradientStatusBar from '../componentes/GradientStatusBar';
 
 // Imports do Menu
 import {
@@ -117,6 +118,7 @@ export default function TelaOcorrencia() {
   return (
     // 1. A View principal agora tem flex: 1 para ocupar toda a tela
     <View style={styles.container}>
+      <GradientStatusBar />
       {/* --- CABEÇALHO (continua posicionado de forma absoluta) --- */}
       <GlassContainer style={styles.headerButtonContainer} tint="light">
         <GlassView style={styles.headerButtonGlass} glassEffectStyle="clear" isInteractive>

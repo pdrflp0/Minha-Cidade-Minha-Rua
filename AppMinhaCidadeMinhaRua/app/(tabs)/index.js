@@ -10,6 +10,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import GradientStatusBar from '../componentes/GradientStatusBar';
 
 import { WebView } from 'react-native-webview';
 import styles from '../StylesMapa'; // Usaremos a versão corrigida abaixo
@@ -38,16 +39,19 @@ const handleSelectFilter = (filter) => {
 
   return (
     // Mantemos o estilo do placeholder para o fundo
-    <SafeAreaView style={styles.container }>
-      <StatusBar barStyle="dark-content"/>
+    <View style={styles.container }>
+      <StatusBar barStyle="dark-content" translucent backgroundColor="transparent"/>
 
       {/* MUDANÇA 3: O placeholder foi substituído pelo WebView */}
       <WebView
         originWhitelist={['*']}
         source={{ uri: mapUrl }}
-        style={styles.webview}
+        style={StyleSheet.absoluteFillObject}
       />
+      <GradientStatusBar />
 
+
+    <SafeAreaView style={styles.overlayContainer} pointerEvents="box-none">
       {/* 3. BOTÃO DE ADICIONAR COM GLASSVIEW */}
       <GlassView style={styles.addButtonContainer} glassEffectStyle="clear" isInteractive>
         <TouchableOpacity 
@@ -82,7 +86,8 @@ const handleSelectFilter = (filter) => {
           ))}
         </MenuOptions>
       </Menu>
-    </SafeAreaView>
+      </SafeAreaView>
+    </View>
   );
 }
 

@@ -1,6 +1,7 @@
 import { View, Text, StyleSheet, Image, TouchableOpacity, Switch } from "react-native";
 import { useState } from "react";
 import styles from '../StylesAjustes';
+import GradientStatusBar from '../componentes/GradientStatusBar';
 
 export default function Ajustes() {
   const [notificacoes, setNotificacoes] = useState(true);
@@ -8,6 +9,7 @@ export default function Ajustes() {
 
   return (
     <View style={styles.container}>
+      <GradientStatusBar />
       {/* Card Perfil */}
       <View style={styles.card}>
         <Image

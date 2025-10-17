@@ -4,12 +4,14 @@ import styles from '../Styles';
 
 import { GlassView } from 'expo-glass-effect';
 import { useRouter } from 'expo-router'; // em todas as telas
+import GradientStatusBar from '../componentes/GradientStatusBar';
 
 
 export default function TelaLogin() {
     const router = useRouter();
   return (
     <View style={styles.ConteinerPrincipal}>
+      <GradientStatusBar />
       <View style={styles.viewLogo}>
       <Image style={styles.imagemLogo} source = {require('../../assets/images/Logo.png')}/>
       </View>

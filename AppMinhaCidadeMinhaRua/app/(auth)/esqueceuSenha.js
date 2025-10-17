@@ -3,6 +3,7 @@ import { Image, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import styles from '../Styles';
 import { GlassView } from 'expo-glass-effect';
 import { useRouter } from 'expo-router'; // em todas as telas
+import GradientStatusBar from '../componentes/GradientStatusBar';
 
 
 export default function TelaEsqueceuSenha() {
@@ -10,6 +11,7 @@ export default function TelaEsqueceuSenha() {
     var emailEnviado = false;
   return (
     <View style={styles.ConteinerPrincipal}>
+      <GradientStatusBar />
       <View style={styles.viewLogo}>
       <Image style={styles.imagemLogo} source = {require('../../assets/images/Logo.png')}/>
       </View>

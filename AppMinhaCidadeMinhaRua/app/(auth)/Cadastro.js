@@ -4,6 +4,7 @@ import styles from '../Styles';
 import React, { useState } from 'react';
 import { GlassView } from 'expo-glass-effect';
 import { useRouter, Redirect } from 'expo-router'; // em todas as telas
+import GradientStatusBar from '../componentes/GradientStatusBar';
 //teste
 
 export default function Telacadastro() {
@@ -17,6 +18,7 @@ export default function Telacadastro() {
     
     
     <View style={styles.ConteinerPrincipal}>
+      <GradientStatusBar />
       <View style={styles.viewLogo}>
       <Image style={styles.imagemLogo} source = {require('../../assets/images/Logo.png')}/>
       </View>
