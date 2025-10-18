@@ -20,7 +20,20 @@ export default function TelaLogin() {
         <Image style={styles.predios} source = {require('../../assets/images/Predios.png')}/>
         <GlassView style={styles.glassBackground} glassEffectStyle="regular" isInteractive  />
 
+<<<<<<< Updated upstream
         
+=======
+    // 2. LÓGICA DE ANIMAÇÃO DENTRO DO useEffect
+    useEffect(() => {
+        const keyboardWillShow = (event) => {
+            // A animação vai usar a mesma duração da animação nativa do teclado
+            Animated.timing(keyboardOffset, {
+                toValue: 150, // A altura final do teclado
+                duration: event.duration,
+                useNativeDriver: false // IMPORTANTE: Precisamos ser 'false' para animar propriedades de layout como padding
+            }).start();
+        };
+>>>>>>> Stashed changes
 
         
         <Text style={styles.title}>Entra na sua conta</Text>
