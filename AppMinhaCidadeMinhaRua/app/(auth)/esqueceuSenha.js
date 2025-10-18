@@ -1,20 +1,57 @@
 
-import { Image, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Image, Text, TextInput, TouchableOpacity, TouchableWithoutFeedback,Keyboard,KeyboardAvoidingView,Platform, View, Animated } from 'react-native';
 import styles from '../Styles';
-import { Host } from '@expo/ui/swift-ui';
-import { glassEffect, padding } from '@expo/ui/swift-ui/modifiers';
+import React, { useEffect, useRef } from 'react'; // useRef foi adicionado
 import { GlassView } from 'expo-glass-effect';
 import { useRouter } from 'expo-router'; // em todas as telas
+import GradientStatusBar from '../componentes/GradientStatusBar';
 
 
 export default function TelaEsqueceuSenha() {
     const router = useRouter();
     var emailEnviado = false;
+    // Seus estados continuam aqui...
+            // 1. CRIAMOS UM VALOR ANIMADO
+            // Usamos useRef para que o valor persista entre as renderizações
+            const keyboardOffset = useRef(new Animated.Value(0)).current;
+        
+            // 2. LÓGICA DE ANIMAÇÃO DENTRO DO useEffect
+            useEffect(() => {
+                const keyboardWillShow = (event) => {
+                    // A animação vai usar a mesma duração da animação nativa do teclado
+                    Animated.timing(keyboardOffset, {
+                        toValue: event.endCoordinates.height, // A altura final do teclado
+                        duration: event.duration,
+                        useNativeDriver: false // IMPORTANTE: Precisamos ser 'false' para animar propriedades de layout como padding
+                    }).start();
+                };
+        
+                const keyboardWillHide = (event) => {
+                    Animated.timing(keyboardOffset, {
+                        toValue: 0, // Anima de volta para 0
+                        duration: event.duration,
+                        useNativeDriver: false
+                    }).start();
+                };
+        
+                // Adicionamos os listeners
+                const keyboardDidShowListener = Keyboard.addListener('keyboardWillShow', keyboardWillShow);
+                const keyboardDidHideListener = Keyboard.addListener('keyboardWillHide', keyboardWillHide);
+        
+                // Limpeza
+                return () => {
+                    keyboardDidHideListener.remove();
+                    keyboardDidShowListener.remove();
+                };
+            }, [keyboardOffset]);
   return (
+    <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}>
     <View style={styles.ConteinerPrincipal}>
+      <GradientStatusBar />
       <View style={styles.viewLogo}>
       <Image style={styles.imagemLogo} source = {require('../../assets/images/Logo.png')}/>
       </View>
+      <Animated.View style={[styles.keyboardAvoidingContainer, { paddingBottom: keyboardOffset }]}>
       <View style={styles.glassView}>
 
         <Image style={styles.predios} source = {require('../../assets/images/Predios.png')}/>
@@ -36,10 +73,12 @@ export default function TelaEsqueceuSenha() {
 
 
 
-
-        <TouchableOpacity style={styles.botaoCadastroLogin} onPress={() => router.replace('/(tabs)')}>
-          <Text style={styles.textoCadastroLogin}>Entrar</Text>
+        <GlassView style={styles.EntrarVidro} glassEffectStyle="clear" isInteractive>
+        <TouchableOpacity style={styles.botaoCadastroLogin} onPress={() => router.replace('/(auth)/Login')}>
+          <Text style={styles.textoCadastroLogin}>Enviar</Text>
         </TouchableOpacity>
+        </GlassView>
+
         <View style={styles.viewImagemCeara}>
           <Text style={styles.textoImagemCeara}>APOIO: </Text>
           <Image style={styles.imagemCeara} source = {require('../../assets/images/LogoCeara.png')}/>
@@ -47,7 +86,9 @@ export default function TelaEsqueceuSenha() {
         </View>
 
       </View>
+      </Animated.View>
     </View>
+    </TouchableWithoutFeedback>
   );
 }
 

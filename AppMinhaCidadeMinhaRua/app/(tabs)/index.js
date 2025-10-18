@@ -4,113 +4,89 @@ import {
   Text, 
   TouchableOpacity, 
   StatusBar, 
-  Modal, // Importamos Modal para o filtro expansível
   StyleSheet // Importamos StyleSheet para o estilo do modal
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { BlurView } from 'expo-blur';
+import GradientStatusBar from '../componentes/GradientStatusBar';
+
 import { WebView } from 'react-native-webview';
 import styles from '../StylesMapa'; // Usaremos a versão corrigida abaixo
+import { GlassView } from 'expo-glass-effect';
+import {
+  Menu,
+  MenuOptions,
+  MenuOption,
+  MenuTrigger,
+} from 'react-native-popup-menu';
 
 const mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=-38.6436%2C-3.8055%2C-38.4095%2C-3.6574&layer=mapnik`;
 
 export default function MapaScreen() {
   const router = useRouter();
-  const [isFilterModalVisible, setFilterModalVisible] = useState(false); // Estado para controlar o modal de filtro
-  const [selectedFilter, setSelectedFilter] = useState('todos'); // Estado para o filtro selecionado
+// 2. LÓGICA DO MENU
+  const filterOptions = ['Todos', 'Buracos', 'Problemas de Iluminação', 'Acúmulo de Lixo'];
+  const [selectedFilter, setSelectedFilter] = useState(filterOptions[0]); // Define 'Todos' como padrão
 
-  // --- Funções para o Modal de Filtro ---
-  const handleSelectFilter = (filter) => {
+const handleSelectFilter = (filter) => {
     setSelectedFilter(filter);
-    setFilterModalVisible(false); // Fecha o modal após selecionar
-    console.log("Filtro selecionado:", filter);
+    console.log("Filtro selecionado em Fortaleza:", filter);
     // Aqui você integraria a lógica de filtragem do mapa real
   };
   // ------------------------------------
 
   return (
     // Mantemos o estilo do placeholder para o fundo
-    <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="dark-content" />
+    <View style={styles.container }>
+      <StatusBar barStyle="dark-content" translucent backgroundColor="transparent"/>
 
       {/* MUDANÇA 3: O placeholder foi substituído pelo WebView */}
       <WebView
         originWhitelist={['*']}
         source={{ uri: mapUrl }}
-        style={styles.webview}
+        style={StyleSheet.absoluteFillObject}
       />
+      <GradientStatusBar />
 
-      {/* Botão de Adicionar Ocorrência (Direita, agora do mesmo tamanho do filtro) */}
-      <BlurView style={styles.addButtonContainer} intensity={100} tint="light">
+
+    <SafeAreaView style={styles.overlayContainer} pointerEvents="box-none">
+      {/* 3. BOTÃO DE ADICIONAR COM GLASSVIEW */}
+      <GlassView style={styles.addButtonContainer} glassEffectStyle="clear" isInteractive>
         <TouchableOpacity 
           style={styles.touchableButton}
           onPress={() => router.push('/(auth)/Ocorrencia')}
         >
-          <Ionicons name="add" size={40} color="#333" />
+          <Ionicons name="add" size={40} color="#48B67F" />
         </TouchableOpacity>
-      </BlurView>
+      </GlassView>
 
-      {/* Botão de Filtros (Esquerda, para abrir o Modal) */}
-      <BlurView style={styles.filterButtonContainer} intensity={100} tint="light">
-        <TouchableOpacity
-          style={styles.touchableButton}
-          onPress={() => setFilterModalVisible(true)} // Abre o modal
-        >
-          <Ionicons name="options-outline" size={28} color="#333" />
-        </TouchableOpacity>
-      </BlurView>
 
-      {/* Modal de Filtros (Expansível) */}
-      <Modal
-        animationType="fade" // Animação de entrada do modal
-        transparent={true}    // Fundo transparente para o blur do fundo
-        visible={isFilterModalVisible}
-        onRequestClose={() => setFilterModalVisible(false)} // Fecha o modal ao pressionar voltar no Android
-      >
-        <BlurView style={modalStyles.centeredView} intensity={60} tint="dark">
-          <View style={modalStyles.modalView}>
-            <Text style={modalStyles.modalTitle}>Filtrar Ocorrências</Text>
 
-            <TouchableOpacity
-              style={modalStyles.filterOption}
-              onPress={() => handleSelectFilter('todos')}
-            >
-              <Text style={[modalStyles.filterText, selectedFilter === 'todos' && modalStyles.filterTextActive]}>Todos</Text>
-            </TouchableOpacity>
+      {/* 4. MENU DE FILTRO SUBSTITUINDO O BOTÃO E O MODAL */}
+      <Menu style={styles.filterButtonContainer}>
+        <MenuTrigger>
+          {/* O gatilho do menu é o próprio botão de vidro */}
+          <GlassView style={styles.buttonVisuals} glassEffectStyle="clear" isInteractive>
+            <View style={styles.touchableButton}>
+              <Ionicons name="options-outline" size={28} color="#48B67F" />
+            </View>
+          </GlassView>
+        </MenuTrigger>
 
-            <TouchableOpacity
-              style={modalStyles.filterOption}
-              onPress={() => handleSelectFilter('buracos')}
-            >
-              <Text style={[modalStyles.filterText, selectedFilter === 'buracos' && modalStyles.filterTextActive]}>Buracos</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={modalStyles.filterOption}
-              onPress={() => handleSelectFilter('iluminacao')}
-            >
-              <Text style={[modalStyles.filterText, selectedFilter === 'iluminacao' && modalStyles.filterTextActive]}>Problemas de Iluminação</Text>
-            </TouchableOpacity>
-            
-            <TouchableOpacity
-              style={modalStyles.filterOption}
-              onPress={() => handleSelectFilter('lixo')}
-            >
-              <Text style={[modalStyles.filterText, selectedFilter === 'lixo' && modalStyles.filterTextActive]}>Acúmulo de Lixo</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity 
-              style={[modalStyles.closeButton, {marginTop: 20}]} 
-              onPress={() => setFilterModalVisible(false)}
-            >
-              <Text style={modalStyles.closeButtonText}>Fechar</Text>
-            </TouchableOpacity>
-          </View>
-        </BlurView>
-      </Modal>
-    </SafeAreaView>
+        <MenuOptions customStyles={{ optionsContainer: menuStyles.optionsContainer }}>
+          {filterOptions.map((option, index) => (
+            <MenuOption key={index} onSelect={() => handleSelectFilter(option)} style={menuStyles.menuOption}>
+              <Text style={menuStyles.menuText}>{option}</Text>
+              {selectedFilter === option && (
+                <Ionicons name="checkmark" style={menuStyles.menuIcon} />
+              )}
+            </MenuOption>
+          ))}
+        </MenuOptions>
+      </Menu>
+      </SafeAreaView>
+    </View>
   );
 }
 
@@ -170,5 +146,36 @@ const modalStyles = StyleSheet.create({
     color: '#333',
     fontWeight: 'bold',
     textAlign: 'center',
+  },
+});
+
+const menuStyles = StyleSheet.create({
+  optionsContainer: {
+    backgroundColor: 'rgba(255, 255, 255, 0.85)',
+    borderColor: 'rgba(255, 255, 255, 0.3)',
+    borderWidth: 1,
+    borderRadius: 12,
+    marginTop: 5,
+    width: 250, // Largura do menu
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 10,
+    elevation: 8,
+  },
+  menuOption: {
+    paddingHorizontal: 15,
+    paddingVertical: 12,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  menuText: {
+    fontSize: 16,
+    color: '#000',
+  },
+  menuIcon: {
+    fontSize: 20,
+    color: '#48B67F', // Sua cor verde padrão
   },
 });

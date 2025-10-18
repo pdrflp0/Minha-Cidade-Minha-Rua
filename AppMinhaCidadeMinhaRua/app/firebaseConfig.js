@@ -1,6 +1,8 @@
 // firebaseConfig.js
 import firebase from "firebase/compat/app";
 import "firebase/compat/firestore";
+import { initializeApp } from 'firebase/app';
+import { getStorage } from 'firebase/storage'; // <-- Importe getStorage
 
 // ⚠️ Cole aqui o trecho do Firebase Console (const firebaseConfig = { ... })
 const firebaseConfig = {

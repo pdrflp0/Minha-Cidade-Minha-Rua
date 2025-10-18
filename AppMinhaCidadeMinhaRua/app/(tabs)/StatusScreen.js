@@ -3,10 +3,12 @@ import { View, Text, StyleSheet, FlatList } from 'react-native';
 import OcorrenciaCard from '../OcorrenciaCard'; // Importa o nosso cartão
 import { ocorrencias } from '../DadosOcorrencias'; // Importa os nossos dados
 import { SafeAreaView } from 'react-native-safe-area-context';
+import GradientStatusBar from '../componentes/GradientStatusBar';
 
 export default function StatusScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
+      <GradientStatusBar />
       <View style={styles.container}>
         <Text style={styles.title}>Status das Ocorrências</Text>
         

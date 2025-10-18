@@ -13,12 +13,14 @@ const styles = StyleSheet.create({
     backgroundColor: cinzapadrao,
     justifyContent: 'center', // Alinha o conteúdo no centro vertical
     alignItems: 'center', // Alinha o conteúdo no centro horizontal
-  },ConteinerPrincipal: {//view pricipal
-    flex:1,
-    backgroundColor: VerdeBaseApp,
-    justifyContent: 'center', // Alinha o conteúdo no centro vertical
-    alignItems: 'center', // Alinha o conteúdo no centro horizontal
-  },caixaTextoEsenha:{// caixas de texo do login e cadastro
+  },
+  keyboardAvoidingContainer: {
+    flex: 1, // Faz o KAV ocupar todo o espaço
+    width: '100%',
+},ConteinerPrincipal: {
+    flex: 1,
+    backgroundColor: '#48B67F', // VerdeBaseApp
+},caixaTextoEsenha:{// caixas de texo do login e cadastro
       width: '70%', // Ocupa toda a largura do contentWrapper
       height: 35,
       backgroundColor: Branco,
@@ -36,7 +38,7 @@ const styles = StyleSheet.create({
     position: 'absolute', // ESSENCIAL: para posicioná-lo livremente na tela.
     
       // A MÁGICA ACONTECE AQUI:
-      top: '30%',          // Começa a partir da metade da altura da tela.
+      top: '35%',          // Começa a partir da metade da altura da tela.
       bottom: 0,           // Estica até a borda de baixo.
       left: 0,             // Estica até a borda da esquerda.
       right: 0,            // Estica até a borda da direita.
@@ -49,7 +51,7 @@ const styles = StyleSheet.create({
       justifyContent: 'center',
   },glassBackground: {//vidro ne tela login e cadastro
       ...StyleSheet.absoluteFillObject, 
-      zIndex: 1, 
+      zIndex: 0, 
   },title: {// tela de login e cadastro
       fontSize: 28,
       fontWeight: 'bold',
@@ -58,45 +60,56 @@ const styles = StyleSheet.create({
       marginBottom: 30, 
       zIndex: 1, 
       fontFamily: fontePrincipal, 
-    },botaoCadastroLogin:{//botaoCadastroLogin
-      width: '70%', 
+    },EntrarVidro: {
+    width: '70%',
+    height: 50,
+    backgroundColor: PretoPrincipal,
+    borderRadius: 30,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 20,
+    zIndex: 2,
+    marginBottom: 50,
+
+  },
+    botaoCadastroLogin:{//botaoCadastroLogin
+      width: '100%', 
       height: 45,
-      backgroundColor: PretoPrincipal,
       borderRadius: 10,
       paddingHorizontal: 15,
       fontSize: 15,
-      color: PretoPrincipal, 
-      borderWidth: 1,
       borderColor: cinzaTextoEBoradas,
       fontFamily: fontePrincipal, 
-      // A MÁGICA DO ESPAÇAMENTO ACONTECE AQUI 👇
-      marginVertical: 30, 
       zIndex: 1, 
-      justifyContent: "center", // centraliza conteúdo no eixo vertical
+      justifyContent: "center", 
       alignItems: "center",
+      marginBottom: 1
     }, textoCadastroLogin:{// texto do boato cadastr e login
       fontFamily: fontePrincipal,
       color: 'white',
       fontSize: 18,
       fontWeight: '400',
-    }, predios: {//imagem predios
-      width: 400,
-      height: 400,
-      zIndex: 0,
-      position: 'absolute',
-      marginBottom: -110,
-    }, imagemLogo: {//imagem logo
+    }, predios: {
+    width: '110%', // Um pouco maior que a tela para preencher
+    height: 400,
+    position: 'absolute',
+    bottom: 0, // Fixa a imagem no fundo do glassView
+    zIndex: 0,
+    resizeMode: 'contain',
+}, imagemLogo: {//imagem logo
       zIndex: 0,
       position: 'absolute',
       width: 130,
       height: 130,
       marginBottom: 500,
       flex:1,
-    }, viewLogo: { //view logo
-      flex: 1,
-      justifyContent: "center", // centraliza verticalmente
-      alignItems: "center",     // centraliza horizontalmente
-    }, imagemCeara:{
+    },viewLogo: {
+    position: 'absolute',
+    top: '15%', // Posiciona o logo a 15% do topo
+    width: '100%',
+    alignItems: 'center',
+    zIndex: 0,
+}, imagemCeara:{
       width: 150,
       height: 49,
       zIndex: 1,
@@ -104,10 +117,11 @@ const styles = StyleSheet.create({
     }, viewImagemCeara:{
        position: "absolute", // fixa no fundo
       bottom: 20,           // distância da borda inferior
-      left: 20,             
+      left: 20,  
+      width: '100%',           
       alignItems: "flex-start",
     }, textoImagemCeara:{
-      fontSize: 13,
+      fontSize: 8,
       zIndex: 1,
       fontFamily: 'Kanit',
       fontWeight: 'bold',
@@ -201,8 +215,8 @@ const styles = StyleSheet.create({
   }, link_esqueceusenha: {
     zIndex: 2,
 }, botaoEsqueceuSenha:{ 
-
-      marginVertical: 10, 
+      marginVertical: 10,
+      padding: 10, 
       zIndex: 1, 
 }, textEsqueceuSenha:{
       color: PretoPrincipal, 
@@ -217,9 +231,9 @@ const styles = StyleSheet.create({
       textDecorationLine: 'underline',
       fontWeight: '100',//teste
 }, botaonaopossuiconta:{ 
-
-      marginVertical: 10, 
+      marginVertical: 5,
       zIndex: 1, 
+      padding: 10, 
 },
 
 });
