@@ -32,8 +32,8 @@ export default function MapaScreen() {
 
   return (
     // Mantemos o estilo do placeholder para o fundo
-    <SafeAreaView style={styles.container }>
-      <StatusBar barStyle="dark-content"/>
+    <SafeAreaView style={styles.container}>
+      <StatusBar barStyle="dark-content" />
 
       {/* MUDANÇA 3: O placeholder foi substituído pelo WebView */}
       <WebView
