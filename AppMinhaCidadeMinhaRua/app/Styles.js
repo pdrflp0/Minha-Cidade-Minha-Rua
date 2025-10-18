@@ -81,6 +81,7 @@ const styles = StyleSheet.create({
       zIndex: 1, 
       justifyContent: "center", 
       alignItems: "center",
+      marginBottom: 1
     }, textoCadastroLogin:{// texto do boato cadastr e login
       fontFamily: fontePrincipal,
       color: 'white',
