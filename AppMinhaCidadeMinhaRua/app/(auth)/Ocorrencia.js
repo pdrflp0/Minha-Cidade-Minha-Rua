@@ -1,267 +1,434 @@
-import styles from '../Styles';
-import { StyleSheet, Platform, Alert, View } from 'react-native';
+import { StyleSheet, Platform, Alert, View, TextInput, TouchableOpacity,KeyboardAvoidingView,ScrollView, Text,Keyboard,TouchableWithoutFeedback, Image } from 'react-native';
+import { FontAwesome6 } from '@expo/vector-icons';
 import React, { useState } from 'react';
-import {
-  Button,
-  Host,
-  Text,
-  TextField,
-  VStack,
-  HStack,
-  Picker,
-} from '@expo/ui/swift-ui';
+import { GlassContainer, GlassView } from 'expo-glass-effect';
 import { useRouter } from 'expo-router';
+import { db ,storage} from '../firebaseConfig'; // Atualize o caminho se moveu o arquivo
+
+import * as ImagePicker from 'expo-image-picker';
+import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
+import GradientStatusBar from '../componentes/GradientStatusBar';
+
+// Imports do Menu
 import {
-  glassEffect,
-  padding,
-  background,
-  cornerRadius,
-  frame,
-} from '@expo/ui/swift-ui/modifiers';
-import { db } from '../firebaseConfig'; //  Importa o Firestore
+  Menu,
+  MenuOptions,
+  MenuOption,
+  MenuTrigger,
+} from 'react-native-popup-menu';
 
 export default function TelaOcorrencia() {
   const router = useRouter();
 
-  // Estados dos campos
+  const [imageUri, setImageUri] = useState(null); // Guarda o caminho local da foto tirada
+  const [isUploading, setIsUploading] = useState(false); // Para feedback ao usuário
+
+  // Estados e Constantes (sem alteração)
   const [endereco, setEndereco] = useState('');
   const [descricao, setDescricao] = useState('');
-  const [tipoIndex, setTipoIndex] = useState(0);
-  const [tempoIndex, setTempoIndex] = useState(0);
+  const ocorrenciaOptions = ['Tipo de ocorrência...', 'Buraco na rua', 'Poste queimado', 'Árvore caída', 'Lixo acumulado'];
+  const ocorrenciaTempo = ['Tempo da ocorrência...', 'Menos de 30 dias', 'Entre 30 e 90 dias', 'Mais de 90 dias'];
+  const [selectedTipo, setSelectedTipo] = useState(ocorrenciaOptions[0]);
+  const [selectedTempo, setSelectedTempo] = useState(ocorrenciaTempo[0]);
 
-  const ocorrenciaOptions = [
-    'Tipo de ocorrência...',
-    'Buraco na rua',
-    'Poste queimado',
-    'Árvore caída',
-    'Lixo acumulado',
-  ];
+// 3. FUNÇÃO PARA ABRIR A CÂMERA
+  const handleChoosePhoto = async () => {
+    const permissionResult = await ImagePicker.requestCameraPermissionsAsync();
+    if (permissionResult.granted === false) {
+      Alert.alert("Permissão Negada!", "Você precisa permitir o acesso à câmera para tirar fotos.");
+      return;
+    }
 
-  const ocorrenciaTempo = [
-    'Tempo da ocorrência...',
-    'Menos de 30 dias',
-    'Entre 30 e 90 dias',
-    'Mais de 90 dias',
-  ];
+    const pickerResult = await ImagePicker.launchCameraAsync({
+      allowsEditing: true, // Permite cortar a foto
+      quality: 0.5, // Comprime a imagem para uploads mais rápidos
+    });
 
-  //  Função de envio ao Firestore
-  const salvarOcorrencia = async () => {
-    if (
-      endereco.trim() &&
-      descricao.trim() &&
-      tipoIndex > 0 &&
-      tempoIndex > 0
-    ) {
-      const novaOcorrencia = {
-        endereco,
-        descricao,
-        tipo: ocorrenciaOptions[tipoIndex],
-        tempo: ocorrenciaTempo[tempoIndex],
-        dataEnvio: new Date().toISOString(),
-      };
-
-      try {
-        await db.collection('ocorrencias').add(novaOcorrencia);
-        Alert.alert('Sucesso', 'Ocorrência salva com sucesso!');
-        setEndereco('');
-        setDescricao('');
-        setTipoIndex(0);
-        setTempoIndex(0);
-        router.replace('/(tabs)');
-      } catch (error) {
-        Alert.alert('Erro', 'Não foi possível salvar: ' + error.message);
-      }
-    } else {
-      Alert.alert('Atenção', 'Por favor, preencha todos os campos.');
+    if (!pickerResult.canceled) {
+      setImageUri(pickerResult.assets[0].uri);
     }
   };
 
-  // ====== Interface iOS ======
-  if (Platform.OS === 'ios') {
-    return (
-      <View style={styles.conteinerPrincipalOcorrencia}>
-        <Host style={styles.botaoVoltar}>
-          <HStack spacing={15} alignment="center">
-            <Button
-              systemImage="xmark"
-              modifiers={[
-                padding({ all: 10 }),
-                glassEffect({
-                  glass: {
-                    variant: 'clear',
-                    interactive: true,
-                    shape: 'circle',
-                  },
-                }),
-              ]}
-              onPress={() => router.replace('/(tabs)')}
-            />
-            <Text size={17} weight="semibold">
-              Nova Ocorrência
-            </Text>
-          </HStack>
-        </Host>
+  // 4. FUNÇÃO PARA FAZER O UPLOAD DA IMAGEM
+  const uploadImageAsync = async (uri) => {
+    const blob = await new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.onload = function () {
+        resolve(xhr.response);
+      };
+      xhr.onerror = function (e) {
+        reject(new TypeError("Network request failed"));
+      };
+      xhr.responseType = "blob";
+      xhr.open("GET", uri, true);
+      xhr.send(null);
+    });
 
-        <View style={styles.viewOcorrenciaCima}>
-          <Host>
-            <VStack spacing={20} alignment="center">
-              {/* Campo Endereço */}
-              <TextField
-                placeholder="Endereço da ocorrência..."
-                value={endereco}
-                onValueChange={setEndereco}
-                keyboardType="default"
-                modifiers={[
-                  frame({ width: 300 }),
-                  padding({ all: 10 }),
-                  background('#fff'),
-                  cornerRadius(20),
-                ]}
-              />
+    const fileName = `ocorrencia_${Date.now()}.jpg`;
+    const storageRef = ref(storage, `images/${fileName}`);
+    await uploadBytes(storageRef, blob);
+    blob.close(); // Liberar memória
 
-              {/* Picker Tipo */}
-              <Picker
-                style={stylesOcorrencia.pickerConteiner}
-                options={ocorrenciaOptions}
-                selectedIndex={tipoIndex ?? 0}
-                label="Tipo de Ocorrência"
-                onOptionSelected={({ nativeEvent: { index } }) =>
-                  setTipoIndex(index)
-                }
-                modifiers={[
-                  glassEffect({
-                    glass: {
-                      variant: 'clear',
-                      interactive: true,
-                      shape: 'roundedRectangle',
-                    },
-                  }),
-                ]}
-                variant="menu"
-              />
+    return await getDownloadURL(storageRef);
+  };
 
-              {/* Picker Tempo */}
-              <Picker
-                style={stylesOcorrencia.pickerConteiner}
-                options={ocorrenciaTempo}
-                selectedIndex={tempoIndex ?? 0}
-                label="Tempo da Ocorrência"
-                onOptionSelected={({ nativeEvent: { index } }) =>
-                  setTempoIndex(index)
-                }
-                modifiers={[
-                  glassEffect({
-                    glass: {
-                      variant: 'clear',
-                      interactive: true,
-                      shape: 'roundedRectangle',
-                    },
-                  }),
-                ]}
-                variant="menu"
-              />
+  // 5. FUNÇÃO DE SALVAR ATUALIZADA
+  const salvarOcorrencia = async () => {
+    if (isUploading) return; // Impede cliques duplos
 
-              {/* Botão de Câmera */}
-              <Button
-                systemImage="camera"
-                color="#48B67F"
-                onPress={() =>
-                  Alert.alert('Câmera', 'Você clicou para adicionar uma foto!')
-                }
-                modifiers={[
-                  frame({ width: 320, height: 240 }),
-                  background('white'),
-                  cornerRadius(20),
-                ]}
-              >
-                Adicionar foto
-              </Button>
+    // Validação dos campos
+    if (!endereco.trim() || !descricao.trim() || selectedTipo === ocorrenciaOptions[0] || selectedTempo === ocorrenciaTempo[0]) {
+      Alert.alert('Atenção', 'Por favor, preencha todos os campos.');
+      return;
+    }
+    if (!imageUri) {
+        Alert.alert('Atenção', 'Por favor, adicione uma foto da ocorrência.');
+        return;
+    }
 
-              {/* Campo Descrição */}
-              <TextField
-                placeholder="Descrição da Ocorrência..."
-                keyboardType="default"
-                value={descricao}
-                onValueChange={setDescricao}
-                axis="vertical"
-                modifiers={[
-                  frame({ width: 300, height: 140 }),
-                  padding({ all: 12 }),
-                  background('white'),
-                  cornerRadius(20),
-                ]}
-              />
+    setIsUploading(true); // Inicia o estado de "carregando"
 
-              {/* Botão Salvar */}
-              <Button
-                role="default"
-                onPress={salvarOcorrencia}
-                modifiers={[
-                  frame({ width: 260 }),
-                  padding({ all: 12 }),
-                  background('#48B67F'),
-                  cornerRadius(20),
-                ]}
-              >
-                <Text weight="semibold" style={{ color: 'white' }}>
-                  Salvar
+    try {
+      const imageUrl = await uploadImageAsync(imageUri); // Primeiro, faz o upload da imagem
+
+      const novaOcorrencia = {
+        endereco,
+        descricao,
+        tipo: selectedTipo,
+        tempo: selectedTempo,
+        imageUrl: imageUrl, // Salva o link da imagem no Firestore
+        dataEnvio: new Date().toISOString(),
+      };
+
+      await db.collection("ocorrencias").add(novaOcorrencia);
+        
+      Alert.alert("Sucesso", "Ocorrência salva com sucesso!");
+      setEndereco("");
+      setDescricao("");
+      setSelectedTipo(ocorrenciaOptions[0]);
+      setSelectedTempo(ocorrenciaTempo[0]);
+      setImageUri(null);
+      router.replace("/(tabs)");
+    } catch (error) {
+      console.error("Erro ao salvar ocorrência: ", error);
+      Alert.alert('Erro', 'Houve um problema ao salvar a ocorrência.');
+    } finally {
+      setIsUploading(false); // Finaliza o estado de "carregando"
+    }
+  };
+
+  return (
+    // 1. KeyboardAvoidingView para evitar que o teclado cubra os inputs
+    
+
+    <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}>
+      
+    <KeyboardAvoidingView
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      style={styles.container}
+    >
+      
+      
+      
+      
+      {/* 2. O conteúdo principal agora é uma View com flex: 1 */}
+      {/* justifyContent: 'space-between' empurra o conteúdo para o topo e o botão para o fundo */}
+      <View style={styles.innerContainer}>
+        <ScrollView keyboardShouldPersistTaps="handled">
+
+        {/* --- CONTEÚDO DO TOPO (CAMPOS DO FORMULÁRIO) --- */}
+        <View style={styles.content}>
+          <TextInput
+            style={styles.input}
+            placeholder="Endereço da ocorrência..."
+            value={endereco}
+            onChangeText={setEndereco}
+          />
+
+          <GlassView style={styles.glassMenuContainer} glassEffectStyle="regular" isInteractive>
+            {/* ... Seus Menus aqui ... */}
+            <Menu>
+              <MenuTrigger style={styles.menuTrigger}>
+                <Text style={selectedTipo === ocorrenciaOptions[0] ? styles.placeholderText : styles.menuText}>
+                  {selectedTipo}
                 </Text>
-              </Button>
-            </VStack>
-          </Host>
+                <FontAwesome6 name="chevron-down" size={16} color="#666" />
+              </MenuTrigger>
+              <MenuOptions customStyles={{ optionsContainer: styles.menuOptionsContainer }}>
+                {ocorrenciaOptions.slice(1).map((option, index) => (
+                  <MenuOption key={index} onSelect={() => setSelectedTipo(option)} style={styles.menuOption}>
+                    <Text style={styles.menuText}>{option}</Text>
+                  </MenuOption>
+                ))}
+              </MenuOptions>
+            </Menu>
+            <View style={styles.divider} />
+            <Menu>
+              <MenuTrigger style={styles.menuTrigger}>
+                <Text style={selectedTempo === ocorrenciaTempo[0] ? styles.placeholderText : styles.menuText}>
+                  {selectedTempo}
+                </Text>
+                <FontAwesome6 name="chevron-down" size={16} color="#666" />
+              </MenuTrigger>
+              <MenuOptions customStyles={{ optionsContainer: styles.menuOptionsContainer }}>
+                {ocorrenciaTempo.slice(1).map((option, index) => (
+                  <MenuOption key={index} onSelect={() => setSelectedTempo(option)} style={styles.menuOption}>
+                    <Text style={styles.menuText}>{option}</Text>
+                  </MenuOption>
+                ))}
+              </MenuOptions>
+            </Menu>
+          </GlassView>
+          
+          {imageUri ? (
+            <TouchableOpacity onPress={handleChoosePhoto}>
+              <Image source={{ uri: imageUri }} style={styles.imagePreview} />
+            </TouchableOpacity>
+          ) : (
+            <GlassView style={styles.cameraButton} glassEffectStyle="regular" isInteractive>
+              <TouchableOpacity style={styles.touchableArea} onPress={handleChoosePhoto}>
+                <FontAwesome6 name="camera" size={20} color="#48B67F" />
+                <Text style={styles.cameraButtonText}> Adicionar foto</Text>
+              </TouchableOpacity>
+            </GlassView>
+          )}
+
+          <TextInput
+            style={styles.descricaoInput}
+            placeholder="Descrição da ocorrência..."
+            value={descricao}
+            onChangeText={setDescricao}
+            multiline
+          />
         </View>
+
+        {/* --- CONTEÚDO DO FUNDO (BOTÃO DE SALVAR) --- */}
+        <View style={styles.footer}>
+          <GlassView style={styles.saveButton} glassEffectStyle="clear" isInteractive>
+            <TouchableOpacity style={styles.touchableArea} onPress={salvarOcorrencia}>
+              <Text style={styles.saveButtonText}>
+                {isUploading ? 'Salvando...' : 'Salvar Ocorrência'}
+              </Text>
+            </TouchableOpacity>
+          </GlassView>
+        </View>
+          </ScrollView>
       </View>
-    );
-  }
+      
+      
 
-  // ====== Interface Android ======
-  else if (Platform.OS === 'android') {
-    return (
-      <View style={styles.conteinerPrincipalOcorrencia}>
-        {/* Campos adaptados Android */}
-        <TextField
-          placeholder="Endereço da ocorrência..."
-          value={endereco}
-          onValueChange={setEndereco}
-        />
-
-        <Picker
-          options={ocorrenciaOptions}
-          selectedIndex={tipoIndex}
-          onOptionSelected={({ nativeEvent: { index } }) => setTipoIndex(index)}
-        />
-
-        <Picker
-          options={ocorrenciaTempo}
-          selectedIndex={tempoIndex}
-          onOptionSelected={({ nativeEvent: { index } }) => setTempoIndex(index)}
-        />
-
-        <Button
-          systemImage="camera"
-          onPress={() =>
-            Alert.alert('Câmera', 'Você clicou para adicionar uma foto!')
-          }
-        >
-          Adicionar foto
-        </Button>
-
-        <TextField
-          placeholder="Descrição da Ocorrência..."
-          value={descricao}
-          onValueChange={setDescricao}
-          multiline
-        />
-
-        <Button onPress={salvarOcorrencia}>Salvar</Button>
-      </View>
-    );
-  }
+      {/* 3. O cabeçalho continua flutuando por cima de tudo */}
+      <GlassContainer style={styles.headerContainer} intensity={100} tint="light">
+          <GlassView style={styles.headerButtonGlass} glassEffectStyle="regular" isInteractive>
+              <TouchableOpacity onPress={() => router.replace('/(tabs)')}>
+                  <FontAwesome6 name="xmark" size={20} color="#48B67F" />
+              </TouchableOpacity>
+          </GlassView>
+          <GlassView style={styles.headerTitleGlass} glassEffectStyle="regular">
+              <Text style={styles.headerTitle}>Nova Ocorrência</Text>
+          </GlassView>
+          <View style={styles.headerPlaceholder} />
+      </GlassContainer>
+          </KeyboardAvoidingView>
+    </TouchableWithoutFeedback>
+  
+  );
 }
 
-const stylesOcorrencia = StyleSheet.create({
-  pickerConteiner: {
-    width: 300,
-    flex: 0.43,
+// ESTILOS UNIFICADOS E RESPONSIVOS
+const styles = StyleSheet.create({
+  headerContainer: {
+    position: 'absolute',
+    top: 55,
+    left: 20,
+    right: 20,
+    height: 52,
+    borderRadius: 26, // Metade da altura para um visual de "pill"
+    overflow: 'hidden', // Essencial para o efeito glass
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between', // Espaça os 3 itens uniformemente
+    paddingHorizontal: 7, // Pequeno padding interno
+    zIndex: 10,
+  },
+  touchableArea: {
+    flex: 1, // Faz o botão preencher a GlassView
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  touchableButton: { // Estilo para garantir que o TouchableOpacity preencha a GlassView
+        width: '100%',
+        height: '100%',
+        flexDirection: 'row',
+        justifyContent: 'center',
+        alignItems: 'center'
+    },
+    imagePreview: {
+        width: '100%',
+        height: 200, // Altura do preview
+        borderRadius: 15,
+        marginBottom: 15,
+        backgroundColor: '#EFEFEF'
+    },
+  headerButtonGlass: {
+    width: 38,
+    height: 38,
+    borderRadius: 19, // Círculo perfeito
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  headerTitleGlass: {
+    // Não precisa de width/height, se ajusta ao texto
+    paddingVertical: 6,
+    paddingHorizontal: 16,
+    borderRadius: 15,
+  },
+  headerTitle: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    fontSize: 17,
+    fontWeight: '600',
+    color: '#333',
+  },
+  headerPlaceholder: {
+    // Espaçador invisível com a mesma largura do botão
+    width: 38,
+    height: 38,
+  },
+  container: {
+    flex: 1,
+    backgroundColor: '#F2F2F7', // Cor de fundo padrão do iOS
+  },innerContainer: {
+    flex: 1,
+    justifyContent: 'space-between', // Mágica para empurrar o footer para baixo
+    paddingTop: 110, // Espaço para o header
+    paddingHorizontal: 20,
+  },content: {
+    gap: 15, // Espaçamento entre os itens do formulário
+  },
+  footer: {
+    paddingBottom: 40, // Margem de segurança na parte inferior
+  },
+  // Cabeçalho
+  headerButtonContainer: {
+    gap: 60,
+    flexDirection: 'row',
+    position: 'absolute',
+    top: 55,
+    left: 20,
+    zIndex: 10,
+        alignItems: 'center',
+  },
+  headerButtonGlass: {
+    width: 38,
+    height: 38,
+    borderRadius: 20,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  headerTitleContainer: {
+    position: 'absolute',
+    top: 62,
+    left: 0,
+    right: 0,
+    alignItems: 'center',
+    zIndex: 5,
+  },
+  headerTitle: {
+    fontSize: 17,
+    fontWeight: '600',
+  },
+  // Inputs e Botões
+  input: {
+    width: '100%',
+    height: 50,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 30,
+    paddingHorizontal: 15,
+    fontSize: 16,
+  },
+  descricaoInput: {
+    width: '100%',
+    height: 160,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 15,
+    paddingHorizontal: 15,
+    paddingTop: 15,
+    fontSize: 16,
+    textAlignVertical: 'top',
+  },
+  // Estilos do Glass Menu
+  glassMenuContainer: {
+    width: '100%',
+    borderRadius: 15,
+    overflow: 'hidden', // Essencial para o efeito glass funcionar com bordas arredondadas
+  },
+  menuTrigger: {
+    width: '100%',
+    height: 50,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 15,
+  },
+  divider: {
+    height: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.1)',
+    marginHorizontal: 15,
+  },
+  placeholderText: {
+    color: '#A9A9A9',
+    fontSize: 16,
+  },
+  menuText: {
+    color: '#000',
+    fontSize: 16,
+  },
+  menuOptionsContainer: {
+    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+    borderRadius: 15,
+    marginTop: 5,
+    paddingVertical: 5,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 10,
+    elevation: 8,
+  },
+  menuOption: {
+    paddingHorizontal: 15,
+    paddingVertical: 12,
+  },
+  // Botão de Câmera
+  cameraButton: {
+    width: '100%',
+    height: 300,
+    backgroundColor: '#ffffffff', // COR PADRÃO DO APP
+    borderRadius: 30,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  cameraButtonText: {
+    color: '#48B67F',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  // Botão Salvar
+  saveButton: {
+    width: '100%',
+    height: 50,
+    backgroundColor: '#48B67F',
+    borderRadius: 30,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 10,
+  },
+  saveButtonText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: 'bold',
   },
 });
