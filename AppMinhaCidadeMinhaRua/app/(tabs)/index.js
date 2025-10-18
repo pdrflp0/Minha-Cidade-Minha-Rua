@@ -4,7 +4,6 @@ import {
   Text, 
   TouchableOpacity, 
   StatusBar, 
-  Modal, // Importamos Modal para o filtro expansível
   StyleSheet // Importamos StyleSheet para o estilo do modal
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
