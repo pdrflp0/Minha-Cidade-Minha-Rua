@@ -12,10 +12,13 @@ export default function Ajustes() {
       <GradientStatusBar />
       {/* Card Perfil */}
       <View style={styles.card}>
-        <Image
+        <TouchableOpacity>
+          <Image
           source = {require('../../assets/images/Nick_Nelson.png')}
           style={styles.avatar}
         />
+        </TouchableOpacity>
+        
         <Text style={styles.name}>Nick Nelson</Text>
       </View>
 
