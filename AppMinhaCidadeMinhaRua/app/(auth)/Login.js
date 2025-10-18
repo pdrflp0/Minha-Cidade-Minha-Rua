@@ -49,7 +49,7 @@ export default function TelaLogin() {
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.botaoCadastroLogin} onPress={() => router.replace('/(auth)/Cadastro')}>
-          <Text style={styles.textnaopossuiconta}>Não possui conta?</Text>
+          <Text style={styles.textoCadastroLogin}>Cadastro</Text>
         </TouchableOpacity>
 
         <View style={styles.viewImagemCeara}>

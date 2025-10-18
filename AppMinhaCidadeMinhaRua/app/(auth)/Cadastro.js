@@ -68,6 +68,11 @@ export default function Telacadastro() {
         <TouchableOpacity style={styles.botaoCadastroLogin} onPress={() => router.replace('/(tabs)')}>
           <Text style={styles.textoCadastroLogin}>Criar Conta</Text>
         </TouchableOpacity>
+
+        <TouchableOpacity style={styles.botaoCadastroLogin} onPress={() => router.replace('/(auth)/Login')}>
+          <Text style={styles.textoCadastroLogin}>Login</Text>
+        </TouchableOpacity>
+
         <View style={styles.viewImagemCeara}>
           <Text style={styles.textoImagemCeara}>APOIO: </Text>
           <Image style={styles.imagemCeara} source = {require('../../assets/images/LogoCeara.png')}/>
