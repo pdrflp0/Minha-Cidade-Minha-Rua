@@ -1,6 +1,6 @@
 // firebaseConfig.js
 import { initializeApp } from "firebase/app";
-import { getFirestore } from "firebase/firestore";
+import { getFirestore } from "firebase/firestore"; // <-- Importe getFirestore
 import { getStorage } from "firebase/storage";
 
 // Configuração do projeto Firebase
