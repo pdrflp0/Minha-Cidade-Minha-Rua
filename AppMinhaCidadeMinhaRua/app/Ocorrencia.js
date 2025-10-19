@@ -3,12 +3,12 @@ import { FontAwesome6 } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import { GlassContainer, GlassView } from 'expo-glass-effect';
 import { useRouter } from 'expo-router';
-import { db ,storage} from '../firebaseConfig'; // Atualize o caminho se moveu o arquivo
+import { db ,storage} from './firebaseConfig'; // Atualize o caminho se moveu o arquivo
 
 import * as ImagePicker from 'expo-image-picker';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { collection, addDoc } from "firebase/firestore";
-import GradientStatusBar from '../componentes/GradientStatusBar';
+import GradientStatusBar from './componentes/GradientStatusBar';
 
 // Imports do Menu
 import {
@@ -16,6 +16,7 @@ import {
   MenuOptions,
   MenuOption,
   MenuTrigger,
+  MenuProvider,
 } from 'react-native-popup-menu';
 
 export default function TelaOcorrencia() {
@@ -127,7 +128,7 @@ export default function TelaOcorrencia() {
   return (
     // 1. KeyboardAvoidingView para evitar que o teclado cubra os inputs
     
-
+<MenuProvider>
     <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}>
       
     <KeyboardAvoidingView
@@ -233,7 +234,7 @@ export default function TelaOcorrencia() {
       {/* 3. O cabeçalho continua flutuando por cima de tudo */}
       <GlassContainer style={styles.headerContainer} intensity={100} tint="light">
           <GlassView style={styles.headerButtonGlass} glassEffectStyle="regular" isInteractive>
-              <TouchableOpacity onPress={() => router.replace('/(tabs)')}>
+              <TouchableOpacity onPress={() => router.back()}>
                   <FontAwesome6 name="xmark" size={20} color="#48B67F" />
               </TouchableOpacity>
           </GlassView>
@@ -244,7 +245,7 @@ export default function TelaOcorrencia() {
       </GlassContainer>
           </KeyboardAvoidingView>
     </TouchableWithoutFeedback>
-  
+</MenuProvider>
   );
 }
 
@@ -262,7 +263,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between', // Espaça os 3 itens uniformemente
     paddingHorizontal: 7, // Pequeno padding interno
-    zIndex: 10,
+
   },
   touchableArea: {
     flex: 1, // Faz o botão preencher a GlassView

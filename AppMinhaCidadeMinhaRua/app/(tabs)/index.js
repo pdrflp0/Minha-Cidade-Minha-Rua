@@ -55,7 +55,7 @@ const handleSelectFilter = (filter) => {
       <GlassView style={styles.addButtonContainer} glassEffectStyle="clear" isInteractive>
         <TouchableOpacity 
           style={styles.touchableButton}
-          onPress={() => router.push('/(auth)/Ocorrencia')}
+          onPress={() => router.push('/Ocorrencia')}
         >
           <Ionicons name="add" size={40} color="#48B67F" />
         </TouchableOpacity>
