@@ -1,4 +1,3 @@
-
 import { StyleSheet, Platform, Alert, View, TextInput, TouchableOpacity,KeyboardAvoidingView,ScrollView, Text,Keyboard,TouchableWithoutFeedback, Image } from 'react-native';
 import { FontAwesome6 } from '@expo/vector-icons';
 import React, { useState } from 'react';
@@ -8,6 +7,7 @@ import { db ,storage} from '../firebaseConfig'; // Atualize o caminho se moveu o
 
 import * as ImagePicker from 'expo-image-picker';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
+import { collection, addDoc } from "firebase/firestore";
 import GradientStatusBar from '../componentes/GradientStatusBar';
 
 // Imports do Menu
@@ -75,22 +75,23 @@ export default function TelaOcorrencia() {
 
   // 5. FUNÇÃO DE SALVAR ATUALIZADA
   const salvarOcorrencia = async () => {
-    if (isUploading) return; // Impede cliques duplos
+    if (isUploading) return;
 
     // Validação dos campos
     if (!endereco.trim() || !descricao.trim() || selectedTipo === ocorrenciaOptions[0] || selectedTempo === ocorrenciaTempo[0]) {
       Alert.alert('Atenção', 'Por favor, preencha todos os campos.');
       return;
     }
-    if (!imageUri) {
-        Alert.alert('Atenção', 'Por favor, adicione uma foto da ocorrência.');
-        return;
-    }
 
     setIsUploading(true); // Inicia o estado de "carregando"
 
     try {
-      const imageUrl = await uploadImageAsync(imageUri); // Primeiro, faz o upload da imagem
+      let imageUrl = null; // Começa como nulo por padrão
+
+      if (imageUri) {
+        // A lógica de upload só roda se 'imageUri' existir
+        imageUrl = await uploadImageAsync(imageUri);
+      }
 
       const novaOcorrencia = {
         endereco,
@@ -101,12 +102,19 @@ export default function TelaOcorrencia() {
         dataEnvio: new Date().toISOString(),
       };
 
-      // Adicione aqui sua lógica para salvar `novaOcorrencia` no Firestore
-      // Ex: await db.collection('ocorrencias').add(novaOcorrencia);
-      
-      Alert.alert('Sucesso', 'Ocorrência salva com sucesso!');
-      router.replace('/(tabs)');
+      // --- A MÁGICA DA VERSÃO 9 ACONTECE AQUI ---
+      // Pega a referência para a coleção 'ocorrencias'
+      const ocorrenciasCollectionRef = collection(db, "ocorrencias");
 
+      await addDoc(ocorrenciasCollectionRef, novaOcorrencia);
+        
+      Alert.alert("Sucesso", "Ocorrência salva com sucesso!");
+      setEndereco("");
+      setDescricao("");
+      setSelectedTipo(ocorrenciaOptions[0]);
+      setSelectedTempo(ocorrenciaTempo[0]);
+      setImageUri(null);
+      router.replace("/(tabs)");
     } catch (error) {
       console.error("Erro ao salvar ocorrência: ", error);
       Alert.alert('Erro', 'Houve um problema ao salvar a ocorrência.');
@@ -179,17 +187,23 @@ export default function TelaOcorrencia() {
           </GlassView>
           
           {imageUri ? (
-            <TouchableOpacity onPress={handleChoosePhoto}>
-              <Image source={{ uri: imageUri }} style={styles.imagePreview} />
-            </TouchableOpacity>
-          ) : (
-            <GlassView style={styles.cameraButton} glassEffectStyle="regular" isInteractive>
-              <TouchableOpacity style={styles.touchableArea} onPress={handleChoosePhoto}>
-                <FontAwesome6 name="camera" size={20} color="#48B67F" />
-                <Text style={styles.cameraButtonText}> Adicionar foto</Text>
-              </TouchableOpacity>
-            </GlassView>
-          )}
+  <View>
+    <TouchableOpacity onPress={handleChoosePhoto}>
+      <Image source={{ uri: imageUri }} style={styles.imagePreview} />
+    </TouchableOpacity>
+    {/* Botão para remover a foto */}
+    <TouchableOpacity style={styles.removeImageButton} onPress={() => setImageUri(null)}>
+      <FontAwesome6 name="xmark" size={12} color="#FFFFFF" />
+    </TouchableOpacity>
+  </View>
+) : (
+  <GlassView style={styles.cameraButton} glassEffectStyle="regular" isInteractive>
+    <TouchableOpacity style={styles.touchableArea} onPress={handleChoosePhoto}>
+      <FontAwesome6 name="camera" size={20} color="#48B67F" />
+      <Text style={styles.cameraButtonText}> Adicionar foto (opcional)</Text>
+    </TouchableOpacity>
+  </GlassView>
+)}
 
           <TextInput
             style={styles.descricaoInput}
@@ -264,12 +278,22 @@ const styles = StyleSheet.create({
         alignItems: 'center'
     },
     imagePreview: {
-        width: '100%',
-        height: 200, // Altura do preview
-        borderRadius: 15,
-        marginBottom: 15,
-        backgroundColor: '#EFEFEF'
-    },
+    width: '100%',
+    height: 150, // Uma altura mais adequada para o preview
+    borderRadius: 15,
+    backgroundColor: '#EFEFEF',
+  },
+  removeImageButton: {
+    position: 'absolute',
+    top: 10,
+    right: 10,
+    backgroundColor: 'rgba(0, 0, 0, 0.6)',
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
   headerButtonGlass: {
     width: 38,
     height: 38,
