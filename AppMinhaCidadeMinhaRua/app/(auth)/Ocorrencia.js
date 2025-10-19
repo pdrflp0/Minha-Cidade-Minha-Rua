@@ -100,6 +100,7 @@ export default function TelaOcorrencia() {
         tempo: selectedTempo,
         imageUrl: imageUrl, // Salva o link da imagem no Firestore
         dataEnvio: new Date().toISOString(),
+        status: "Aberto",
       };
 
       // --- A MÁGICA DA VERSÃO 9 ACONTECE AQUI ---
