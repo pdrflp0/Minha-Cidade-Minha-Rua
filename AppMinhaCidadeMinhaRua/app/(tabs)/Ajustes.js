@@ -1,7 +1,7 @@
 import { View, Text, StyleSheet, Image, TouchableOpacity, Switch } from "react-native";
 import { useState } from "react";
 import styles from '../StylesAjustes';
-import GradientStatusBar from '../componentes/GradientStatusBar';
+import GradientStatusBar from '../(componentes)/GradientStatusBar';
 import { useRouter, Redirect } from 'expo-router';
 
 export default function Ajustes() {

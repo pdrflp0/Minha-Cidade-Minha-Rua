@@ -6,7 +6,7 @@ import {
 import styles from '../Styles';
 import { GlassView } from 'expo-glass-effect';
 import { useRouter } from 'expo-router';
-import GradientStatusBar from '../componentes/GradientStatusBar';
+import GradientStatusBar from '../(componentes)/GradientStatusBar';
 
 export default function TelaLogin() {
     const router = useRouter();

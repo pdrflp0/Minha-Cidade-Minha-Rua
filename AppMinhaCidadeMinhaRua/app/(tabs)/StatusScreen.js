@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, FlatList, ActivityIndicator, Alert } from 'react-native';
 import OcorrenciaCard from '../OcorrenciaCard';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import GradientStatusBar from '../componentes/GradientStatusBar';
+import GradientStatusBar from '../(componentes)/GradientStatusBar';
 
 // Firebase
 import { db } from '../firebaseConfig';

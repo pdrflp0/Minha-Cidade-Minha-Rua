@@ -8,7 +8,7 @@ import { db ,storage} from './firebaseConfig'; // Atualize o caminho se moveu o 
 import * as ImagePicker from 'expo-image-picker';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { collection, addDoc } from "firebase/firestore";
-import GradientStatusBar from './componentes/GradientStatusBar';
+
 
 // Imports do Menu
 import {

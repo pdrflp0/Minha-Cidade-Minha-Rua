@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from 'react'; // useRef foi adicionado
 
 import { GlassView } from 'expo-glass-effect';
 import { useRouter } from 'expo-router';
-import GradientStatusBar from '../componentes/GradientStatusBar';
+import GradientStatusBar from '../(componentes)/GradientStatusBar';
 
 export default function Telacadastro() {
     const router = useRouter();
