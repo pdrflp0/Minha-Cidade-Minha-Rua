@@ -2,10 +2,12 @@ import { View, Text, StyleSheet, Image, TouchableOpacity, Switch } from "react-n
 import { useState } from "react";
 import styles from '../StylesAjustes';
 import GradientStatusBar from '../componentes/GradientStatusBar';
+import { useRouter, Redirect } from 'expo-router';
 
 export default function Ajustes() {
   const [notificacoes, setNotificacoes] = useState(true);
   const [darkMode, setDarkMode] = useState(false);
+  const router = useRouter();
 
   return (
     <View style={styles.container}>
@@ -28,7 +30,7 @@ export default function Ajustes() {
           <Text style={styles.text}>Tema do sistema</Text>
           <Switch value={darkMode} onValueChange={setDarkMode} />
         </View>
-        <TouchableOpacity style={styles.item}>
+        <TouchableOpacity style={styles.item} onPress={() => router.replace('/Acessibilidade')}>
           <Text style={styles.text}>Acessibilidade</Text>
         </TouchableOpacity>
         <View style={styles.item}>
@@ -39,14 +41,14 @@ export default function Ajustes() {
 
       {/* Card Sobre */}
       <View style={styles.card}>
-        <TouchableOpacity style={styles.item}>
+        <TouchableOpacity style={styles.item} onPress={() => router.replace('/TermosDeUso')}>
           <Text style={styles.text}>Termos de uso</Text>
         </TouchableOpacity>
         <View style={styles.item}>
           <Text style={styles.text}>Versão</Text>
           <Text style={styles.subtext}>1.0.0</Text>
         </View>
-        <TouchableOpacity style={styles.item}>
+        <TouchableOpacity style={styles.item} onPress={() => router.replace('/Ajuda')}>
           <Text style={styles.text}>Ajuda</Text>
         </TouchableOpacity>
       </View>
