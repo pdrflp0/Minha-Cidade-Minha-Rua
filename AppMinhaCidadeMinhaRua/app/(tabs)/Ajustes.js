@@ -1,7 +1,7 @@
 import { View, Text, StyleSheet, Image, TouchableOpacity, Switch } from "react-native";
 import { useState } from "react";
 import styles from '../StylesAjustes';
-import GradientStatusBar from '../componentes/GradientStatusBar';
+import GradientStatusBar from '../(componentes)/GradientStatusBar';
 import { useRouter, Redirect } from 'expo-router';
 
 export default function Ajustes() {
@@ -14,10 +14,13 @@ export default function Ajustes() {
       <GradientStatusBar />
       {/* Card Perfil */}
       <View style={styles.card}>
-        <Image
+        <TouchableOpacity>
+          <Image
           source = {require('../../assets/images/Nick_Nelson.png')}
           style={styles.avatar}
         />
+        </TouchableOpacity>
+        
         <Text style={styles.name}>Nick Nelson</Text>
       </View>
 

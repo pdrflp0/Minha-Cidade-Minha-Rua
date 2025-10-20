@@ -3,8 +3,18 @@ import { View, Text, StyleSheet, Image } from 'react-native';
 
 // O componente recebe um 'item' (uma ocorrência) como propriedade
 export default function OcorrenciaCard({ item }) {
-  // Estilo condicional para a cor do texto do status
-  const statusStyle = item.status === 'Aberto' ? styles.statusAberto : styles.statusConcluido;
+  // Define o estilo de cor conforme o status
+  let statusStyle = styles.statusAberto;
+  if (item.status?.toLowerCase() === 'concluído' || item.status?.toLowerCase() === 'concluido') {
+    statusStyle = styles.statusConcluido;
+  } else if (item.status?.toLowerCase() === 'em andamento') {
+    statusStyle = styles.statusAndamento;
+  }
+
+  // Formata a data (usa dataEnvio do Firebase)
+  const dataFormatada = item.dataEnvio
+    ? new Date(item.dataEnvio).toLocaleDateString('pt-BR')
+    : '';
 
   return (
     <View style={styles.cardContainer}>
@@ -17,12 +27,15 @@ export default function OcorrenciaCard({ item }) {
       <View style={styles.infoContainer}>
         <Text style={styles.endereco}>{item.endereco}</Text>
         <Text style={styles.tipo}>{item.tipo}</Text>
-        <Text style={styles.data}>{item.data}</Text>
+        {/* Exibe a data formatada vinda do Firestore */}
+        <Text style={styles.data}>{dataFormatada}</Text>
       </View>
 
       {/* Container para o status */}
       <View style={styles.statusContainer}>
-        <Text style={[styles.status, statusStyle]}>{item.status}</Text>
+        <Text style={[styles.status, statusStyle]}>
+          {item.status || 'Aberto'}
+        </Text>
       </View>
     </View>
   );
