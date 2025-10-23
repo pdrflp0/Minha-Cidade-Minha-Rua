@@ -1,6 +1,6 @@
 // context/AuthContext.js
 import React, { createContext, useState, useEffect, useContext } from 'react';
-import { auth } from './firebaseConfig'; // Ajuste o caminho
+import { auth } from '../firebaseConfig'; // Ajuste o caminho
 import { onAuthStateChanged } from 'firebase/auth';
 
 const AuthContext = createContext();
