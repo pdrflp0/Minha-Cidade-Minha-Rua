@@ -3,6 +3,8 @@ import {
     Image, Text, TextInput, TouchableOpacity, TouchableWithoutFeedback, 
     Keyboard, View, Platform, StyleSheet, Animated // Animated foi adicionado
 } from 'react-native';
+import { signInWithEmailAndPassword } from 'firebase/auth';
+
 import styles from '../Styles';
 import { GlassView } from 'expo-glass-effect';
 import { useRouter } from 'expo-router';
@@ -47,6 +49,34 @@ export default function TelaLogin() {
         };
     }, [keyboardOffset]);
 
+    // Dentro do seu componente TelaLogin
+
+const handleSignIn = async () => {
+    if (!email || !senha) {
+        Alert.alert("Erro", "Por favor, preencha e-mail e senha.");
+        return;
+    }
+
+    try {
+        // Tenta logar o usuário no Firebase
+        const userCredential = await signInWithEmailAndPassword(auth, email, senha);
+        const user = userCredential.user;
+        console.log('Usuário logado:', user.uid);
+        // Navegue para a tela principal (tabs) após o login
+        router.replace('/(tabs)'); 
+    } catch (error) {
+        console.error("Erro no login:", error);
+        if (error.code === 'auth/invalid-credential' || error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password') {
+             Alert.alert("Erro", "E-mail ou senha inválidos.");
+        } else {
+             Alert.alert("Erro", "Não foi possível fazer login. Tente novamente.");
+        }
+    }
+};
+
+// No seu botão "Entrar", chame esta função no onPress:
+// onPress={handleSignIn}
+
     return (
         <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}>
             <View style={styles.ConteinerPrincipal}>
@@ -72,7 +102,7 @@ export default function TelaLogin() {
                             <Text style={styles.textnaopossuiconta}>Não possui conta?</Text>
                         </TouchableOpacity>
                         <GlassView style={styles.EntrarVidro} glassEffectStyle="clear" isInteractive>
-                            <TouchableOpacity style={styles.botaoCadastroLogin} onPress={() => router.replace('/(tabs)')}>
+                            <TouchableOpacity style={styles.botaoCadastroLogin} onPress={handleSignIn}>
                                 <Text style={styles.textoCadastroLogin}>Entrar</Text>
                             </TouchableOpacity>
                         </GlassView>

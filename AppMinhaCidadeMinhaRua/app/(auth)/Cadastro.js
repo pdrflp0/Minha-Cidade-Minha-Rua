@@ -1,6 +1,7 @@
 import { Image, Text, TextInput,Animated, TouchableOpacity, KeyboardAvoidingView, Platform, TouchableWithoutFeedback, Keyboard, View, StyleSheet } from 'react-native';
 import styles from '../Styles'; // Seus estilos principais
 import React, { useEffect, useRef } from 'react'; // useRef foi adicionado
+import { createUserWithEmailAndPassword} from 'firebase/auth';
 
 import { GlassView } from 'expo-glass-effect';
 import { useRouter } from 'expo-router';
@@ -43,6 +44,34 @@ export default function Telacadastro() {
             };
         }, [keyboardOffset]);
 
+const handleSignUp = async () => {
+    // Validação básica (adicione mais se necessário)
+    if (!email || !senha || senha !== ripitaSenha) {
+        Alert.alert("Erro", "Por favor, verifique os campos preenchidos.");
+        return;
+    }
+
+    try {
+        // Tenta criar o usuário no Firebase
+        const userCredential = await createUserWithEmailAndPassword(auth, email, senha);
+        const user = userCredential.user;
+        console.log('Usuário cadastrado:', user.uid);
+        Alert.alert("Sucesso", "Conta criada com sucesso!");
+        // Navegue para a tela principal (tabs) após o cadastro
+        router.replace('/(tabs)'); 
+    } catch (error) {
+        console.error("Erro no cadastro:", error);
+        // Mostra mensagens de erro mais amigáveis
+        if (error.code === 'auth/email-already-in-use') {
+            Alert.alert("Erro", "Este e-mail já está em uso.");
+        } else if (error.code === 'auth/weak-password') {
+            Alert.alert("Erro", "A senha precisa ter pelo menos 6 caracteres.");
+        } else {
+            Alert.alert("Erro", "Não foi possível criar a conta. Tente novamente.");
+        }
+    }
+};
+
     return (
         // 1. O TouchableWithoutFeedback agora envolve o container principal
         <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}>
@@ -72,7 +101,7 @@ export default function Telacadastro() {
                         </TouchableOpacity>
 
                         <GlassView style={styles.EntrarVidro} glassEffectStyle="clear" isInteractive>
-                            <TouchableOpacity style={styles.botaoCadastroLogin} onPress={() => router.replace('/(tabs)')}>
+                            <TouchableOpacity style={styles.botaoCadastroLogin} onPress={handleSignUp}>
                                 <Text style={styles.textoCadastroLogin}>Criar conta</Text>
                             </TouchableOpacity>
                         </GlassView>

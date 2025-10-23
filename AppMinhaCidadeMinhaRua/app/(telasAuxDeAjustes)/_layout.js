@@ -4,7 +4,7 @@ export default function AuxiliarAjustesLayout() {
   return (
     <Stack
       screenOptions={{
-        headerShown: false,
+        headerShown: true,
         animation: 'slide_from_right', // Animação padrão para as telas de auth
       }}
     >

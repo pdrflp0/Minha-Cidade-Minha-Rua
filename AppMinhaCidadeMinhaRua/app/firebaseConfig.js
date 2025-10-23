@@ -2,6 +2,7 @@
 import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore"; // <-- Importe getFirestore
 import { getStorage } from "firebase/storage";
+import { getAuth } from "firebase/auth"; 
 
 // Configuração do projeto Firebase
 const firebaseConfig = {
@@ -20,5 +21,6 @@ const app = initializeApp(firebaseConfig);
 // inicializa Firestore e Storage (modular API)
 const db = getFirestore(app);
 const storage = getStorage(app);
+const auth = getAuth(app);
 
 export { db, storage };
