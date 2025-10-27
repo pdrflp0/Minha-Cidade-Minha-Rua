@@ -4,6 +4,7 @@ import { Text, Host, VStack, HStack, Button } from "@expo/ui/swift-ui";
 import { useRouter } from "expo-router";
 import { db } from "./firebaseConfig"; // Importa o Firestore
 import { glassEffect, padding, background, cornerRadius, frame } from "@expo/ui/swift-ui/modifiers";
+import { startAutoSync } from './(offline)/OflineSync'; 
 
 export default function DadosOcorrencias() {
   const [ocorrencias, setOcorrencias] = useState([]);
@@ -11,6 +12,7 @@ export default function DadosOcorrencias() {
   const router = useRouter();
 
   useEffect(() => {
+    startAutoSync();
     // Escuta as mudanças em tempo real no Firestore
     const unsubscribe = db.collection("ocorrencias").orderBy("dataEnvio", "desc").onSnapshot(
       (snapshot) => {
