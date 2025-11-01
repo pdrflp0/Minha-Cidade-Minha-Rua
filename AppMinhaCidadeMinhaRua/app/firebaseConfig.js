@@ -6,13 +6,13 @@ import { getAuth } from "firebase/auth";
 
 // Configuração do projeto Firebase
 const firebaseConfig = {
-  apiKey: "AIzaSyDhw3S4Qbx7MmuV6_26r2mUUSQ06N54y-A",
+  apiKey: "AIzaSyDhw3S4Qbx7NmuV6_26r2mUU5QO6NS4y-A",
   authDomain: "minha-cidade-minha-rua.firebaseapp.com",
   projectId: "minha-cidade-minha-rua",
-  storageBucket: "minha-cidade-minha-rua.appspot.com",
+  storageBucket: "minha-cidade-minha-rua.firebasestorage.app",
   messagingSenderId: "596858013792",
   appId: "1:596858013792:web:2a3c63077208af035e5b05",
-  measurementId: "G-F4LHZ9ENN5",
+  measurementId: "G-F4LHZ9ENN5"
 };
 
 // inicializa o Firebase
@@ -23,4 +23,4 @@ const db = getFirestore(app);
 const storage = getStorage(app);
 const auth = getAuth(app);
 
-export { db, storage };
+export { db, storage, auth };

@@ -1,6 +1,7 @@
-import { Stack } from 'expo-router';
+import { Stack, useRouter, useSegments } from 'expo-router';
 import { MenuProvider } from 'react-native-popup-menu';
-import { AuthProvider } from './(auth)/Authcontext';
+import { AuthProvider, useAuth } from './(auth)/Authcontext';
+import React, { useEffect } from 'react'; // 1. Importar o useEffect
 
 function RootLayoutNav() {
     const { user, loading } = useAuth();

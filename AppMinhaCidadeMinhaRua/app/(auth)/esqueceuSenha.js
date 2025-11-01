@@ -1,15 +1,19 @@
 
-import { Image, Text, TextInput, TouchableOpacity, TouchableWithoutFeedback,Keyboard,KeyboardAvoidingView,Platform, View, Animated } from 'react-native';
+import { Image,Alert, Text, TextInput, TouchableOpacity, TouchableWithoutFeedback,Keyboard,KeyboardAvoidingView,Platform, View, Animated } from 'react-native';
 import styles from '../Styles';
-import React, { useEffect, useRef } from 'react'; // useRef foi adicionado
+import React, { useState,useEffect, useRef } from 'react'; // useRef foi adicionado
 import { GlassView } from 'expo-glass-effect';
 import { useRouter } from 'expo-router'; // em todas as telas
 import GradientStatusBar from '../(componentes)/GradientStatusBar';
 
+import { 
+    sendPasswordResetEmail 
+} from "firebase/auth";
+import { auth } from '../firebaseConfig'; // Ajuste o caminho!
 
 export default function TelaEsqueceuSenha() {
     const router = useRouter();
-    var emailEnviado = false;
+    const [email, setEmail] = useState('');
     // Seus estados continuam aqui...
             // 1. CRIAMOS UM VALOR ANIMADO
             // Usamos useRef para que o valor persista entre as renderizações
@@ -44,6 +48,29 @@ export default function TelaEsqueceuSenha() {
                     keyboardDidShowListener.remove();
                 };
             }, [keyboardOffset]);
+
+            const handlePasswordReset = async () => {
+        if (!email) {
+            Alert.alert("Erro", "Por favor, insira seu e-mail.");
+            return;
+        }
+        try {
+            // Usa a função correta do Firebase
+            await sendPasswordResetEmail(auth, email);
+            Alert.alert(
+                "Verifique seu e-mail", 
+                "Se o e-mail estiver cadastrado, um link de redefinição foi enviado."
+            );
+            router.replace('/(auth)/Login'); // Volta ao Login após o sucesso
+        } catch (error) {
+            console.error("Erro ao redefinir senha:", error);
+            if (error.code === 'auth/invalid-email') {
+                Alert.alert("Erro", "O e-mail digitado é inválido.");
+            } else {
+                Alert.alert("Erro", "Não foi possível enviar o e-mail. Tente novamente.");
+            }
+        }
+    };
   return (
     <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}>
     <View style={styles.ConteinerPrincipal}>
@@ -67,6 +94,8 @@ export default function TelaEsqueceuSenha() {
           placeholderTextColor="#626262" // Cor do placeholder
           keyboardType="email-address" // Mostra o teclado de e-mail
           autoCapitalize="none"
+          value={email}
+          onChangeText={setEmail}
         />
     
         
@@ -74,7 +103,7 @@ export default function TelaEsqueceuSenha() {
 
 
         <GlassView style={styles.EntrarVidro} glassEffectStyle="clear" isInteractive>
-        <TouchableOpacity style={styles.botaoCadastroLogin} onPress={() => router.replace('/(auth)/Login')}>
+        <TouchableOpacity style={styles.botaoCadastroLogin} onPress={handlePasswordReset}>
           <Text style={styles.textoCadastroLogin}>Enviar</Text>
         </TouchableOpacity>
         </GlassView>

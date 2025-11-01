@@ -1,9 +1,10 @@
-import React, { useEffect, useRef } from 'react'; // useRef foi adicionado
+import React, { useState,useEffect, useRef } from 'react'; // useRef foi adicionado
 import { 
     Image, Text, TextInput, TouchableOpacity, TouchableWithoutFeedback, 
-    Keyboard, View, Platform, StyleSheet, Animated // Animated foi adicionado
+    Keyboard, View, Platform, StyleSheet, Animated, Alert // Animated foi adicionado
 } from 'react-native';
 import { signInWithEmailAndPassword } from 'firebase/auth';
+import { auth } from '../firebaseConfig'; // Ajuste o caminho!
 
 import styles from '../Styles';
 import { GlassView } from 'expo-glass-effect';
@@ -16,6 +17,8 @@ export default function TelaLogin() {
     // 1. CRIAMOS UM VALOR ANIMADO
     // Usamos useRef para que o valor persista entre as renderizações
     const keyboardOffset = useRef(new Animated.Value(0)).current;
+    const [email, setEmail] = useState('');
+    const [senha, setSenha] = useState('');
 
 
     // 2. LÓGICA DE ANIMAÇÃO DENTRO DO useEffect
@@ -93,8 +96,25 @@ const handleSignIn = async () => {
 
                         {/* ... O resto do seu formulário continua aqui ... */}
                         <Text style={styles.title}>Entrar na sua conta</Text>
-                        <TextInput style={styles.caixaTextoEsenha} placeholder="E-mail..." />
-                        <TextInput style={styles.caixaTextoEsenha} placeholder="Senha..." secureTextEntry />
+                        
+                        <TextInput 
+                        style={styles.caixaTextoEsenha} 
+                        placeholder="E-mail..." 
+                        value={email} // <-- MUDANÇA AQUI
+                        onChangeText={setEmail} // <-- MUDANÇA AQUI
+                        keyboardType="email-address" 
+                        autoCapitalize="none"
+                        />
+
+                        <TextInput 
+                        style={styles.caixaTextoEsenha}
+                         placeholder="Senha..." 
+                         secureTextEntry 
+                         value={senha} // <-- MUDANÇA AQUI
+                         onChangeText={setSenha} // <-- MUDANÇA AQUI
+                         autoCapitalize="none"
+                         />
+
                         <TouchableOpacity style={styles.botaoEsqueceuSenha} onPress={() => router.push('/(auth)/esqueceuSenha')}>
                             <Text style={styles.textEsqueceuSenha}>Esqueceu a senha?</Text>
                         </TouchableOpacity>

@@ -1,7 +1,8 @@
-import { Image, Text, TextInput,Animated, TouchableOpacity, KeyboardAvoidingView, Platform, TouchableWithoutFeedback, Keyboard, View, StyleSheet } from 'react-native';
+import { Image,Alert, Text, TextInput,Animated, TouchableOpacity, KeyboardAvoidingView, Platform, TouchableWithoutFeedback, Keyboard, View, StyleSheet } from 'react-native';
 import styles from '../Styles'; // Seus estilos principais
-import React, { useEffect, useRef } from 'react'; // useRef foi adicionado
+import React, { useState,useEffect, useRef } from 'react'; // useRef foi adicionado
 import { createUserWithEmailAndPassword} from 'firebase/auth';
+import { auth } from '../firebaseConfig'; // Ajuste o caminho!
 
 import { GlassView } from 'expo-glass-effect';
 import { useRouter } from 'expo-router';
@@ -13,6 +14,10 @@ export default function Telacadastro() {
         // 1. CRIAMOS UM VALOR ANIMADO
         // Usamos useRef para que o valor persista entre as renderizações
         const keyboardOffset = useRef(new Animated.Value(0)).current;
+        const [nome, setNome] = useState('');
+        const [email, setEmail] = useState('');
+        const [senha, setSenha] = useState('');
+        const [ripitaSenha, setRipitaSenha] = useState('');
     
         // 2. LÓGICA DE ANIMAÇÃO DENTRO DO useEffect
         useEffect(() => {
@@ -91,10 +96,37 @@ const handleSignUp = async () => {
                         <GlassView style={styles.glassBackground} glassEffectStyle="regular" isInteractive />
 
                         <Text style={styles.title}>Crie sua conta</Text>
-                        <TextInput style={styles.caixaTextoEsenha} placeholder="Nome completo..." placeholderTextColor="#626262" />
-                        <TextInput style={styles.caixaTextoEsenha} placeholder="E-mail..." placeholderTextColor="#626262" keyboardType="email-address" />
-                        <TextInput style={styles.caixaTextoEsenha} placeholder="Senha..." placeholderTextColor="#626262" secureTextEntry />
-                        <TextInput style={styles.caixaTextoEsenha} placeholder="confirmar senha..." placeholderTextColor="#626262" secureTextEntry />
+                        <TextInput 
+                        style={styles.caixaTextoEsenha} 
+                        placeholder="Nome completo..." 
+                        placeholderTextColor="#626262" 
+                        value={nome} 
+                        onChangeText={setNome} 
+                        />
+                        <TextInput 
+                        style={styles.caixaTextoEsenha} 
+                        placeholder="E-mail..." 
+                        placeholderTextColor="#626262" 
+                        keyboardType="email-address" 
+                        value={email} 
+                        onChangeText={setEmail}
+                        />
+                        <TextInput 
+                        style={styles.caixaTextoEsenha} 
+                        placeholder="Senha..." 
+                        placeholderTextColor="#626262" s
+                        ecureTextEntry 
+                        value={senha} 
+                        onChangeText={setSenha}
+                        />
+                        <TextInput 
+                        style={styles.caixaTextoEsenha} 
+                        placeholder="confirmar senha..." 
+                        placeholderTextColor="#626262" 
+                        secureTextEntry 
+                        value={ripitaSenha}
+                        onChangeText={setRipitaSenha}
+                        />
 
                         <TouchableOpacity style={styles.botaonaopossuiconta} onPress={() => router.replace('/(auth)/Login')}>
                             <Text style={styles.textnaopossuiconta}>Já possui conta?</Text>
