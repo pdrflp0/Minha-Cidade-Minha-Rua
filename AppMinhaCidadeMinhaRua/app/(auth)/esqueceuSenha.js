@@ -6,9 +6,7 @@ import { GlassView } from 'expo-glass-effect';
 import { useRouter } from 'expo-router'; // em todas as telas
 import GradientStatusBar from '../(componentes)/GradientStatusBar';
 
-import { 
-    sendPasswordResetEmail 
-} from "firebase/auth";
+import { sendPasswordResetEmail } from "firebase/auth";
 import { auth } from '../firebaseConfig'; // Ajuste o caminho!
 
 export default function TelaEsqueceuSenha() {
