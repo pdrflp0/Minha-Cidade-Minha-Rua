@@ -1,6 +1,7 @@
 
-import { Image,Alert, Text, TextInput, TouchableOpacity, TouchableWithoutFeedback,Keyboard,KeyboardAvoidingView,Platform, View, Animated } from 'react-native';
+import { Image,Alert, Text, TextInput, TouchableOpacity, TouchableWithoutFeedback,Keyboard,StyleSheet,Platform, View, Animated } from 'react-native';
 import styles from '../Styles';
+import { FontAwesome6 } from '@expo/vector-icons';
 import React, { useState,useEffect, useRef } from 'react'; // useRef foi adicionado
 import { GlassView } from 'expo-glass-effect';
 import { useRouter } from 'expo-router'; // em todas as telas
@@ -73,6 +74,13 @@ export default function TelaEsqueceuSenha() {
     <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}>
     <View style={styles.ConteinerPrincipal}>
       <GradientStatusBar />
+
+      <GlassView style={stylesO.headerButtonGlass} glassEffectStyle="clear" isInteractive>
+              <TouchableOpacity onPress={() => router.back()}>
+                  <FontAwesome6 name="chevron-left" size={20} color="#48B67F" />
+              </TouchableOpacity>
+          </GlassView>
+
       <View style={styles.viewLogo}>
       <Image style={styles.imagemLogo} source = {require('../../assets/images/Logo.png')}/>
       </View>
@@ -95,10 +103,6 @@ export default function TelaEsqueceuSenha() {
           value={email}
           onChangeText={setEmail}
         />
-    
-        
-
-
 
         <GlassView style={styles.EntrarVidro} glassEffectStyle="clear" isInteractive>
         <TouchableOpacity style={styles.botaoCadastroLogin} onPress={handlePasswordReset}>
@@ -129,3 +133,17 @@ export default function TelaEsqueceuSenha() {
 
 
 
+const stylesO = StyleSheet.create({
+headerButtonGlass: {
+    width: 38,
+    height: 38,
+    borderRadius: 19, // Círculo perfeito
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 8,
+    position: 'absolute',
+    top: Platform.OS === 'ios' ? 50 : 20, // Ajuste para iOS e Android
+    left: 20,
+    zIndex: 2, // Garante que fique acima de outros elementos
+  },
+});

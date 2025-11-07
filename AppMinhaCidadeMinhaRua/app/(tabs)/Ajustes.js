@@ -30,7 +30,7 @@ export default function Ajustes() {
           <Text style={styles.text}>Tema do sistema</Text>
           <Switch value={darkMode} onValueChange={setDarkMode} />
         </View>
-        <TouchableOpacity style={styles.item} onPress={() => router.replace('/Acessibilidade')}>
+        <TouchableOpacity style={styles.item} onPress={() => router.replace('/Acessibilidade')}> {/* erro */}
           <Text style={styles.text}>Acessibilidade</Text>
         </TouchableOpacity>
         <View style={styles.item}>
@@ -41,14 +41,14 @@ export default function Ajustes() {
 
       {/* Card Sobre */}
       <View style={styles.card}>
-        <TouchableOpacity style={styles.item} onPress={() => router.replace('/TermosDeUso')}>
+        <TouchableOpacity style={styles.item} onPress={() => router.replace('/TermosDeUso')}>{/* erro */}
           <Text style={styles.text}>Termos de uso</Text>
         </TouchableOpacity>
         <View style={styles.item}>
           <Text style={styles.text}>Versão</Text>
           <Text style={styles.subtext}>1.0.0</Text>
         </View>
-        <TouchableOpacity style={styles.item} onPress={() => router.replace('/Ajuda')}>
+        <TouchableOpacity style={styles.item} onPress={() => router.replace('../(telasAuxDeAjustes)/Ajuda')}> {/* erro */}
           <Text style={styles.text}>Ajuda</Text>
         </TouchableOpacity>
       </View>
