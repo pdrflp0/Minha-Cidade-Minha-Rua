@@ -4,13 +4,12 @@ import {
   Text, 
   TouchableOpacity, 
   StatusBar, 
-  Modal, // Importamos Modal para o filtro expansível
   StyleSheet // Importamos StyleSheet para o estilo do modal
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import GradientStatusBar from '../componentes/GradientStatusBar';
+import GradientStatusBar from '../(componentes)/GradientStatusBar';
 
 import { WebView } from 'react-native-webview';
 import styles from '../StylesMapa'; // Usaremos a versão corrigida abaixo
@@ -56,7 +55,7 @@ const handleSelectFilter = (filter) => {
       <GlassView style={styles.addButtonContainer} glassEffectStyle="clear" isInteractive>
         <TouchableOpacity 
           style={styles.touchableButton}
-          onPress={() => router.push('/(auth)/Ocorrencia')}
+          onPress={() => router.push('/Ocorrencia')}
         >
           <Ionicons name="add" size={40} color="#48B67F" />
         </TouchableOpacity>

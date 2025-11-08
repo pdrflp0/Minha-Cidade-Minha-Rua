@@ -2,11 +2,16 @@
 import { StatusBar } from 'react-native-web';
 import { View, Text, Image, TouchableOpacity, Switch } from "react-native";
 import { useState } from "react";
+ HEAD:AppMinhaCidadeMinhaRua/app/Acessibilidade.js
 import styles from './StylesAjustes';
 import { FontAwesome6 } from '@expo/vector-icons';
 import { GlassContainer, GlassView } from 'expo-glass-effect';
 import { Slider } from '@miblanchard/react-native-slider';
 //import GradientStatusBar from '../componentes/GradientStatusBar';
+
+import styles from '../StylesAjustes';
+import GradientStatusBar from '../(componentes)/GradientStatusBar';
+
 import { useRouter, Redirect } from 'expo-router';
 
 
