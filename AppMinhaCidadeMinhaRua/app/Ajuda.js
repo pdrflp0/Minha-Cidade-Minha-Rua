@@ -1,5 +1,7 @@
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
+import { FontAwesome6 } from '@expo/vector-icons';
+import { GlassContainer, GlassView } from 'expo-glass-effect';
 
 export const navigationOptions = {
   headerShown: false,
@@ -15,8 +17,13 @@ export default function Ajuda() {
   return (
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.scrollContainer}>
-
+<GlassView style={styles.headerButtonGlass} glassEffectStyle="regular" isInteractive>
+              <TouchableOpacity onPress={() => router.replace('/(tabs)/Ajustes')}>
+                  <FontAwesome6 name="xmark" size={20} color="#48B67F" />
+              </TouchableOpacity>
         <Text style={styles.sectionTitle}>Perguntas Frequentes</Text>
+        
+          </GlassView>
 
         <Text style={styles.question}>1. Como faço para criar uma conta?</Text>
         <Text style={styles.answer}>
@@ -45,11 +52,11 @@ export default function Ajuda() {
           ou entre em contato pelo WhatsApp: (85) 91234-5678.
         </Text>
 
-        <TouchableOpacity style={styles.button} onPress={() => router.replace('/(tabs)/Ajustes')}>
-          <Text style={styles.buttonText}>Voltar</Text>
-        </TouchableOpacity>
       </ScrollView>
     </View>
+
+
+
   );
 }
 

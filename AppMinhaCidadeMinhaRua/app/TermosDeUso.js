@@ -1,6 +1,9 @@
 import { StatusBar } from 'react-native';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from "react-native";
 import { useRouter } from 'expo-router';
+import { FontAwesome6 } from '@expo/vector-icons';
+import { GlassContainer, GlassView } from 'expo-glass-effect';
+
 
 export const navigationOptions = {
   headerShown: false,
@@ -14,7 +17,14 @@ export default function TermosDeUso() {
   };
 
   return (
+
+
     <View style={styles.container}>
+       <GlassView style={styles.headerButtonGlass} glassEffectStyle="regular" isInteractive>
+              <TouchableOpacity onPress={() => router.replace('/(tabs)/Ajustes')}>
+                 <FontAwesome6 name="xmark" size={30} color="#48B67F" />
+              </TouchableOpacity>
+          </GlassView>
       <StatusBar style="auto" />
       <ScrollView contentContainerStyle={styles.scrollContainer}>
        
@@ -36,12 +46,10 @@ export default function TermosDeUso() {
           {'\n'}
           6. O uso indevido pode resultar em suspensão ou exclusão da conta.
           {'\n\n'}
-          Ao continuar, você aceita esses termos.
+          
         </Text>
 
-        <TouchableOpacity style={styles.button} onPress={() => router.replace('/(tabs)/Ajustes')}>
-          <Text style={styles.buttonText}>Voltar</Text>
-        </TouchableOpacity>
+       
       </ScrollView>
     </View>
   );
@@ -85,5 +93,12 @@ const styles = StyleSheet.create({
     color: '#000000ff',
     fontWeight: 'bold',
     fontSize: 16,
-  },
+  },headerButtonGlass: {
+  top: 2, // distância do topo (ajuste conforme seu layout)
+  right: -10, // move para o lado direito da tela
+  padding: 10,
+  borderRadius: 20,
+  zIndex: 999,      // garante que fica acima dos outros
+  elevation: 10, 
+},
 });
