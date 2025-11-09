@@ -1,20 +1,20 @@
-import { StyleSheet, Platform, Alert, View, TextInput, TouchableOpacity,KeyboardAvoidingView,ScrollView, Text,Keyboard,TouchableWithoutFeedback, Image } from 'react-native';
+import { 
+  StyleSheet, Platform, Alert, View, TextInput, TouchableOpacity, 
+  KeyboardAvoidingView, ScrollView, Text, Keyboard, 
+  TouchableWithoutFeedback, Image 
+} from 'react-native';
 import { FontAwesome6 } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import { GlassContainer, GlassView } from 'expo-glass-effect';
 import { useRouter } from 'expo-router';
-import { db ,storage} from './firebaseConfig'; // Atualize o caminho se moveu o arquivo
-
-
+import { db, storage } from './firebaseConfig';
+import { BlurView } from 'expo-blur';
 import * as ImagePicker from 'expo-image-picker';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { collection, addDoc } from "firebase/firestore";
 import NetInfo from '@react-native-community/netinfo';
 import { queueOperation } from './(offline)/OflineSync';
 
-
-
-// Imports do Menu
 import {
   Menu,
   MenuOptions,
@@ -26,10 +26,8 @@ import {
 export default function TelaOcorrencia() {
   const router = useRouter();
 
-  const [imageUri, setImageUri] = useState(null); // Guarda o caminho local da foto tirada
-  const [isUploading, setIsUploading] = useState(false); // Para feedback ao usuário
-
-  // Estados e Constantes (sem alteração)
+  const [imageUri, setImageUri] = useState(null);
+  const [isUploading, setIsUploading] = useState(false);
   const [endereco, setEndereco] = useState('');
   const [descricao, setDescricao] = useState('');
   const ocorrenciaOptions = ['Tipo de ocorrência...', 'Buraco na rua', 'Poste queimado', 'Árvore caída', 'Lixo acumulado'];
@@ -37,17 +35,17 @@ export default function TelaOcorrencia() {
   const [selectedTipo, setSelectedTipo] = useState(ocorrenciaOptions[0]);
   const [selectedTempo, setSelectedTempo] = useState(ocorrenciaTempo[0]);
 
-// 3. FUNÇÃO PARA ABRIR A CÂMERA
+  // --- CÂMERA ---
   const handleChoosePhoto = async () => {
     const permissionResult = await ImagePicker.requestCameraPermissionsAsync();
-    if (permissionResult.granted === false) {
+    if (!permissionResult.granted) {
       Alert.alert("Permissão Negada!", "Você precisa permitir o acesso à câmera para tirar fotos.");
       return;
     }
 
     const pickerResult = await ImagePicker.launchCameraAsync({
-      allowsEditing: true, // Permite cortar a foto
-      quality: 0.5, // Comprime a imagem para uploads mais rápidos
+      allowsEditing: true,
+      quality: 0.5,
     });
 
     if (!pickerResult.canceled) {
@@ -55,16 +53,12 @@ export default function TelaOcorrencia() {
     }
   };
 
-  // 4. FUNÇÃO PARA FAZER O UPLOAD DA IMAGEM
+  // --- UPLOAD IMAGEM ---
   const uploadImageAsync = async (uri) => {
     const blob = await new Promise((resolve, reject) => {
       const xhr = new XMLHttpRequest();
-      xhr.onload = function () {
-        resolve(xhr.response);
-      };
-      xhr.onerror = function (e) {
-        reject(new TypeError("Network request failed"));
-      };
+      xhr.onload = () => resolve(xhr.response);
+      xhr.onerror = () => reject(new TypeError("Network request failed"));
       xhr.responseType = "blob";
       xhr.open("GET", uri, true);
       xhr.send(null);
@@ -73,63 +67,53 @@ export default function TelaOcorrencia() {
     const fileName = `ocorrencia_${Date.now()}.jpg`;
     const storageRef = ref(storage, `images/${fileName}`);
     await uploadBytes(storageRef, blob);
-    blob.close(); // Liberar memória
+    blob.close();
 
     return await getDownloadURL(storageRef);
   };
 
-  // 5. FUNÇÃO DE SALVAR ATUALIZADA
+  // --- SALVAR OCORRÊNCIA ---
   const salvarOcorrencia = async () => {
     if (isUploading) return;
 
-    // Validação dos campos
     if (!endereco.trim() || !descricao.trim() || selectedTipo === ocorrenciaOptions[0] || selectedTempo === ocorrenciaTempo[0]) {
       Alert.alert('Atenção', 'Por favor, preencha todos os campos.');
       return;
     }
 
-    setIsUploading(true); // Inicia o estado de "carregando"
+    setIsUploading(true);
 
     try {
-      let imageUrl = null; // Começa como nulo por padrão
-
-      if (imageUri) {
-        // A lógica de upload só roda se 'imageUri' existir
-        imageUrl = await uploadImageAsync(imageUri);
-      }
+      let imageUrl = null;
+      if (imageUri) imageUrl = await uploadImageAsync(imageUri);
 
       const novaOcorrencia = {
         endereco,
         descricao,
         tipo: selectedTipo,
         tempo: selectedTempo,
-        imageUrl: imageUrl, // Salva o link da imagem no Firestore
+        imageUrl,
         dataEnvio: new Date().toISOString(),
         status: "Aberto",
       };
 
-      // --- A MÁGICA DA VERSÃO 9 ACONTECE AQUI ---
-      // Pega a referência para a coleção 'ocorrencias'
-      const ocorrenciasCollectionRef = collection(db, "ocorrencias");
-
-      // await addDoc(ocorrenciasCollectionRef, novaOcorrencia);
-
       const net = await NetInfo.fetch();
 
-    if (net.isConnected) {
-      await addDoc(ocorrenciasCollectionRef, novaOcorrencia);
-       Alert.alert('Sucesso', 'Ocorrência enviada ao servidor!');
-    } else {
-      const op = { ...novaOcorrencia };
-    if (imageUri) op.imageUri = imageUri; // salva o caminho local da imagem
-      await queueOperation(op);
-      Alert.alert('Offline', 'Sem conexão. A ocorrência foi salva localmente e será enviada depois.');
-}
+      if (net.isConnected) {
+        // 🔹 Se online → envia pro Firebase
+        await addDoc(collection(db, "ocorrencias"), novaOcorrencia);
+        Alert.alert('Sucesso', 'Ocorrência enviada ao servidor!');
+      } else {
+        // 🔹 Se offline → guarda localmente
+        const op = { ...novaOcorrencia };
+        if (imageUri) op.imageUri = imageUri;
+        await queueOperation(op);
+        Alert.alert('Offline', 'Sem conexão. A ocorrência foi salva localmente e será enviada depois.');
+      }
 
-        
-
-      setEndereco("");
-      setDescricao("");
+      // Reset dos campos
+      setEndereco('');
+      setDescricao('');
       setSelectedTipo(ocorrenciaOptions[0]);
       setSelectedTempo(ocorrenciaTempo[0]);
       setImageUri(null);
@@ -138,338 +122,188 @@ export default function TelaOcorrencia() {
       console.error("Erro ao salvar ocorrência: ", error);
       Alert.alert('Erro', 'Houve um problema ao salvar a ocorrência.');
     } finally {
-      setIsUploading(false); // Finaliza o estado de "carregando"
+      setIsUploading(false);
     }
   };
 
-  return (
-    // 1. KeyboardAvoidingView para evitar que o teclado cubra os inputs
-    
-<MenuProvider>
-    <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}>
-      
-    <KeyboardAvoidingView
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
-      style={styles.container}
-    >
-      
-      
-      
-      
-      {/* 2. O conteúdo principal agora é uma View com flex: 1 */}
-      {/* justifyContent: 'space-between' empurra o conteúdo para o topo e o botão para o fundo */}
-      <View style={styles.innerContainer}>
-        <ScrollView keyboardShouldPersistTaps="handled">
+  // --- IF iOS ---
+  if (Platform.OS === 'ios') {
+    return (
+      <MenuProvider>
+        <GlassContainer style={styles.container} intensity={100} tint="light">
+          <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}>
+            <KeyboardAvoidingView behavior="padding" style={styles.innerContainer}>
+              <ScrollView keyboardShouldPersistTaps="handled">
+                {/* Campo Endereço */}
+                <TextInput
+                  style={styles.input}
+                  placeholder="Endereço da ocorrência..."
+                  value={endereco}
+                  onChangeText={setEndereco}
+                />
 
-        {/* --- CONTEÚDO DO TOPO (CAMPOS DO FORMULÁRIO) --- */}
-        <View style={styles.content}>
-          <TextInput
-            style={styles.input}
-            placeholder="Endereço da ocorrência..."
-            value={endereco}
-            onChangeText={setEndereco}
-          />
+                {/* Menus */}
+                <GlassView style={styles.glassMenuContainer} glassEffectStyle="regular" isInteractive>
+                  <Menu>
+                    <MenuTrigger style={styles.menuTrigger}>
+                      <Text style={selectedTipo === ocorrenciaOptions[0] ? styles.placeholderText : styles.menuText}>
+                        {selectedTipo}
+                      </Text>
+                      <FontAwesome6 name="chevron-down" size={16} color="#666" />
+                    </MenuTrigger>
+                    <MenuOptions customStyles={{ optionsContainer: styles.menuOptionsContainer }}>
+                      {ocorrenciaOptions.slice(1).map((option, index) => (
+                        <MenuOption key={index} onSelect={() => setSelectedTipo(option)} style={styles.menuOption}>
+                          <Text style={styles.menuText}>{option}</Text>
+                        </MenuOption>
+                      ))}
+                    </MenuOptions>
+                  </Menu>
 
-          <GlassView style={styles.glassMenuContainer} glassEffectStyle="regular" isInteractive>
-            {/* ... Seus Menus aqui ... */}
-            <Menu>
-              <MenuTrigger style={styles.menuTrigger}>
-                <Text style={selectedTipo === ocorrenciaOptions[0] ? styles.placeholderText : styles.menuText}>
-                  {selectedTipo}
-                </Text>
-                <FontAwesome6 name="chevron-down" size={16} color="#666" />
-              </MenuTrigger>
-              <MenuOptions customStyles={{ optionsContainer: styles.menuOptionsContainer }}>
-                {ocorrenciaOptions.slice(1).map((option, index) => (
-                  <MenuOption key={index} onSelect={() => setSelectedTipo(option)} style={styles.menuOption}>
-                    <Text style={styles.menuText}>{option}</Text>
-                  </MenuOption>
-                ))}
-              </MenuOptions>
-            </Menu>
-            <View style={styles.divider} />
-            <Menu>
-              <MenuTrigger style={styles.menuTrigger}>
-                <Text style={selectedTempo === ocorrenciaTempo[0] ? styles.placeholderText : styles.menuText}>
-                  {selectedTempo}
-                </Text>
-                <FontAwesome6 name="chevron-down" size={16} color="#666" />
-              </MenuTrigger>
-              <MenuOptions customStyles={{ optionsContainer: styles.menuOptionsContainer }}>
-                {ocorrenciaTempo.slice(1).map((option, index) => (
-                  <MenuOption key={index} onSelect={() => setSelectedTempo(option)} style={styles.menuOption}>
-                    <Text style={styles.menuText}>{option}</Text>
-                  </MenuOption>
-                ))}
-              </MenuOptions>
-            </Menu>
-          </GlassView>
-          
-          {imageUri ? (
-  <View>
-    <TouchableOpacity onPress={handleChoosePhoto}>
-      <Image source={{ uri: imageUri }} style={styles.imagePreview} />
-    </TouchableOpacity>
-    {/* Botão para remover a foto */}
-    <TouchableOpacity style={styles.removeImageButton} onPress={() => setImageUri(null)}>
-      <FontAwesome6 name="xmark" size={12} color="#FFFFFF" />
-    </TouchableOpacity>
-  </View>
-) : (
-  <GlassView style={styles.cameraButton} glassEffectStyle="regular" isInteractive>
-    <TouchableOpacity style={styles.touchableArea} onPress={handleChoosePhoto}>
-      <FontAwesome6 name="camera" size={20} color="#48B67F" />
-      <Text style={styles.cameraButtonText}> Adicionar foto (opcional)</Text>
-    </TouchableOpacity>
-  </GlassView>
-)}
+                  <View style={styles.divider} />
 
-          <TextInput
-            style={styles.descricaoInput}
-            placeholder="Descrição da ocorrência..."
-            value={descricao}
-            onChangeText={setDescricao}
-            multiline
-          />
-        </View>
+                  <Menu>
+                    <MenuTrigger style={styles.menuTrigger}>
+                      <Text style={selectedTempo === ocorrenciaTempo[0] ? styles.placeholderText : styles.menuText}>
+                        {selectedTempo}
+                      </Text>
+                      <FontAwesome6 name="chevron-down" size={16} color="#666" />
+                    </MenuTrigger>
+                    <MenuOptions customStyles={{ optionsContainer: styles.menuOptionsContainer }}>
+                      {ocorrenciaTempo.slice(1).map((option, index) => (
+                        <MenuOption key={index} onSelect={() => setSelectedTempo(option)} style={styles.menuOption}>
+                          <Text style={styles.menuText}>{option}</Text>
+                        </MenuOption>
+                      ))}
+                    </MenuOptions>
+                  </Menu>
+                </GlassView>
 
-        {/* --- CONTEÚDO DO FUNDO (BOTÃO DE SALVAR) --- */}
-        <View style={styles.footer}>
-          <GlassView style={styles.saveButton} glassEffectStyle="clear" isInteractive>
-            <TouchableOpacity style={styles.touchableArea} onPress={salvarOcorrencia}>
-              <Text style={styles.saveButtonText}>
-                {isUploading ? 'Salvando...' : 'Salvar Ocorrência'}
-              </Text>
-            </TouchableOpacity>
-          </GlassView>
-        </View>
-          </ScrollView>
+                {/* Foto */}
+                {imageUri ? (
+                  <View>
+                    <TouchableOpacity onPress={handleChoosePhoto}>
+                      <Image source={{ uri: imageUri }} style={styles.imagePreview} />
+                    </TouchableOpacity>
+                    <TouchableOpacity style={styles.removeImageButton} onPress={() => setImageUri(null)}>
+                      <FontAwesome6 name="xmark" size={12} color="#FFF" />
+                    </TouchableOpacity>
+                  </View>
+                ) : (
+                  <GlassView style={styles.cameraButton} glassEffectStyle="regular" isInteractive>
+                    <TouchableOpacity style={styles.touchableArea} onPress={handleChoosePhoto}>
+                      <FontAwesome6 name="camera" size={20} color="#48B67F" />
+                      <Text style={styles.cameraButtonText}> Adicionar foto (opcional)</Text>
+                    </TouchableOpacity>
+                  </GlassView>
+                )}
+
+                {/* Descrição */}
+                <TextInput
+                  style={styles.descricaoInput}
+                  placeholder="Descrição da ocorrência..."
+                  value={descricao}
+                  onChangeText={setDescricao}
+                  multiline
+                />
+
+                {/* Botão Salvar */}
+                <GlassView style={styles.saveButton} glassEffectStyle="clear" isInteractive>
+                  <TouchableOpacity style={styles.touchableArea} onPress={salvarOcorrencia}>
+                    <Text style={styles.saveButtonText}>{isUploading ? 'Salvando...' : 'Salvar Ocorrência'}</Text>
+                  </TouchableOpacity>
+                </GlassView>
+              </ScrollView>
+            </KeyboardAvoidingView>
+          </TouchableWithoutFeedback>
+        </GlassContainer>
+      </MenuProvider>
+    );
+  }
+
+  // --- IF ANDROID ---
+  if (Platform.OS === 'android') {
+    return (
+      <View style={stylesAndroid.container}>
+        <BlurView intensity={95} tint="light" style={stylesAndroid.blurBackground}>
+          <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+            <KeyboardAvoidingView behavior="height" style={stylesAndroid.inner}>
+              <ScrollView contentContainerStyle={stylesAndroid.scroll}>
+                <View style={stylesAndroid.card}>
+                  <Text style={stylesAndroid.title}>Nova Ocorrência (Android)</Text>
+
+                  <TextInput
+                    style={stylesAndroid.input}
+                    placeholder="Endereço..."
+                    placeholderTextColor="rgba(0,0,0,0.5)"
+                    value={endereco}
+                    onChangeText={setEndereco}
+                  />
+
+                  <TextInput
+                    style={stylesAndroid.input}
+                    placeholder="Descrição..."
+                    placeholderTextColor="rgba(0,0,0,0.5)"
+                    value={descricao}
+                    onChangeText={setDescricao}
+                  />
+
+                  <TouchableOpacity style={stylesAndroid.saveButton} onPress={salvarOcorrencia}>
+                    <Text style={stylesAndroid.saveButtonText}>
+                      {isUploading ? 'Salvando...' : 'Salvar Ocorrência'}
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              </ScrollView>
+            </KeyboardAvoidingView>
+          </TouchableWithoutFeedback>
+        </BlurView>
       </View>
-      
-      
+    );
+  }
 
-      {/* 3. O cabeçalho continua flutuando por cima de tudo */}
-      <GlassContainer style={styles.headerContainer} intensity={100} tint="light">
-          <GlassView style={styles.headerButtonGlass} glassEffectStyle="regular" isInteractive>
-              <TouchableOpacity onPress={() => router.back()}>
-                  <FontAwesome6 name="xmark" size={20} color="#48B67F" />
-              </TouchableOpacity>
-          </GlassView>
-          <GlassView style={styles.headerTitleGlass} glassEffectStyle="regular">
-              <Text style={styles.headerTitle}>Nova Ocorrência</Text>
-          </GlassView>
-          <View style={styles.headerPlaceholder} />
-      </GlassContainer>
-          </KeyboardAvoidingView>
-    </TouchableWithoutFeedback>
-</MenuProvider>
-  );
+  return null;
 }
 
-// ESTILOS UNIFICADOS E RESPONSIVOS
+// --- ESTILOS iOS ---
 const styles = StyleSheet.create({
-  headerContainer: {
-    position: 'absolute',
-    top: 55,
-    left: 20,
-    right: 20,
-    height: 52,
-    borderRadius: 26, // Metade da altura para um visual de "pill"
-    overflow: 'hidden', // Essencial para o efeito glass
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between', // Espaça os 3 itens uniformemente
-    paddingHorizontal: 7, // Pequeno padding interno
+  container: { flex: 1, backgroundColor: '#F2F2F7', paddingTop: 70, paddingHorizontal: 20 },
+  innerContainer: { flex: 1, justifyContent: 'space-between' },
+  input: { width: '100%', height: 50, backgroundColor: '#fff', borderRadius: 30, paddingHorizontal: 15, fontSize: 16, marginBottom: 10 },
+  descricaoInput: { width: '100%', height: 150, backgroundColor: '#fff', borderRadius: 15, padding: 15, textAlignVertical: 'top' },
+  cameraButton: { width: '100%', height: 200, borderRadius: 30, backgroundColor: '#fff', justifyContent: 'center', alignItems: 'center', marginVertical: 10 },
+  cameraButtonText: { color: '#48B67F', fontWeight: '600' },
+  saveButton: { width: '100%', height: 50, backgroundColor: '#48B67F', borderRadius: 30, justifyContent: 'center', alignItems: 'center', marginTop: 15 },
+  saveButtonText: { color: '#fff', fontWeight: 'bold', fontSize: 16 },
+  glassMenuContainer: { borderRadius: 15, overflow: 'hidden', marginBottom: 10 },
+  menuTrigger: { height: 50, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 15 },
+  placeholderText: { color: '#A9A9A9', fontSize: 16 },
+  menuText: { color: '#000', fontSize: 16 },
+  divider: { height: 1, backgroundColor: 'rgba(0,0,0,0.1)', marginHorizontal: 15 },
+  imagePreview: { width: '100%', height: 150, borderRadius: 15, backgroundColor: '#EFEFEF', marginTop: 10 },
+  removeImageButton: { position: 'absolute', top: 10, right: 10, backgroundColor: 'rgba(0,0,0,0.6)', width: 28, height: 28, borderRadius: 14, justifyContent: 'center', alignItems: 'center' },
+});
 
-  },
-  touchableArea: {
-    flex: 1, // Faz o botão preencher a GlassView
-    width: '100%',
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  touchableButton: { // Estilo para garantir que o TouchableOpacity preencha a GlassView
-        width: '100%',
-        height: '100%',
-        flexDirection: 'row',
-        justifyContent: 'center',
-        alignItems: 'center'
-    },
-    imagePreview: {
-    width: '100%',
-    height: 150, // Uma altura mais adequada para o preview
-    borderRadius: 15,
-    backgroundColor: '#EFEFEF',
-  },
-  removeImageButton: {
-    position: 'absolute',
-    top: 10,
-    right: 10,
-    backgroundColor: 'rgba(0, 0, 0, 0.6)',
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  headerButtonGlass: {
-    width: 38,
-    height: 38,
-    borderRadius: 19, // Círculo perfeito
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  headerTitleGlass: {
-    // Não precisa de width/height, se ajusta ao texto
-    paddingVertical: 6,
-    paddingHorizontal: 16,
-    borderRadius: 15,
-  },
-  headerTitle: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    fontSize: 17,
-    fontWeight: '600',
-    color: '#333',
-  },
-  headerPlaceholder: {
-    // Espaçador invisível com a mesma largura do botão
-    width: 38,
-    height: 38,
-  },
-  container: {
-    flex: 1,
-    backgroundColor: '#F2F2F7', // Cor de fundo padrão do iOS
-  },innerContainer: {
-    flex: 1,
-    justifyContent: 'space-between', // Mágica para empurrar o footer para baixo
-    paddingTop: 110, // Espaço para o header
-    paddingHorizontal: 20,
-  },content: {
-    gap: 15, // Espaçamento entre os itens do formulário
-  },
-  footer: {
-    paddingBottom: 40, // Margem de segurança na parte inferior
-  },
-  // Cabeçalho
-  headerButtonContainer: {
-    gap: 60,
-    flexDirection: 'row',
-    position: 'absolute',
-    top: 55,
-    left: 20,
-    zIndex: 10,
-        alignItems: 'center',
-  },
-  headerButtonGlass: {
-    width: 38,
-    height: 38,
-    borderRadius: 20,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  headerTitleContainer: {
-    position: 'absolute',
-    top: 62,
-    left: 0,
-    right: 0,
-    alignItems: 'center',
-    zIndex: 5,
-  },
-  headerTitle: {
-    fontSize: 17,
-    fontWeight: '600',
-  },
-  // Inputs e Botões
-  input: {
-    width: '100%',
-    height: 50,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 30,
-    paddingHorizontal: 15,
-    fontSize: 16,
-  },
-  descricaoInput: {
-    width: '100%',
-    height: 160,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 15,
-    paddingHorizontal: 15,
-    paddingTop: 15,
-    fontSize: 16,
-    textAlignVertical: 'top',
-  },
-  // Estilos do Glass Menu
-  glassMenuContainer: {
-    width: '100%',
-    borderRadius: 15,
-    overflow: 'hidden', // Essencial para o efeito glass funcionar com bordas arredondadas
-  },
-  menuTrigger: {
-    width: '100%',
-    height: 50,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 15,
-  },
-  divider: {
-    height: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.1)',
-    marginHorizontal: 15,
-  },
-  placeholderText: {
-    color: '#A9A9A9',
-    fontSize: 16,
-  },
-  menuText: {
-    color: '#000',
-    fontSize: 16,
-  },
-  menuOptionsContainer: {
-    backgroundColor: 'rgba(255, 255, 255, 0.9)',
-    borderRadius: 15,
-    marginTop: 5,
-    paddingVertical: 5,
+// --- ESTILOS ANDROID ---
+const stylesAndroid = StyleSheet.create({
+  container: { flex: 1, backgroundColor: '#e8ecef', justifyContent: 'center' },
+  blurBackground: { flex: 1, justifyContent: 'center', padding: 20 },
+  inner: { flex: 1, justifyContent: 'center' },
+  scroll: { flexGrow: 1, justifyContent: 'center' },
+  card: {
+    borderRadius: 25,
+    padding: 25,
+    backgroundColor: 'rgba(255,255,255,0.3)',
+    borderColor: 'rgba(255,255,255,0.35)',
+    borderWidth: 1,
+    elevation: 10,
     shadowColor: '#000',
+    shadowOpacity: 0.25,
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 10,
-    elevation: 8,
+    shadowRadius: 8,
   },
-  menuOption: {
-    paddingHorizontal: 15,
-    paddingVertical: 12,
-  },
-  // Botão de Câmera
-  cameraButton: {
-    width: '100%',
-    height: 300,
-    backgroundColor: '#ffffffff', // COR PADRÃO DO APP
-    borderRadius: 30,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  cameraButtonText: {
-    color: '#48B67F',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  // Botão Salvar
-  saveButton: {
-    width: '100%',
-    height: 50,
-    backgroundColor: '#48B67F',
-    borderRadius: 30,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginTop: 10,
-  },
-  saveButtonText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
+  title: { fontSize: 22, fontWeight: '700', marginBottom: 25, textAlign: 'center', color: '#2d3436' },
+  input: { height: 50, backgroundColor: 'rgba(255,255,255,0.55)', borderRadius: 15, paddingHorizontal: 15, marginVertical: 10, fontSize: 16, color: '#2d3436' },
+  saveButton: { backgroundColor: 'rgba(72, 182, 127, 0.9)', height: 50, borderRadius: 25, alignItems: 'center', justifyContent: 'center', marginTop: 20, elevation: 8 },
+  saveButtonText: { color: '#fff', fontSize: 17, fontWeight: 'bold' },
 });

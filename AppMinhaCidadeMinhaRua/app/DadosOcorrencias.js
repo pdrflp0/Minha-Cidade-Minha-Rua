@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { View, FlatList, StyleSheet, ActivityIndicator, Alert } from "react-native";
+import { View, FlatList, StyleSheet, ActivityIndicator, Alert, } from "react-native";
 import { Text, Host, VStack, HStack, Button } from "@expo/ui/swift-ui";
 import { useRouter } from "expo-router";
 import { db } from "./firebaseConfig"; // Importa o Firestore
