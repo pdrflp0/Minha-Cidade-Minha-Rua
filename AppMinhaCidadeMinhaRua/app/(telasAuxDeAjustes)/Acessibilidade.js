@@ -2,8 +2,7 @@
 import { StatusBar } from 'react-native-web';
 import { View, Text, Image, TouchableOpacity, Switch } from "react-native";
 import { useState } from "react";
- HEAD:AppMinhaCidadeMinhaRua/app/Acessibilidade.js
-import styles from './StylesAjustes';
+//  HEAD:AppMinhaCidadeMinhaRua/app/Acessibilidade.js
 import { FontAwesome6 } from '@expo/vector-icons';
 import { GlassContainer, GlassView } from 'expo-glass-effect';
 import { Slider } from '@miblanchard/react-native-slider';
