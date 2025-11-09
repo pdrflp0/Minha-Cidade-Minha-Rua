@@ -17,9 +17,9 @@ export default function Ajuda() {
   return (
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.scrollContainer}>
-<GlassView style={styles.headerButtonGlass} glassEffectStyle="regular" isInteractive>
+<GlassView style={[styles.headerButtonGlass, {top: 20}]} glassEffectStyle="regular" isInteractive>
               <TouchableOpacity onPress={() => router.replace('/(tabs)/Ajustes')}>
-                  <FontAwesome6 name="xmark" size={20} color="#48B67F" />
+                  <FontAwesome6 name="xmark" size={50} color="#48B67F" />
               </TouchableOpacity>
         <Text style={styles.sectionTitle}>Perguntas Frequentes</Text>
         

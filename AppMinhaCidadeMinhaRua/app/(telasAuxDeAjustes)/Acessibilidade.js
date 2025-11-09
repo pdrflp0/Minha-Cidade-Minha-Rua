@@ -29,9 +29,9 @@ return (
         
     //</View>
   <View style={styles.container}> 
-  <GlassView style={styles.headerButtonGlass} glassEffectStyle="regular" isInteractive>
+  <GlassView style={[styles.headerButtonGlass,{top: 20, right: -5}]} glassEffectStyle="regular" pointerEvents="box-none">
               <TouchableOpacity onPress={() => router.replace('/(tabs)/Ajustes')}>
-                 <FontAwesome6 name="xmark" size={20} color="#48B67F" />
+                 <FontAwesome6 name="xmark" size={50} color="#48B67F" />
               </TouchableOpacity>
           </GlassView>
 <View style={styles.card}>
