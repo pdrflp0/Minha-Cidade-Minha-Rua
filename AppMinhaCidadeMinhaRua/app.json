@@ -21,7 +21,15 @@
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.anonymous.AppMinhaCidadeMinhaRua"
+      "package": "com.anonymous.AppMinhaCidadeMinhaRua",
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyAWA3sCTqii6fbUvfjnq_IY8c25OWUM6hY"
+        }
+      },
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "output": "static",
@@ -51,11 +59,10 @@
         "expo-build-properties",
         {
           "ios": {
-            
             "deploymentTarget": "16.0",
             "infoPlist": {
               "UIDesignRequiresCompatibility": true
-    }
+            }
           }
         }
       ],
@@ -64,6 +71,12 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "b20db56b-8564-4004-a9ff-c3c0ca556442"
+      }
     }
   }
 }
