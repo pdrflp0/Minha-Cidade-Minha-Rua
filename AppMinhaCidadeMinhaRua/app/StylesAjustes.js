@@ -39,6 +39,7 @@ const styles = StyleSheet.create({
   },
   text: {
     fontSize: 16,
+    textAlign: 'center',
   },
   subtext: {
     fontSize: 14,
