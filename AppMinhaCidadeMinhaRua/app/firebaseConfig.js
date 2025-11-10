@@ -3,16 +3,18 @@ import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore"; // <-- Importe getFirestore
 import { getStorage } from "firebase/storage";
 import { getAuth } from "firebase/auth"; 
+import { FIREBASE_API_KEY, FIREBASE_AUTH_DOMAIN, FIREBASE_PROJECT_ID, FIREBASE_STORAGE_BUCKET, FIREBASE_MESSAGING_SENDER_ID, FIREBASE_APP_ID, FIREBASE_MEASUREMENT_ID } from '@env';
 
+          
 // Configuração do projeto Firebase
 const firebaseConfig = {
-  apiKey: "AIzaSyDhw3S4Qbx7NmuV6_26r2mUU5QO6NS4y-A",
-  authDomain: "minha-cidade-minha-rua.firebaseapp.com",
-  projectId: "minha-cidade-minha-rua",
-  storageBucket: "minha-cidade-minha-rua.firebasestorage.app",
-  messagingSenderId: "596858013792",
-  appId: "1:596858013792:web:2a3c63077208af035e5b05",
-  measurementId: "G-F4LHZ9ENN5"
+  apiKey: FIREBASE_API_KEY,
+  authDomain: FIREBASE_AUTH_DOMAIN,
+  projectId: FIREBASE_PROJECT_ID,
+  storageBucket: FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: FIREBASE_MESSAGING_SENDER_ID,
+  appId: FIREBASE_APP_ID,
+  measurementId: FIREBASE_MEASUREMENT_ID
 };
 
 // inicializa o Firebase
