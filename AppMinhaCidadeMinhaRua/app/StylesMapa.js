@@ -1,38 +1,21 @@
 import { StyleSheet, StatusBar } from 'react-native';
 
 const styles = StyleSheet.create({
-  // MUDANÇA 1: Adicionado um container principal para a tela.
+  // MUDANÇA 1: Estilo para o container principal (Mantido)
   container: {
     flex: 1,
     backgroundColor: '#fff', // Cor de fundo de fallback
   },
-  // MUDANÇA 2: Adicionado um estilo para o WebView preencher a tela.
-overlayContainer: {
+  // MUDANÇA 2: Estilo para a camada flutuante (Mantido)
+  overlayContainer: {
     ...StyleSheet.absoluteFillObject, // Ocupa a tela inteira
-    // justifyContent e alignItems não são necessários aqui
-    // pois os botões são posicionados absolutamente.
   },
 
-  // --- SEUS ESTILOS EXISTENTES (Mantidos) ---
-  // Obs: Os estilos abaixo não são mais usados pela tela do mapa, 
-  // mas foram mantidos conforme solicitado.
-  mapPlaceholder: {
-    flex: 1,
-    backgroundColor: '#BDE0FE',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  placeholderText: {
-    marginTop: 15,
-    fontSize: 18,
-    color: 'rgba(0,0,0,0.5)',
-  },
-  placeholderSubtext: {
-    fontSize: 14,
-    color: 'rgba(0,0,0,0.4)',
-  },
+  // --- ESTILOS ANTIGOS (REMOVIDOS) ---
+  // Os estilos mapPlaceholder, placeholderText, e placeholderSubtext
+  // foram removidos pois não são mais necessários.
   
-  // Estilos dos botões (mantidos como estão)
+  // Estilos dos botões (Mantidos como estavam)
   addButtonContainer: {
     position: 'absolute',
     width: 55,
@@ -62,11 +45,11 @@ overlayContainer: {
     elevation: 8,
   },
   buttonVisuals: {
-  width: '100%',
-  height: '100%',
-  borderRadius: 27.5,
-  overflow: 'hidden',
-},
+    width: '100%',
+    height: '100%',
+    borderRadius: 27.5,
+    overflow: 'hidden',
+  },
   touchableButton: {
     flex: 1,
     width: '100%',

@@ -4,17 +4,18 @@ import {
   Text, 
   TouchableOpacity, 
   StatusBar, 
-  StyleSheet, // Importamos StyleSheet para o estilo do modal
-  Platform
+  StyleSheet,
+  Platform // Precisamos disso para o provedor do mapa
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import GradientStatusBar from '../(componentes)/GradientStatusBar';
-
-import { WebView } from 'react-native-webview';
-import styles from '../StylesMapa'; // Usaremos a versão corrigida abaixo
-import { GlassView } from 'expo-glass-effect';
+import styles from '../StylesMapa'; // Este é o próximo arquivo que vamos atualizar
+// MUDANÇA 1: Corrigindo as importações. 'expo-blur' é o correto.
+import { BlurView } from 'expo-blur';
+// MUDANÇA 2: Importando o Mapa Nativo e os Marcadores
+import MapView, { Marker } from 'react-native-maps';
 import {
   Menu,
   MenuOptions,
@@ -24,69 +25,91 @@ import {
 import { BlurView } from 'expo-blur';
 
 const mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=-38.6436%2C-3.8055%2C-38.4095%2C-3.6574&layer=mapnik`;
+// } from 'react-native-popup-menu'; // Sua lógica de menu está ótima
 
 export default function MapaScreen() {
   const router = useRouter();
-// 2. LÓGICA DO MENU
+  
+  // --- Sua Lógica de Filtro (Mantida) ---
   const filterOptions = ['Todos', 'Buracos', 'Problemas de Iluminação', 'Acúmulo de Lixo'];
-  const [selectedFilter, setSelectedFilter] = useState(filterOptions[0]); // Define 'Todos' como padrão
+  const [selectedFilter, setSelectedFilter] = useState(filterOptions[0]);
 
-const handleSelectFilter = (filter) => {
+  const handleSelectFilter = (filter) => {
     setSelectedFilter(filter);
     console.log("Filtro selecionado em Fortaleza:", filter);
-    // Aqui você integraria a lógica de filtragem do mapa real
+    // Lógica futura: setMarkers(markersOriginais.filter(...))
   };
   // ------------------------------------
-if(Platform.OS === 'ios'){
-  return (
-    // Mantemos o estilo do placeholder para o fundo
-    <View style={styles.container }>
-      <StatusBar barStyle="dark-content" translucent backgroundColor="transparent"/>
 
-      {/* MUDANÇA 3: O placeholder foi substituído pelo WebView */}
-      <WebView
-        originWhitelist={['*']}
-        source={{ uri: mapUrl }}
-        style={StyleSheet.absoluteFillObject}
-      />
+  // MUDANÇA 3: Posição inicial do mapa (Região de Fortaleza)
+  const [region, setRegion] = useState({
+    latitude: -3.731862,
+    longitude: -38.526669,
+    latitudeDelta: 0.0922,
+    longitudeDelta: 0.0421,
+  });
+
+  // MUDANÇA 4: Estado para os SINALIZADORES (marcadores)
+  const [markers, setMarkers] = useState([
+    { id: 1, latlng: { latitude: -3.7427, longitude: -38.5113 }, title: 'Buraco na via' },
+    { id: 2, latlng: { latitude: -3.7310, longitude: -38.5210 }, title: 'Lixo acumulado' },
+    { id: 3, latlng: { latitude: -3.7250, longitude: -38.5010 }, title: 'Poste sem luz' }
+  ]);
+if (Platform.OS === 'ios'){
+  return (
+    <View style={styles.container}>
+      <StatusBar barStyle="dark-content" translucent backgroundColor="transparent" />
       <GradientStatusBar />
 
+      {/* MUDANÇA 5: O MapView substitui o WebView/Placeholder */}
+      <MapView
+        style={StyleSheet.absoluteFillObject}
+        initialRegion={region}
+        // Isto garante que o Apple Maps seja usado no iOS
+        provider={Platform.OS === 'ios' ? 'apple' : 'google'} 
+      >
+        {/* Renderizando os sinalizadores na tela */}
+        {markers.map(marker => (
+          <Marker
+            key={marker.id}
+            coordinate={marker.latlng}
+            title={marker.title}
+          />
+        ))}
+      </MapView>
 
-    <SafeAreaView style={styles.overlayContainer} pointerEvents="box-none">
-      {/* 3. BOTÃO DE ADICIONAR COM GLASSVIEW */}
-      <GlassView style={styles.addButtonContainer} glassEffectStyle="clear" isInteractive>
-        <TouchableOpacity 
-          style={styles.touchableButton}
-          onPress={() => router.push('/Ocorrencia')}
-        >
-          <Ionicons name="add" size={40} color="#48B67F" />
-        </TouchableOpacity>
-      </GlassView>
+      <SafeAreaView style={styles.overlayContainer} pointerEvents="box-none">
+        
+        {/* MUDANÇA 6: Substituído GlassView por BlurView */}
+        <BlurView style={styles.addButtonContainer} intensity={90} tint="light">
+          <TouchableOpacity 
+            style={styles.touchableButton}
+            onPress={() => router.push('/(auth)/Ocorrencia')}
+          >
+            <Ionicons name="add" size={40} color="#48B67F" />
+          </TouchableOpacity>
+        </BlurView>
 
-
-
-      {/* 4. MENU DE FILTRO SUBSTITUINDO O BOTÃO E O MODAL */}
-      <Menu style={styles.filterButtonContainer}>
-        <MenuTrigger>
-          {/* O gatilho do menu é o próprio botão de vidro */}
-          <GlassView style={styles.buttonVisuals} glassEffectStyle="clear" isInteractive>
-            <View style={styles.touchableButton}>
-              <Ionicons name="options-outline" size={28} color="#48B67F" />
-            </View>
-          </GlassView>
-        </MenuTrigger>
-
-        <MenuOptions customStyles={{ optionsContainer: menuStyles.optionsContainer }}>
-          {filterOptions.map((option, index) => (
-            <MenuOption key={index} onSelect={() => handleSelectFilter(option)} style={menuStyles.menuOption}>
-              <Text style={menuStyles.menuText}>{option}</Text>
-              {selectedFilter === option && (
-                <Ionicons name="checkmark" style={menuStyles.menuIcon} />
-              )}
-            </MenuOption>
-          ))}
-        </MenuOptions>
-      </Menu>
+        {/* MUDANÇA 7: Substituído GlassView por BlurView */}
+        <Menu style={styles.filterButtonContainer}>
+          <MenuTrigger>
+            <BlurView style={styles.buttonVisuals} intensity={90} tint="light">
+              <View style={styles.touchableButton}>
+                <Ionicons name="options-outline" size={28} color="#48B67F" />
+              </View>
+            </BlurView>
+          </MenuTrigger>
+          <MenuOptions customStyles={{ optionsContainer: menuStyles.optionsContainer }}>
+            {filterOptions.map((option, index) => (
+              <MenuOption key={index} onSelect={() => handleSelectFilter(option)} style={menuStyles.menuOption}>
+                <Text style={menuStyles.menuText}>{option}</Text>
+                {selectedFilter === option && (
+                  <Ionicons name="checkmark" style={menuStyles.menuIcon} />
+                )}
+              </MenuOption>
+            ))}
+          </MenuOptions>
+        </Menu>
       </SafeAreaView>
     </View>
   );
@@ -148,65 +171,7 @@ if (Platform.OS === 'android'){
 }
 }
 
-// Estilos específicos para o Modal de Filtros
-const modalStyles = StyleSheet.create({
-  centeredView: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    // backgroundColor: 'rgba(0,0,0,0.5)', // Cor de fundo para o modal, mas BlurView é melhor
-  },
-  modalView: {
-    margin: 20,
-    backgroundColor: 'white',
-    borderRadius: 20,
-    padding: 35,
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-    elevation: 5,
-    width: '80%', // Largura do modal
-  },
-  modalTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    marginBottom: 20,
-    color: '#333',
-  },
-  filterOption: {
-    paddingVertical: 12,
-    paddingHorizontal: 20,
-    width: '100%',
-    alignItems: 'center',
-    borderBottomWidth: 1,
-    borderBottomColor: '#eee',
-  },
-  filterText: {
-    fontSize: 16,
-    color: '#555',
-  },
-  filterTextActive: {
-    fontWeight: 'bold',
-    color: '#007AFF', // Cor azul para o filtro ativo
-  },
-  closeButton: {
-    backgroundColor: '#F1F1F1',
-    borderRadius: 10,
-    padding: 10,
-    elevation: 2,
-  },
-  closeButtonText: {
-    color: '#333',
-    fontWeight: 'bold',
-    textAlign: 'center',
-  },
-});
-
+// Estilos para o Menu (Mantidos)
 const menuStyles = StyleSheet.create({
   optionsContainer: {
     backgroundColor: 'rgba(255, 255, 255, 0.85)',
@@ -214,7 +179,7 @@ const menuStyles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 12,
     marginTop: 5,
-    width: 250, // Largura do menu
+    width: 250,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.1,
@@ -234,7 +199,7 @@ const menuStyles = StyleSheet.create({
   },
   menuIcon: {
     fontSize: 20,
-    color: '#48B67F', // Sua cor verde padrão
+    color: '#48B67F',
   },
 });
 
