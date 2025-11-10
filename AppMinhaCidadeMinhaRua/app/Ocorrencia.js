@@ -4,10 +4,14 @@ import React, { useState } from 'react';
 import { GlassContainer, GlassView } from 'expo-glass-effect';
 import { useRouter } from 'expo-router';
 import { db ,storage} from './firebaseConfig'; // Atualize o caminho se moveu o arquivo
+import { BlurView } from 'expo-blur';
 
 import * as ImagePicker from 'expo-image-picker';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { collection, addDoc } from "firebase/firestore";
+import NetInfo from '@react-native-community/netinfo';
+import { queueOperation } from './(offline)/OflineSync';
+
 
 
 // Imports do Menu
@@ -108,9 +112,22 @@ export default function TelaOcorrencia() {
       // Pega a referência para a coleção 'ocorrencias'
       const ocorrenciasCollectionRef = collection(db, "ocorrencias");
 
+      // await addDoc(ocorrenciasCollectionRef, novaOcorrencia);
+
+      const net = await NetInfo.fetch();
+
+    if (net.isConnected) {
       await addDoc(ocorrenciasCollectionRef, novaOcorrencia);
+       Alert.alert('Sucesso', 'Ocorrência enviada ao servidor!');
+    } else {
+      const op = { ...novaOcorrencia };
+    if (imageUri) op.imageUri = imageUri; // salva o caminho local da imagem
+      await queueOperation(op);
+      Alert.alert('Offline', 'Sem conexão. A ocorrência foi salva localmente e será enviada depois.');
+}
+
         
-      Alert.alert("Sucesso", "Ocorrência salva com sucesso!");
+
       setEndereco("");
       setDescricao("");
       setSelectedTipo(ocorrenciaOptions[0]);
