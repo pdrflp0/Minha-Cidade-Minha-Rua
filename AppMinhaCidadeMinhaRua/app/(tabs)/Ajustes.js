@@ -14,7 +14,7 @@ export default function Ajustes() {
       <GradientStatusBar />
       {/* Card Perfil */}
       <View style={styles.card}>
-        <TouchableOpacity onPress={() => router.replace('/AjustesConta')}>
+        <TouchableOpacity onPress={() => router.push('/AjustesConta')}>
           <Image
           source = {require('../../assets/images/Nick_Nelson.png')}
           style={styles.avatar}

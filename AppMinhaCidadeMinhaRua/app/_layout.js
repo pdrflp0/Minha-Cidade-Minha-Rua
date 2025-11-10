@@ -1,7 +1,7 @@
 import { Stack, useRouter, useSegments } from 'expo-router';
 import { MenuProvider } from 'react-native-popup-menu';
 import { AuthProvider, useAuth } from './(auth)/Authcontext';
-import React, { useEffect } from 'react'; // 1. Importar o useEffect
+import React, { useEffect } from 'react';
 
 function RootLayoutNav() {
     const { user, loading } = useAuth();
@@ -9,32 +9,26 @@ function RootLayoutNav() {
     const router = useRouter();
 
     useEffect(() => {
-        if (loading) return; // Não faça nada enquanto verifica o auth
-
+        if (loading) return;
         const inAuthGroup = segments[0] === '(auth)';
-        const inTabsGroup = segments[0] === '(tabs)';
-
         if (!user && !inAuthGroup) {
-            // Se não está logado E não está na área de auth, manda pro login
             router.replace('/(auth)/Login');
-        } else if (user && !inTabsGroup) {
-            // Se está logado E não está na área principal, manda pra lá
+        } else if (user && inAuthGroup) {
             router.replace('/(tabs)');
         }
+    }, [user, loading, segments, router]); // mantenha segments e router AQUI por segurança
 
-    }, [user, loading, segments, router]);
-
-     // Se estiver carregando, pode mostrar um Splash Screen ou null
-     if (loading) {
-         return null; // Ou um componente de loading
-     }
+    if (loading) return null;
 
     return (
-        <Stack>
-            <Stack.Screen name="(auth)" options={{ headerShown: false }} />
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-            <Stack.Screen name="(telasAuxDeAjustes)" options={{ headerShown: false }} />
-            <Stack.Screen name="Ocorrencia" options={{ headerShown: false, presentation: 'modal' }}/>
+        <Stack screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="(auth)" />
+            <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="Ocorrencia" options={{ presentation: 'modal' }} />
+            <Stack.Screen name="Acessibilidade"options={{ headerShown: true }} />
+            <Stack.Screen name="TermosDeUso" options={{ headerShown: true }}/>
+            <Stack.Screen name="Ajuda" options={{ headerShown: true }}/>
+            <Stack.Screen name="AjustesConta" options={{ headerShown: true }}/>
         </Stack>
     );
 }

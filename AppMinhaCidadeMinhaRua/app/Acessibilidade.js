@@ -8,8 +8,8 @@ import { GlassContainer, GlassView } from 'expo-glass-effect';
 import { Slider } from '@miblanchard/react-native-slider';
 //import GradientStatusBar from '../componentes/GradientStatusBar';
 
-import styles from '../StylesAjustes';
-import GradientStatusBar from '../(componentes)/GradientStatusBar';
+import styles from './StylesAjustes';
+import GradientStatusBar from './(componentes)/GradientStatusBar';
 
 import { useRouter, Redirect } from 'expo-router';
 
@@ -29,11 +29,7 @@ return (
         
     //</View>
   <View style={styles.container}> 
-  <GlassView style={[styles.headerButtonGlass,{top: 20, right: -5}]} glassEffectStyle="regular" pointerEvents="box-none">
-              <TouchableOpacity onPress={() => router.replace('/(tabs)/Ajustes')}>
-                 <FontAwesome6 name="xmark" size={50} color="#48B67F" />
-              </TouchableOpacity>
-          </GlassView>
+  
 <View style={styles.card}>
         <View style={styles.item}>
           <Text style={styles.text}>Reduzir Movimento</Text>

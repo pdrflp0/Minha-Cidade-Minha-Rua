@@ -22,7 +22,17 @@ export default function StatusScreen() {
           id: doc.id,
           ...doc.data(),
         }));
-        setOcorrencias(lista);
+        
+        // ✅ SOLUÇÃO: Remove duplicatas baseado no ID
+        const listaUnica = lista.reduce((acc, current) => {
+          const existe = acc.find(item => item.id === current.id);
+          if (!existe) {
+            acc.push(current);
+          }
+          return acc;
+        }, []);
+        
+        setOcorrencias(listaUnica);
         setLoading(false);
       });
 
@@ -46,7 +56,7 @@ export default function StatusScreen() {
           <FlatList
             data={ocorrencias}
             renderItem={({ item }) => <OcorrenciaCard item={item} />}
-            keyExtractor={(item) => item.id}
+            keyExtractor={(item, index) => item.id || `ocorrencia-${index}`} // ✅ Fallback para index
             contentContainerStyle={styles.listContent}
             ListEmptyComponent={
               <Text style={{ textAlign: 'center', color: '#999', marginTop: 20 }}>

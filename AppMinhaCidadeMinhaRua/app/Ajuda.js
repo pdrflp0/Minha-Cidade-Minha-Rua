@@ -17,13 +17,7 @@ export default function Ajuda() {
   return (
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.scrollContainer}>
-<GlassView style={[styles.headerButtonGlass, {top: 20}]} glassEffectStyle="regular" isInteractive>
-              <TouchableOpacity onPress={() => router.replace('/(tabs)/Ajustes')}>
-                  <FontAwesome6 name="xmark" size={50} color="#48B67F" />
-              </TouchableOpacity>
-        <Text style={styles.sectionTitle}>Perguntas Frequentes</Text>
-        
-          </GlassView>
+
 
         <Text style={styles.question}>1. Como faço para criar uma conta?</Text>
         <Text style={styles.answer}>
