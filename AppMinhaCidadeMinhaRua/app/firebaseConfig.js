@@ -2,7 +2,9 @@
 import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore"; // <-- Importe getFirestore
 import { getStorage } from "firebase/storage";
-import { getAuth } from "firebase/auth"; 
+import { getAuth } from "firebase/auth";
+ import { initializeAuth, getReactNativePersistence } from "firebase/auth"; // ✅ Mudança aqui
+import AsyncStorage from '@react-native-async-storage/async-storage'; // ✅ Adicione
 
 // Configuração do projeto Firebase
 const firebaseConfig = {
@@ -21,6 +23,8 @@ const app = initializeApp(firebaseConfig);
 // inicializa Firestore e Storage (modular API)
 const db = getFirestore(app);
 const storage = getStorage(app);
-const auth = getAuth(app);
+const auth = initializeAuth(app, {
+  persistence: getReactNativePersistence(AsyncStorage)
+});
 
 export { db, storage, auth };

@@ -114,8 +114,8 @@ const handleSignUp = async () => {
                         <TextInput 
                         style={styles.caixaTextoEsenha} 
                         placeholder="Senha..." 
-                        placeholderTextColor="#626262" s
-                        ecureTextEntry 
+                        placeholderTextColor="#626262" 
+                        secureTextEntry 
                         value={senha} 
                         onChangeText={setSenha}
                         />

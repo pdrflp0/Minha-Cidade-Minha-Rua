@@ -9,6 +9,12 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
+      "config": {
+        "googleMapsApiKey": "AIzaSyAWA3sCTqii6fbUvfjnq_IY8c25OWUM6hY"
+      },
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Precisamos da sua localização para mostrar ocorrências próximas"
+      },
       "supportsTablet": true,
       "bundleIdentifier": "com.anonymous.AppMinhaCidadeMinhaRua"
     },
@@ -28,7 +34,9 @@
         }
       },
       "permissions": [
-        "android.permission.RECORD_AUDIO"
+        "android.permission.RECORD_AUDIO",
+        "android.permission.ACCESS_FINE_LOCATION", 
+        "android.permission.ACCESS_COARSE_LOCATION"
       ]
     },
     "web": {
@@ -66,7 +74,8 @@
           }
         }
       ],
-      "expo-web-browser"
+      "expo-web-browser",
+      "expo-maps"
     ],
     "experiments": {
       "typedRoutes": true,

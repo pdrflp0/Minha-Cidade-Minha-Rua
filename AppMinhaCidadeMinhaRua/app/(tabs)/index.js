@@ -7,6 +7,7 @@ import {
   StyleSheet,
   Platform // Precisamos disso para o provedor do mapa
 } from 'react-native';
+import { GlassView } from 'expo-glass-effect';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
@@ -15,14 +16,15 @@ import styles from '../StylesMapa'; // Este é o próximo arquivo que vamos atua
 // MUDANÇA 1: Corrigindo as importações. 'expo-blur' é o correto.
 import { BlurView } from 'expo-blur';
 // MUDANÇA 2: Importando o Mapa Nativo e os Marcadores
-import MapView, { Marker } from 'react-native-maps';
+// import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
+import { ExpoMapView as MapView } from 'expo-maps';
 import {
   Menu,
   MenuOptions,
   MenuOption,
   MenuTrigger,
 } from 'react-native-popup-menu';
-import { BlurView } from 'expo-blur';
+
 
 const mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=-38.6436%2C-3.8055%2C-38.4095%2C-3.6574&layer=mapnik`;
 // } from 'react-native-popup-menu'; // Sua lógica de menu está ótima
@@ -62,54 +64,51 @@ if (Platform.OS === 'ios'){
       <GradientStatusBar />
 
       {/* MUDANÇA 5: O MapView substitui o WebView/Placeholder */}
-      <MapView
+       <MapView
         style={StyleSheet.absoluteFillObject}
-        initialRegion={region}
-        // Isto garante que o Apple Maps seja usado no iOS
-        provider={Platform.OS === 'ios' ? 'apple' : 'google'} 
-      >
-        {/* Renderizando os sinalizadores na tela */}
-        {markers.map(marker => (
-          <Marker
-            key={marker.id}
-            coordinate={marker.latlng}
-            title={marker.title}
-          />
-        ))}
-      </MapView>
+        initialRegion={{
+          latitude: -3.731862,
+          longitude: -38.526669,
+          latitudeDelta: 0.0922,
+          longitudeDelta: 0.0421,
+        }}
+        markers={markers}
+      />
 
       <SafeAreaView style={styles.overlayContainer} pointerEvents="box-none">
         
         {/* MUDANÇA 6: Substituído GlassView por BlurView */}
-        <BlurView style={styles.addButtonContainer} intensity={90} tint="light">
-          <TouchableOpacity 
-            style={styles.touchableButton}
-            onPress={() => router.push('/(auth)/Ocorrencia')}
-          >
-            <Ionicons name="add" size={40} color="#48B67F" />
-          </TouchableOpacity>
-        </BlurView>
+        <GlassView style={styles.addButtonContainer} glassEffectStyle="clear" isInteractive>
+        <TouchableOpacity 
+          style={styles.touchableButton}
+          onPress={() => router.push('/Ocorrencia')}
+        >
+          <Ionicons name="add" size={40} color="#48B67F" />
+        </TouchableOpacity>
+      </GlassView>
 
         {/* MUDANÇA 7: Substituído GlassView por BlurView */}
         <Menu style={styles.filterButtonContainer}>
-          <MenuTrigger>
-            <BlurView style={styles.buttonVisuals} intensity={90} tint="light">
-              <View style={styles.touchableButton}>
-                <Ionicons name="options-outline" size={28} color="#48B67F" />
-              </View>
-            </BlurView>
-          </MenuTrigger>
-          <MenuOptions customStyles={{ optionsContainer: menuStyles.optionsContainer }}>
-            {filterOptions.map((option, index) => (
-              <MenuOption key={index} onSelect={() => handleSelectFilter(option)} style={menuStyles.menuOption}>
-                <Text style={menuStyles.menuText}>{option}</Text>
-                {selectedFilter === option && (
-                  <Ionicons name="checkmark" style={menuStyles.menuIcon} />
-                )}
-              </MenuOption>
-            ))}
-          </MenuOptions>
-        </Menu>
+        <MenuTrigger>
+          {/* O gatilho do menu é o próprio botão de vidro */}
+          <GlassView style={styles.buttonVisuals} glassEffectStyle="clear" isInteractive>
+            <View style={styles.touchableButton}>
+              <Ionicons name="options-outline" size={28} color="#48B67F" />
+            </View>
+          </GlassView>
+        </MenuTrigger>
+
+        <MenuOptions customStyles={{ optionsContainer: menuStyles.optionsContainer }}>
+          {filterOptions.map((option, index) => (
+            <MenuOption key={index} onSelect={() => handleSelectFilter(option)} style={menuStyles.menuOption}>
+              <Text style={menuStyles.menuText}>{option}</Text>
+              {selectedFilter === option && (
+                <Ionicons name="checkmark" style={menuStyles.menuIcon} />
+              )}
+            </MenuOption>
+          ))}
+        </MenuOptions>
+      </Menu>
       </SafeAreaView>
     </View>
   );
