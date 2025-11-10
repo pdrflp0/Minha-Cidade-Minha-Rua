@@ -4,7 +4,8 @@ import {
   Text, 
   TouchableOpacity, 
   StatusBar, 
-  StyleSheet // Importamos StyleSheet para o estilo do modal
+  StyleSheet, // Importamos StyleSheet para o estilo do modal
+  Platform
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -20,6 +21,7 @@ import {
   MenuOption,
   MenuTrigger,
 } from 'react-native-popup-menu';
+import { BlurView } from 'expo-blur';
 
 const mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=-38.6436%2C-3.8055%2C-38.4095%2C-3.6574&layer=mapnik`;
 
@@ -35,7 +37,7 @@ const handleSelectFilter = (filter) => {
     // Aqui você integraria a lógica de filtragem do mapa real
   };
   // ------------------------------------
-
+if(Platform.OS === 'ios'){
   return (
     // Mantemos o estilo do placeholder para o fundo
     <View style={styles.container }>
@@ -88,6 +90,62 @@ const handleSelectFilter = (filter) => {
       </SafeAreaView>
     </View>
   );
+}
+if (Platform.OS === 'android'){
+  return(
+  <View style={styles.container }>
+      <StatusBar barStyle="dark-content" translucent backgroundColor="transparent"/>
+
+      <WebView
+        originWhitelist={['*']}
+        source={{ uri: mapUrl }}
+        style={StyleSheet.absoluteFillObject}
+      />
+      <GradientStatusBar />
+
+    <SafeAreaView style={styles.overlayContainer} pointerEvents="box-none">
+      {/* --- MUDANÇA 2: Botão de Adicionar agora é um View... --- */}
+      <View style={styles.addButtonContainer}>
+        {/* ...que contém o BlurView... */}
+        <BlurView style={localStyles.blurBackground} intensity={70} tint="light" />
+        {/* ...e o TouchableOpacity */}
+        <TouchableOpacity 
+          style={styles.touchableButton}
+          onPress={() => router.push('/Ocorrencia')}
+        >
+          <Ionicons name="add" size={40} color="#48B67F" />
+        </TouchableOpacity>
+      </View>
+
+      {/* --- MUDANÇA 3: Botão de Filtro --- */}
+      <Menu style={styles.filterButtonContainer}>
+        <MenuTrigger>
+          {/* O gatilho do menu é um View... */}
+          <View style={styles.buttonVisuals}>
+            {/* ...que contém o BlurView... */}
+            <BlurView style={localStyles.blurBackground} intensity={70} tint="light" />
+            {/* ...e o ícone */}
+            <View style={styles.touchableButton}>
+              <Ionicons name="options-outline" size={28} color="#48B67F" />
+            </View>
+          </View>
+        </MenuTrigger>
+
+        <MenuOptions customStyles={{ optionsContainer: menuStyles.optionsContainer }}>
+          {filterOptions.map((option, index) => (
+            <MenuOption key={index} onSelect={() => handleSelectFilter(option)} style={menuStyles.menuOption}>
+              <Text style={menuStyles.menuText}>{option}</Text>
+              {selectedFilter === option && (
+                <Ionicons name="checkmark" style={menuStyles.menuIcon} />
+              )}
+            </MenuOption>
+          ))}
+        </MenuOptions>
+      </Menu>
+      </SafeAreaView>
+    </View>
+  );
+}
 }
 
 // Estilos específicos para o Modal de Filtros
@@ -178,4 +236,12 @@ const menuStyles = StyleSheet.create({
     fontSize: 20,
     color: '#48B67F', // Sua cor verde padrão
   },
+});
+
+// --- MUDANÇA 4: Adicionar estilo local para o blur ---
+const localStyles = StyleSheet.create({
+    blurBackground: {
+        ...StyleSheet.absoluteFillObject,
+        // Os estilos em StylesMapa.js já cuidam do borderRadius e overflow
+    }
 });
